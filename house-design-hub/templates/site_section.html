@@ -122,14 +122,14 @@
     {% if workbench.tabs %}
     {% set first_tab = workbench.tabs[0][0] %}
     <div class="tabs" data-tabs role="tablist" aria-label="Tool options">
-      {% for tab_id, tab_label in workbench.tabs %}
-      <button type="button" class="tab-btn" data-tab-btn="{{ tab_id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if workbench.tab_sync and tab_id in workbench.tab_sync %} data-sync-select="{{ workbench.tab_sync[tab_id][0] }}" data-sync-value="{{ workbench.tab_sync[tab_id][1] }}"{% endif %}>{{ tab_label }}</button>
+      {% for tab in workbench.tabs %}
+      <button type="button" class="tab-btn" data-tab-btn="{{ tab[0] }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if workbench.tab_sync and tab[0] in workbench.tab_sync %} data-sync-select="{{ workbench.tab_sync[tab[0]][0] }}" data-sync-value="{{ workbench.tab_sync[tab[0]][1] }}"{% endif %}>{{ tab[1] }}{% if tab|length > 2 %}<span class="tab-sub">{{ tab[2] }}</span>{% endif %}</button>
       {% endfor %}
     </div>
     {% endif %}
     {% if workbench.photo_preset %}<form id="photoForm" method="post" enctype="multipart/form-data" action="{{ url_for('pictures.image_request') }}" data-prompt-template="{{ workbench.prompt_template }}">{% else %}<div class="wb-noform">{% endif %}
     {% if workbench.tabs %}
-      {% for tab_id, tab_label in workbench.tabs %}
+      {% for tab in workbench.tabs %}{% set tab_id = tab[0] %}
       <div class="tab-panel" data-tab-panel="{{ tab_id }}"{% if not loop.first %} hidden{% endif %}>
             {% if loop.first %}
             <p class="panel-field"><span class="upload-box" data-upload-box>
@@ -140,6 +140,12 @@
               <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
             </span></p>
             <p class="tool-status" data-upload-status hidden></p>
+            {% if workbench.floor_plan_link %}
+            {# Floor-plan link (also in the tabbed branch: the interior page
+               has Design/Edit tabs, so the no-tabs branch below never
+               renders for it). Same link as the other room pages. #}
+            <p class="wb-floor-plan-link">Have a floor plan? <a href="{{ workbench.floor_plan_link.href }}">{{ workbench.floor_plan_link.label }}</a></p>
+            {% endif %}
             {% for group in workbench.groups if group.tab|default(first_tab) == first_tab %}{{ wb_group(group) }}{% endfor %}
             {% for sel in workbench.selects|default([]) %}
             <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
@@ -345,6 +351,17 @@
           {% if workbench.slider %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
         </div>
         {% if workbench.result_pill %}<p class="wb-result-pill"><span>&#10022; {{ workbench.result_pill }} &#10022;</span></p>{% endif %}
+        {% if workbench.hero_title %}
+        {# Preview headline (Dec 2026 clean-image swap): the page headline
+           lives inside the preview column, above the slider — the
+           competitor workbench layout. It is NOT the old full-width
+           wb-head block the owner had removed; that stays gone. Text is
+           the page's own hero_title / hero_lead from workbench data. #}
+        <div class="wb-preview-head">
+          <h1>{{ workbench.hero_title }}</h1>
+          {% if workbench.hero_lead %}<p>{{ workbench.hero_lead }}</p>{% endif %}
+        </div>
+        {% endif %}
         {{ wb_preview() }}
         {% if studio_link %}<p class="wb-studio-link"><a class="btn" href="{{ studio_link }}">Open the studio →</a></p>{% endif %}
         {% if room_animation %}<p class="wb-studio-link"><a class="btn" href="#room-animation">Play the room tour ↓</a></p>{% endif %}
