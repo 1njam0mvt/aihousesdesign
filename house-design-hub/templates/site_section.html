@@ -132,8 +132,13 @@
       {% for tab_id, tab_label in workbench.tabs %}
       <div class="tab-panel" data-tab-panel="{{ tab_id }}"{% if not loop.first %} hidden{% endif %}>
             {% if loop.first %}
-            <p class="panel-field"><label>{{ workbench.upload.label }} <span class="hint">{{ workbench.upload.hint }}</span>
-            <input type="file" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %} style="display:block;width:100%;margin-top:.4rem"></label></p>
+            <p class="panel-field"><span class="upload-box" data-upload-box>
+              <span class="upload-box-label">{{ workbench.upload.label }}</span>
+              <button type="button" class="btn primary upload-btn" data-upload-trigger>Choose file</button>
+              <span class="hint">{{ workbench.upload.hint }}</span>
+              <span class="upload-name" data-upload-name>No file chosen</span>
+              <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
+            </span></p>
             <p class="tool-status" data-upload-status hidden></p>
             {% for group in workbench.groups if group.tab|default(first_tab) == first_tab %}{{ wb_group(group) }}{% endfor %}
             {% for sel in workbench.selects|default([]) %}
@@ -165,8 +170,13 @@
       </div>
       {% endfor %}
     {% else %}
-          <p class="panel-field"><label>{{ workbench.upload.label }} <span class="hint">{{ workbench.upload.hint }}</span>
-          <input type="file" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %} style="display:block;width:100%;margin-top:.4rem"></label></p>
+          <p class="panel-field"><span class="upload-box" data-upload-box>
+            <span class="upload-box-label">{{ workbench.upload.label }}</span>
+            <button type="button" class="btn primary upload-btn" data-upload-trigger>Choose file</button>
+            <span class="hint">{{ workbench.upload.hint }}</span>
+            <span class="upload-name" data-upload-name>No file chosen</span>
+            <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
+          </span></p>
           <p class="tool-status" data-upload-status hidden></p>
           {% if workbench.floor_plan_link %}
           {# Floor-plan link (Living Room Design, Dec 2026): the "Have a

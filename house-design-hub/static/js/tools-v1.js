@@ -64,6 +64,24 @@
     });
   });
 
+  /* ---- Upload trigger: the visible button/box opens the picker ----
+     The native input alone did not reliably open the system picker, so
+     a click anywhere on the upload box (button included) calls
+     input.click() from a real user gesture. The change handler above
+     still does the preview; this one only shows the chosen file name. */
+  $all('[data-upload-box]').forEach(function (box) {
+    var input = box.querySelector('[data-upload]');
+    var name = box.querySelector('[data-upload-name]');
+    if (!input) { return; }
+    box.addEventListener('click', function (ev) {
+      if (ev.target === input) { return; }
+      input.click();
+    });
+    input.addEventListener('change', function () {
+      if (name) { name.textContent = (input.files && input.files[0]) ? input.files[0].name : 'No file chosen'; }
+    });
+  });
+
   /* ---- Before / after drag slider ----
      The divider is dragged by the on-image circular handle, or moved
      with the arrow keys (the slider is focusable, role="slider").
