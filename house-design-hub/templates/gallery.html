@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}House Design Gallery: Browse {{ '{:,}'.format(total) }} Plans in 2D, 3D and 4D{% endblock %}
+{% block desc %}Browse and filter {{ '{:,}'.format(total) }} house designs by style, bedrooms, floors and direction.
+Every plan has a 2D floor plan, 3D model and cost estimate.{% endblock %}
+{% block content %}
+<h1 data-i18n="nav_gallery">{{ T('nav_gallery') }}</h1>
+<p>Browse drawn concept plans by style, bedrooms and facing, or explore the <a href="#design-references">35 design references</a> and <a href="{{ url_for('renders_gallery') }}">3D renders gallery</a>.</p>
+<div class="gallery-toolbar">
+  <div class="quick-filter-bar" role="group" aria-label="Quick filters">
+    <button type="button" class="quick-filter active" data-quick="all" aria-pressed="true">All</button>
+    <button type="button" class="quick-filter" data-quick="1" aria-pressed="false">1 BHK</button>
+    <button type="button" class="quick-filter" data-quick="2" aria-pressed="false">2 BHK</button>
+    <button type="button" class="quick-filter" data-quick="3" aria-pressed="false">3 BHK</button>
+    <button type="button" class="quick-filter" data-quick="north" aria-pressed="false">North Facing</button>
+    <button type="button" class="quick-filter" data-quick="low" aria-pressed="false">Low Cost</button>
+    <button type="button" class="quick-filter" data-quick="modern" aria-pressed="false">Modern</button>
+  </div>
+</div>
+<form class="filters gallery-advanced" id="filters" onsubmit="return false">
+  <input type="search" id="q" data-i18n-ph="search_ph" placeholder="{{ T('search_ph') }}" aria-label="Search">
+  <select id="style" aria-label="Style">
+    <option value="" data-i18n="all">{{ T('all') }}</option>
+    {% for k in STYLE_KEYS %}<option value="{{ k }}" data-i18n="style.{{ k }}">{{ style_en(k) }}</option>{% endfor %}
+  </select>
+  <select id="beds" aria-label="Bedrooms">
+    <option value="">{{ T('bedrooms') }}</option>
+    {% for n in range(1,7) %}<option value="{{ n }}">{{ n }} BHK</option>{% endfor %}
+  </select>
+  <select id="floors" aria-label="Floors">
+    <option value="">{{ T('floors') }}</option>
+    {% for n in range(1,4) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+  </select>
+  <select id="facing" aria-label="Facing">
+    <option value="">{{ T('facing') }}</option>
+    {% for f in ['N','E','S','W'] %}<option value="{{ f }}" data-i18n="{{ f }}">{{ T(f) }}</option>{% endfor %}
+  </select>
+  <select id="sort" aria-label="Sort">
+    <option value="popular" data-i18n="sort_popular">{{ T('sort_popular') }}</option>
+    <option value="cost_asc" data-i18n="sort_cost_asc">{{ T('sort_cost_asc') }}</option>
+    <option value="cost_desc" data-i18n="sort_cost_desc">{{ T('sort_cost_desc') }}</option>
+    <option value="area_desc" data-i18n="sort_area_desc">{{ T('sort_area_desc') }}</option>
+  </select>
+</form>
+<p class="muted" id="resultCount"></p>
+<div class="grid" id="grid"></div>
+<p class="center"><button class="btn" id="more" hidden data-i18n="load_more">{{ T('load_more') }}</button></p>
+<p class="muted center" id="empty" hidden data-i18n="no_results">{{ T('no_results') }}</p>
+<section id="design-references" aria-labelledby="references-title">
+  <h2 id="references-title">Design references</h2>
+  <div class="grid">
+    {% for p in real_photos %}
+    <figure class="card reference-card">
+      <a href="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}">
+        <div class="thumb has-img"><img src="{{ url_for('static', filename='img/real-photos/' ~ p.file) }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy"></div>
+      </a>
+      <figcaption class="body">{{ p.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/plan2d.js') }}"></script>
+<script src="{{ url_for('static', filename='js/cards.js') }}"></script>
+<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/ux-v8.js') }}"></script>
+{% endblock %}

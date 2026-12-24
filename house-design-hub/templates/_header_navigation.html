@@ -1,0 +1,55 @@
+{% macro preview(label) -%}
+  {% set source = MENU_PREVIEWS.get(label) %}
+  {% if source %}
+  <img class="menu-preview" src="{{ url_for('static', filename='img/menu-previews/' ~ source.rsplit('/', 1)[-1].rsplit('.', 1)[0] ~ '.webp') }}"
+       alt="" width="168" height="126" loading="lazy" decoding="async">
+  {% endif %}
+{%- endmacro %}
+<details class="site-menu">
+  <summary>Features</summary>
+  <div class="site-menu-panel features-panel">
+    <div class="feature-picker" aria-label="Feature categories" hidden>
+      {% for category, links in FEATURE_GROUPS %}
+      <button type="button" aria-controls="feature-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ category }}</button>
+      {% endfor %}
+    </div>
+    <div class="feature-content">
+      {% for category, links in FEATURE_GROUPS %}
+      <section id="feature-{{ loop.index }}" class="feature-group">
+        <h2>{{ category }}</h2>
+        <ul class="menu-link-grid">
+          {% for label, href in links %}<li><a class="menu-preview-link" href="{{ SECTION_NAV.feature_destination(label, href) }}">{{ preview(label) }}{{ label }}</a></li>{% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+      <a class="menu-all" href="/features">View all features</a>
+    </div>
+  </div>
+</details>
+<details class="site-menu">
+  <summary>Solutions</summary>
+  <div class="site-menu-panel solutions-panel">
+    <ul class="menu-link-grid">
+      {% for id, label, description, href in SOLUTIONS %}
+      <li><a href="{{ SECTION_NAV.SOLUTION_DESTINATIONS[id] }}" class="menu-preview-link">{{ preview(label) }}
+        <div class="menu-preview-copy"><strong>{{ label }}</strong><span>{{ description }}</span></div></a></li>
+      {% endfor %}
+    </ul>
+    <a class="menu-all" href="/solutions">View all solutions</a>
+  </div>
+</details>
+<details class="site-menu">
+  <summary>Resources</summary>
+  <div class="site-menu-panel resources-panel">
+    <ul>
+      {% for label, description, href in RESOURCE_LINKS %}
+      <li><a href="{{ SECTION_NAV.RESOURCE_DESTINATIONS.get(label, href) }}" class="menu-preview-link">{{ preview(label) }}
+        <div class="menu-preview-copy"><strong>{{ label }}</strong><span>{{ description }}</span></div></a></li>
+      {% endfor %}
+      <li><a href="/ai-studio">AI Design Studio</a></li>
+      <li><a href="/resources" class="menu-preview-link">{{ preview('Design resources') }}Design resources</a></li>
+      <li><a href="{{ url_for('index', _anchor='cost-estimator') }}" class="menu-preview-link">{{ preview('Construction cost estimator') }}Construction cost estimator</a></li>
+    </ul>
+  </div>
+</details>
+<a href="/pricing">Pricing</a>

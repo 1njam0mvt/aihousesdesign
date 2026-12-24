@@ -1,0 +1,432 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
+{% block desc %}{{ page.summary }}{% endblock %}
+{% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
+{% block head %}{% if workbench %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}">{% endif %}{% endblock %}
+{# Workbench macros (Dec 2026 rebuild): option-picker groups and the
+   preview column. They read `workbench` from the caller's context. #}
+{% macro wb_group(group) -%}
+<p class="panel-field">
+  <span>{{ group.label }}</span>
+  <span class="opt-grid" data-opt-group="{{ group.id }}"{% if group.sync_select %} data-sync-select="{{ group.sync_select }}"{% endif %}>
+    {% for opt in group.options %}
+    {% if opt is mapping %}
+    <button type="button" class="opt-btn" data-value="{{ opt.label }}" aria-pressed="{{ 'true' if opt.label == group.default else 'false' }}"{% if opt.sync is defined %} data-sync-value="{{ opt.sync }}"{% endif %}>{{ opt.label }}</button>
+    {% else %}
+    <button type="button" class="opt-btn" data-value="{{ opt }}" aria-pressed="{{ 'true' if opt == group.default else 'false' }}">{{ opt }}</button>
+    {% endif %}
+    {% endfor %}
+  </span>
+</p>
+{%- endmacro %}
+{% macro wb_preview() -%}
+<div>
+  <figure class="preview-box">
+    <img data-chosen-image src="{{ url_for('static', filename=workbench.slider.before if workbench.slider else workbench.hero_image) }}" alt="{{ workbench.slider.before_alt if workbench.slider else workbench.hero_alt }}">
+    <figcaption>Your photo, or the site's example, appears here.</figcaption>
+  </figure>
+  {% if workbench.slider %}
+  <figure class="preview-box" data-result-preview hidden>
+    <img data-example-after src="{{ url_for('static', filename=workbench.slider.after) }}" alt="{{ workbench.slider.after_alt }}">
+    <figcaption>Worked example — the same scene after the tool runs.</figcaption>
+  </figure>
+  {% endif %}
+  {% if workbench.photo_preset %}
+  <img hidden id="photoResult" alt="Result of your requested image operation" style="max-width:100%">
+  <a hidden id="photoDownload" download="house-design.jpg">Download image</a>
+  {% endif %}
+</div>
+{%- endmacro %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  {% for label, href in crumbs %}
+  {% if loop.last %}<span aria-current="page">{{ label }}</span>
+  {% else %}<a href="{{ href }}">{{ label }}</a><span aria-hidden="true"> / </span>{% endif %}
+  {% endfor %}
+</nav>
+<article class="doc section-guide">
+  <header class="section-guide-intro">
+    <div>
+      <h1>{{ page.title }}</h1>
+      {% if page.kind == 'article' %}<p class="muted">AI House Design editorial team · <time datetime="2026-12-12">12 December 2026</time> · 1 min read</p>{% endif %}
+      <p class="lead">{{ page.summary }}</p>
+      <div class="section-guide-actions">
+        <a class="btn primary" href="{{ workbench.studio_link if workbench and workbench.studio_link and not workbench.photo_preset else '#tool-panel' if workbench else '#finish-preview' if finish_surface and not photo_service_configured else '#photo-studio' if photo_task else page.action[1] }}">{{ page.action[0] if workbench else 'Try the finish preview' if finish_surface and not photo_service_configured else 'Try this image tool' if photo_task else page.action[0] }}</a>
+        <a class="btn" href="{{ '/designer' if path == '/pricing' else '/pricing' }}">{{ 'Open AI House Designer' if path == '/pricing' else 'Pricing' }}</a>
+      </div>
+    </div>
+    {% if comparison %}
+    <figure class="design-comparison" data-design-comparison>
+      <div class="design-comparison-images">
+        {% for view, alt in [('before', comparison[1]), ('after', comparison[2])] %}
+        {% set prefix = 'img/features/' ~ comparison[0] ~ '-' ~ view ~ '-' %}
+        <picture class="comparison-{{ view }}">
+          <source type="image/webp" srcset="{% for width in (480, 768, 1200, 1920, 2400) %}{{ url_for('static', filename=prefix ~ width ~ '.webp') }} {{ width }}w{{ ', ' if not loop.last }}{% endfor %}"
+                  sizes="(max-width: 680px) 92vw, 45vw">
+          <img src="{{ url_for('static', filename=prefix ~ '2400.jpg') }}" alt="{{ alt }}" width="2400" height="1600" decoding="async" fetchpriority="{{ 'high' if loop.first else 'low' }}">
+        </picture>
+        {% endfor %}
+      </div>
+      <figcaption>Original AI-generated example showing the starting view and concept.</figcaption>
+      <label hidden>Reveal the redesign <input type="range" min="0" max="100" value="50"></label>
+    </figure>
+    {% else %}
+    <figure>
+      <img src="{{ preview[0] }}" alt="{{ page.alt }}" width="{{ image_size[0] }}" height="{{ image_size[1] }}" fetchpriority="high" decoding="async">
+      <figcaption>{{ page.alt }}</figcaption>
+    </figure>
+    {% endif %}
+  </header>
+
+  {% set studio_link = workbench.studio_link if workbench and workbench.studio_link else {'/features/floor-plan-generator': '/floor-plan-generator', '/features/image-to-cad': '/image-to-dxf',
+                         '/features/ai-house-design': '/ai-3d-model-generator', '/features/home-addition': '/home-addition-visualizer',
+                         '/features/tools/furniture-generator': '/ai-furniture-generator', '/features/image-to-video': '/image-to-video'}.get(path) %}
+  {% if studio_link %}<p><a class="btn" href="{{ studio_link }}">Open split-screen Studio</a></p>{% endif %}
+  {% if workbench %}
+  <div class="tool-page">
+  <section class="tool-panel" id="tool-panel" data-tool-panel aria-labelledby="tool-panel-title">
+    <h2 id="tool-panel-title">{{ workbench.panel_title }}</h2>
+    {% if workbench.badges %}
+    <ul class="badge-row">{% for badge in workbench.badges %}<li>{{ badge }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if workbench.tabs %}
+    {% set first_tab = workbench.tabs[0][0] %}
+    <div class="tabs" data-tabs role="tablist" aria-label="Tool options">
+      {% for tab_id, tab_label in workbench.tabs %}
+      <button type="button" class="tab-btn" data-tab-btn="{{ tab_id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if workbench.tab_sync and tab_id in workbench.tab_sync %} data-sync-select="{{ workbench.tab_sync[tab_id][0] }}" data-sync-value="{{ workbench.tab_sync[tab_id][1] }}"{% endif %}>{{ tab_label }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if workbench.photo_preset %}<form id="photoForm" method="post" enctype="multipart/form-data" action="{{ url_for('pictures.image_request') }}" data-prompt-template="{{ workbench.prompt_template }}">{% else %}<div>{% endif %}
+    {% if workbench.tabs %}
+      {% for tab_id, tab_label in workbench.tabs %}
+      <div class="tab-panel" data-tab-panel="{{ tab_id }}"{% if not loop.first %} hidden{% endif %}>
+        <div class="panel-grid">
+          <div>
+            {% if loop.first %}
+            <p class="panel-field"><label>{{ workbench.upload.label }} <span class="hint">{{ workbench.upload.hint }}</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %} style="display:block;width:100%;margin-top:.4rem"></label></p>
+            {% for group in workbench.groups if group.tab|default(first_tab) == first_tab %}{{ wb_group(group) }}{% endfor %}
+            {% for sel in workbench.selects|default([]) %}
+            <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
+            <select id="wb-{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
+            {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
+            {% endfor %}
+            {% if workbench.photo_preset %}
+            <p class="panel-field"><label for="wb-mode">Operation</label>
+            <select id="wb-mode" name="mode">
+              <option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option>
+              <option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option>
+              <option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option>
+            </select></p>
+            {% endif %}
+            {% if workbench.modal %}
+            <p class="panel-field"><span>{{ workbench.modal.output_label }}: <strong data-room-output>{{ workbench.modal.options[0] }}</strong></span>
+            <button type="button" class="btn" data-open-modal="{{ workbench.modal.id }}">{{ workbench.modal.button_label }}</button></p>
+            {% endif %}
+            {% if workbench.example_images %}
+            <p><button type="button" class="btn" data-open-modal="choose-image-modal">Choose an example image</button></p>
+            {% endif %}
+            {% else %}
+            {% for group in workbench.groups if group.tab|default('') == tab_id %}{{ wb_group(group) }}{% endfor %}
+            {% if tab_id == 'edit' %}
+            <p class="tool-status">Describe the change in the description box below the tabs — say what to keep first, then what to change.</p>
+            {% endif %}
+            {% endif %}
+          </div>
+          {% if loop.first %}{{ wb_preview() }}{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="panel-grid">
+        <div>
+          <p class="panel-field"><label>{{ workbench.upload.label }} <span class="hint">{{ workbench.upload.hint }}</span>
+          <input type="file" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %} style="display:block;width:100%;margin-top:.4rem"></label></p>
+          {% for group in workbench.groups %}{{ wb_group(group) }}{% endfor %}
+          {% for sel in workbench.selects|default([]) %}
+          <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
+          <select id="wb-{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
+          {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
+          {% endfor %}
+          {% if workbench.photo_preset %}
+          <p class="panel-field"><label for="wb-mode">Operation</label>
+          <select id="wb-mode" name="mode">
+            <option value="generate"{% if photo_mode == 'generate' %} selected{% endif %}>Generate an image</option>
+            <option value="redesign"{% if photo_mode == 'redesign' %} selected{% endif %}>Redesign a photo</option>
+            <option value="remove"{% if photo_mode == 'remove' %} selected{% endif %}>Remove an object</option>
+          </select></p>
+          {% endif %}
+          {% if workbench.modal %}
+          <p class="panel-field"><span>{{ workbench.modal.output_label }}: <strong data-room-output>{{ workbench.modal.options[0] }}</strong></span>
+          <button type="button" class="btn" data-open-modal="{{ workbench.modal.id }}">{{ workbench.modal.button_label }}</button></p>
+          {% endif %}
+          {% if workbench.example_images %}
+          <p><button type="button" class="btn" data-open-modal="choose-image-modal">Choose an example image</button></p>
+          {% endif %}
+        </div>
+        {{ wb_preview() }}
+      </div>
+    {% endif %}
+    {% if workbench.photo_preset %}
+      <p class="panel-field">
+        <label for="wb-prompt">Describe the result <span class="hint">Say what to keep first — the openings, the fixed furniture, the floor — then what to change.</span></label>
+        <textarea id="wb-prompt" name="prompt" data-prompt-target required maxlength="1000" rows="4" cols="44" style="max-width:100%">{{ photo_prompt }}</textarea>
+      </p>
+      <p>
+        <button type="submit" class="btn primary"{% if not photo_service_configured %} disabled{% endif %}>Generate concept</button>
+        <button type="button" class="btn" data-show-example>See the worked example</button>
+      </p>
+      <p id="photoStatus" class="tool-status" role="status">{% if photo_service_configured %}Press Generate to make a concept from your photo and the options above.{% else %}AI image generation is temporarily unavailable. You can still explore the illustrated example below.{% endif %}</p>
+    {% else %}
+      {% for btn in workbench.trigger_buttons|default([]) %}
+      <p><button type="button" class="btn{{ ' primary' if btn.primary else '' }}" data-trigger-click="{{ btn.target }}">{{ btn.label }}</button></p>
+      {% endfor %}
+    {% endif %}
+    {% if workbench.photo_preset %}</form>{% else %}</div>{% endif %}
+    {% if workbench.modal %}
+    <dialog class="tool-modal" id="{{ workbench.modal.id }}" aria-labelledby="{{ workbench.modal.id }}-title">
+      <h2 id="{{ workbench.modal.id }}-title">{{ workbench.modal.title }}</h2>
+      <div class="modal-grid">
+        {% for option in workbench.modal.options %}
+        <button type="button" data-pick-room="{{ option }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ option }}</button>
+        {% endfor %}
+      </div>
+      <button type="button" class="btn modal-close" data-close-modal>Done</button>
+    </dialog>
+    {% endif %}
+    {% if workbench.example_images %}
+    <dialog class="tool-modal" id="choose-image-modal" aria-labelledby="choose-image-title">
+      <h2 id="choose-image-title">Choose an example image</h2>
+      <p>These are free-to-use example photos. Pick one to see the panel layout, or upload your own photo instead.</p>
+      <div class="modal-grid">
+        {% for src, alt, label in workbench.example_images %}
+        <button type="button" data-pick-image="{{ url_for('static', filename=src) }}" data-pick-alt="{{ alt }}"><img src="{{ url_for('static', filename=src) }}" alt="">{{ label }}</button>
+        {% endfor %}
+      </div>
+      <button type="button" class="btn modal-close" data-close-modal>Cancel</button>
+    </dialog>
+    {% endif %}
+  </section>
+  {% if workbench.slider %}
+  <section class="tool-section" aria-labelledby="wb-ba-title">
+    <h2 id="wb-ba-title">{{ workbench.slider.title }}</h2>
+    <p class="section-lead">{{ workbench.slider.lead }}</p>
+    <div class="ba-slider" data-ba-slider>
+      <img src="{{ url_for('static', filename=workbench.slider.before) }}" alt="{{ workbench.slider.before_alt }}">
+      <img class="ba-after{{ ' ba-wood' if workbench.slider.wood_tint else '' }}" src="{{ url_for('static', filename=workbench.slider.after) }}" alt="{{ workbench.slider.after_alt }}">
+      <span class="ba-tag before">{{ workbench.slider.before_label|default('Before') }}</span>
+      <span class="ba-tag after">{{ workbench.slider.after_label|default('After') }}</span>
+      <span class="ba-handle" aria-hidden="true"></span>
+    </div>
+    <input class="ba-range" type="range" min="0" max="100" value="50" data-ba-range aria-label="Reveal the after image">
+    <p class="ba-note">{{ workbench.slider.note }}</p>
+  </section>
+  {% endif %}
+  {% if workbench.capabilities %}
+  <section class="tool-section" aria-labelledby="wb-cap-title">
+    <h2 id="wb-cap-title">{{ workbench.capabilities.title }}</h2>
+    <div class="cap-grid">
+      {% for heading, body in workbench.capabilities['items'] %}
+      <div class="cap-card"><h3>{{ heading }}</h3><p>{{ body }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% if workbench.why %}
+  <section class="tool-section" aria-labelledby="wb-why-title">
+    <h2 id="wb-why-title">{{ workbench.why.title }}</h2>
+    <div class="why-grid">
+      {% for heading, body in workbench.why['items'] %}
+      <div class="why-card"><h3>{{ heading }}</h3><p>{{ body }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% if workbench.steps %}
+  <section class="tool-section" id="how-it-works" aria-labelledby="wb-how-title">
+    <h2 id="wb-how-title">{{ workbench.steps.title }}</h2>
+    <ol class="steps">
+      {% for heading, body in workbench.steps['items'] %}
+      <li><h3>{{ heading }}</h3><p>{{ body }}</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+  {% if workbench.explore %}
+  <section class="tool-section" aria-labelledby="wb-explore-title">
+    <h2 id="wb-explore-title">{{ workbench.explore.title }}</h2>
+    <div class="explore-grid">
+      {% for label, body, image, href in workbench.explore.cards %}
+      <div class="explore-card">
+        <img src="{{ url_for('static', filename=image) }}" alt="{{ label }}" loading="lazy">
+        <div><h3>{{ label }}</h3><p>{{ body }}</p><a href="{{ href }}">Open {{ label }} →</a></div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% if workbench.faq %}
+  <section class="tool-section" aria-labelledby="wb-faq-title">
+    <h2 id="wb-faq-title">Frequently asked questions</h2>
+    {% for question, answer in workbench.faq %}
+    <details class="faq-item"><summary>{{ question }}</summary><p>{{ answer }}</p></details>
+    {% endfor %}
+  </section>
+  {% endif %}
+  </div>
+  {% endif %}
+  {% if room_reel or room_animation %}{% include "_room_animation.html" %}{% endif %}
+
+  {% if media_examples %}
+  <section aria-labelledby="workflow-examples">
+    <h2 id="workflow-examples">Examples to compare</h2>
+    <div class="comparison-grid">
+    {% for filename, alt, size in media_examples %}
+      <figure>
+        <img src="{{ url_for('static', filename='img/' ~ filename) }}" alt="{{ alt }}" width="{{ size[0] }}" height="{{ size[1] }}"
+             loading="lazy" decoding="async" style="max-width:100%;height:auto">
+        <figcaption>{{ alt }}. Concept reference.</figcaption>
+      </figure>
+    {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if finish_surface %}{% include "_finish_preview.html" %}{% endif %}
+  {% if photo_task and not workbench %}
+  {% set inline_photo = true %}
+  {% include "_photo_workflow.html" %}
+  {% endif %}
+
+  {% if page.sections and page.kind in ('resource', 'article') %}
+  <nav aria-label="On this page" class="section-guide-toc">
+    <ol>{% for heading, body in page.sections %}<li><a href="#topic-{{ loop.index }}">{{ heading }}</a></li>{% endfor %}</ol>
+  </nav>
+  {% endif %}
+
+  {% for heading, body in page.sections %}
+  {% if not (workbench and heading == "How it works") %}
+  <section aria-labelledby="topic-{{ loop.index }}">
+    <h2 id="topic-{{ loop.index }}">{{ heading }}</h2>
+    <p>{{ body }}</p>
+  </section>
+  {% endif %}
+  {% endfor %}
+
+  {% for lang, direction, heading, body in language_guides %}
+  <section lang="{{ lang }}" dir="{{ direction }}"><h2>{{ heading }}</h2><p>{{ body }}</p></section>
+  {% endfor %}
+
+  {% if construction_reel %}
+  <section aria-labelledby="construction-example">
+    <h2 id="construction-example">Courtyard House construction example</h2>
+    <video controls muted playsinline preload="none" width="1120" height="630"
+          style="width:100%;height:auto" poster="{{ url_for('static', filename='img/courtyard-foundation.jpg') }}"
+          aria-label="Silent animation of the Courtyard House from foundation to completion">
+      <source src="{{ url_for('static', filename='video/courtyard-construction.mp4') }}" type="video/mp4">
+    </video>
+    <p>The silent film rotates through foundations, structure, walls, roof, finishing and the completed house. Use the sequence as a reference when planning a presentation for your own concept.</p>
+  </section>
+  {% elif path == '/features/layout-self-audit' %}
+  <section aria-labelledby="audit-checklist">
+    <h2 id="audit-checklist">Sample layout review</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Check</th><th scope="col">Example observation</th><th scope="col">Next action</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Door swing</th><td>Open bathroom door crosses the basin footprint</td><td>Compare an alternative swing and verify its clearance on the measured plan.</td></tr>
+        <tr><th scope="row">Furniture access</th><td>Wardrobe drawer opens into the path beside the bed</td><td>Measure the remaining clear passage with the drawer open.</td></tr>
+        <tr><th scope="row">Kitchen circulation</th><td>Open dishwasher blocks the only through route</td><td>Test a different appliance location and verify the services.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  {% elif path == '/features/quantity-takeoff-shopping-list' %}
+  <section aria-labelledby="takeoff-sample">
+    <h2 id="takeoff-sample">Sample takeoff for a 4 m ? 3 m room</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Item</th><th scope="col">Measure</th><th scope="col">Concept quantity</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Floor finish</th><td>4 m ? 3 m</td><td>12 m? before supplier allowance</td></tr>
+        <tr><th scope="row">Skirting</th><td>2 ? (4 m + 3 m)</td><td>14 m before doorway deductions</td></tr>
+        <tr><th scope="row">Wall paint</th><td>Perimeter ? measured wall height</td><td>Deduct openings, then apply product coverage per coat</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  {% endif %}
+
+  {% if solution_plan %}
+  <section aria-labelledby="solution-plan-example">
+    <h2 id="solution-plan-example">Explore a measured catalogue concept</h2>
+    <p>{{ solution_plan.w }} ? {{ solution_plan.d }} ft plot, {{ solution_plan.beds }} bedrooms,
+      {{ solution_plan.floors }} {{ 'storey' if solution_plan.floors == 1 else 'storeys' }},
+      and {{ '{:,}'.format(solution_plan.built_area) }} sq ft of estimated built area.</p>
+    <a href="{{ url_for('design', design_id=solution_plan.id) }}">Open the dimensioned plan, 3D model and elevation</a>
+  </section>
+  {% endif %}
+
+  {% if plans %}
+  <section aria-labelledby="example-plans">
+    <h2 id="example-plans">Compare by plot, bedrooms and orientation</h2>
+    {% if path == '/features/chat-edit-design' %}<p>Each link opens a separate saved catalogue concept. Keep the original link while opening a second plan to compare room sizes and circulation.</p>{% endif %}
+    <ul class="section-guide-list">
+      {% for plan in plans %}<li>
+        <a href="{{ url_for('design', design_id=plan.id) }}">{{ plan.name }}</a>
+        <span>{{ plan.built_area }} sq ft estimated built area. Includes dimensioned plan, model and front elevations.</span>
+      </li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if directory %}
+  <section aria-labelledby="section-directory" data-section-directory>
+    <h2 id="section-directory">Browse {{ page.title }}</h2>
+    <label hidden>Filter this directory <input type="search" autocomplete="off" data-section-filter></label>
+    <p role="status" hidden data-section-empty>No matching pages. Try a different search.</p>
+    <ul class="section-guide-list">
+    {% for href, label, detail in directory %}
+      <li><a href="{{ href }}">{{ label }}</a><span>{{ detail }}</span></li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if workbench %}
+  <section class="tool-page cta-band" aria-labelledby="wb-cta-title">
+    <h2 id="wb-cta-title">{{ workbench.cta.title }}</h2>
+    <p>{{ workbench.cta.body }}</p>
+    <a class="btn primary" href="#tool-panel">{{ workbench.cta.button }}</a>
+  </section>
+  {% endif %}
+
+  {% if not workbench %}
+  <section aria-labelledby="section-faq">
+    <h2 id="section-faq">Frequently asked questions</h2>
+    {% for question, answer in faqs %}
+    <details class="faq-item"><summary>{{ question }}</summary><p>{{ answer }}</p></details>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if page.related %}
+  <section aria-labelledby="related-section"><h2 id="related-section">Continue exploring</h2>
+    <ul>{% for href in page.related if href != path %}
+      {% set related_page = SECTION_NAV.PAGES.get(href) %}
+      <li><a href="{{ href }}">{{ related_page.title if related_page else SECTION_NAV.HUBS.get(href, (href.strip('/').replace('-', ' ')|title,))[0] }}</a></li>
+    {% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  <p class="section-guide-actions">
+    <a class="btn primary" href="{{ url_for('designer') }}">Start designing</a>
+    <a class="btn" href="{{ url_for('gallery') }}">Browse house plans</a>
+    {% if path != '/pricing' %}<a class="btn" href="/pricing">See pricing</a>{% endif %}
+  </p>
+</article>
+{% endblock %}
+{% block scripts %}
+{% if workbench %}<script defer src="{{ url_for('static', filename='js/tools-v1.js') }}"></script>{% endif %}
+{% if room_animation %}<script defer src="{{ url_for('static', filename='js/room-animation.js') }}"></script>{% endif %}
+{% if finish_surface %}<script defer src="{{ url_for('static', filename='js/finish-preview.js') }}"></script>{% endif %}
+{% if photo_task or (workbench and workbench.photo_preset) %}<script defer src="{{ url_for('static', filename='js/studio-images.js') }}"></script>{% endif %}
+{% if directory or comparison %}<script defer src="{{ url_for('static', filename='js/section-directory.js') }}"></script>{% endif %}
+{% endblock %}

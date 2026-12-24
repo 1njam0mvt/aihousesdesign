@@ -1,0 +1,212 @@
+'use strict';
+
+for (const editor of document.querySelectorAll('[data-room-animation]')) {
+    const controlsByName = Object.fromEntries(
+        ['canvas','before','after','sample','motion','framing','quality','transition','mode','day-night','duration','preview','download','status']
+            .map(name => [name,editor.querySelector('[data-room-' + name + ']')])
+    );
+    const field = name => controlsByName[name];
+    const canvas = field('canvas');
+    const ctx = canvas.getContext('2d', {alpha: false});
+    const frames = {before: null, after: null};
+    const controls = [...editor.querySelectorAll('input, select, button')];
+    const status = message => { field('status').textContent = message; };
+    const choices = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    const mime = typeof MediaRecorder !== 'undefined' && typeof canvas.captureStream === 'function'
+        ? choices.find(type => MediaRecorder.isTypeSupported(type)) : null;
+    let busy = false;
+    let loadNumber = 0;
+
+    function sync() {
+        controls.forEach(control => { control.disabled = busy; });
+        field('preview').disabled = busy || !frames.before;
+        field('download').disabled = busy || !frames.before || !mime;
+    }
+
+    function cover(image, progress, shift = 0) {
+        const motion = field('motion').value;
+        const zoom = motion === 'pull' ? 1 + .14 * (1 - progress) :
+            motion === 'push' || motion.startsWith('push-') ? 1 + .14 * progress : 1.13;
+        const width = canvas.width, height = canvas.height;
+        const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight) * zoom;
+        const sw = image.naturalWidth * scale, sh = image.naturalHeight * scale;
+        const offset = .25 + .5 * progress;
+        const x = ['pan','push-right'].includes(motion) ? offset :
+            ['pan-left','push-left'].includes(motion) ? 1-offset : .5;
+        const y = motion === 'move-down' ? offset : motion === 'move-up' ? 1-offset : .5;
+        ctx.drawImage(image, (width-sw)*x, (height-sh)*y + shift, sw, sh);
+    }
+
+    function frame(progress) {
+        const time = progress * progress * (3 - 2 * progress);
+        ctx.globalAlpha = 1;
+        cover(frames.before, time);
+        if (frames.after && field('mode')?.value !== 'drone') {
+            const transition = Math.max(0, Math.min(1, (progress - .22) / .5));
+            ctx.save();
+            const effect = field('transition').value;
+            let shift = 0;
+            if (effect === 'drop' || effect === 'bounce') {
+                const remaining = 1 - transition;
+                const amplitude = effect === 'drop' ? 1 : Math.abs(Math.cos(transition * Math.PI * 3));
+                shift = -canvas.height * remaining ** 2 * amplitude;
+            } else if (effect === 'iris') {
+                ctx.beginPath();
+                ctx.arc(canvas.width / 2, canvas.height / 2,
+                    Math.hypot(canvas.width, canvas.height) * transition / 2, 0, 2 * Math.PI);
+                ctx.clip();
+            } else if (effect === 'wipe' || effect === 'light') {
+                ctx.beginPath();
+                ctx.rect(0, 0, canvas.width * transition, canvas.height);
+                ctx.clip();
+            } else if (field('transition').value === 'cut') {
+                ctx.globalAlpha = progress < .5 ? 0 : 1;
+            } else {
+                ctx.globalAlpha = transition * transition * (3 - 2 * transition);
+            }
+            cover(frames.after, time, shift);
+            ctx.restore();
+            if (effect === 'light' && transition > 0 && transition < 1) {
+                const edge = canvas.width * transition;
+                const glow = ctx.createLinearGradient(edge - 70, 0, edge + 70, 0);
+                glow.addColorStop(0, 'transparent');
+                glow.addColorStop(.5, 'rgba(255,244,198,.75)');
+                glow.addColorStop(1, 'transparent');
+                ctx.fillStyle = glow;
+                ctx.fillRect(edge - 70, 0, 140, canvas.height);
+            }
+        }
+        if (field('day-night')?.checked) {
+            ctx.fillStyle = 'rgba(8,23,65,' + (.58 * Math.sin(Math.PI * progress) ** 2) + ')';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    function resize() {
+        if (!frames.before) return;
+        const short = Number(field('quality').value);
+        const long = Math.round(short * 16 / 9);
+        const portrait = field('framing').value === 'portrait';
+        canvas.width = portrait ? short : long;
+        canvas.height = portrait ? long : short;
+        canvas.hidden = false;
+        frame(0);
+    }
+
+    async function read(source) {
+        const image = new Image();
+        image.src = source;
+        await image.decode();
+        return image;
+    }
+
+    async function load(callback) {
+        const ticket = ++loadNumber;
+        status('Opening photos…');
+        try {
+            const updates = await callback();
+            if (ticket !== loadNumber) return;
+            Object.assign(frames, updates);
+            resize();
+            status(frames.before ? (mime ? 'Ready to preview or download.' : 'Preview is available. This browser does not support recording.')
+                : 'Select a starting photo.');
+        } catch {
+            if (ticket === loadNumber) status('Could not open that photo. Choose a JPEG, PNG or WebP.');
+        } finally { sync(); }
+    }
+
+    function fileChanged(key, file) {
+        if (!file) {
+            load(() => ({[key]: null}));
+            if (key === 'before') canvas.hidden = true;
+            return;
+        }
+        if (file.size > 12_000_000) return status('Choose a photo under 12 MB.');
+        load(async () => {
+            const url = URL.createObjectURL(file);
+            try { return {[key]: await read(url)}; } finally { URL.revokeObjectURL(url); }
+        });
+    }
+
+    for (const key of ['before', 'after']) {
+        field(key).addEventListener('change', event => fileChanged(key, event.target.files[0]));
+    }
+    field('sample').addEventListener('click', () => load(async () => {
+        const [before, after] = await Promise.all([read(editor.dataset.before), read(editor.dataset.after)]);
+        field('before').value = field('after').value = '';
+        return {before, after};
+    }));
+    for (const key of ['motion', 'framing', 'quality', 'transition']) field(key).addEventListener('change', resize);
+
+    field('mode')?.addEventListener('change', () => {
+        const drone = field('mode').value === 'drone';
+        editor.querySelector('[data-room-final-photo]').hidden = drone;
+        editor.querySelector('[data-room-effect]').hidden = drone;
+        resize();
+    });
+    field('day-night')?.addEventListener('change', resize);
+
+    function play() {
+        const start = performance.now();
+        const duration = Number(field('duration').value) * 1000;
+        return new Promise(resolve => {
+            function tick(now) {
+                const progress = Math.min(1, (now - start) / duration);
+                frame(progress);
+                if (progress < 1) requestAnimationFrame(tick);
+                else resolve();
+            }
+            requestAnimationFrame(tick);
+        });
+    }
+
+    function downloadVideo(blob) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = mime.startsWith('video/mp4') ? 'room-animation.mp4' : 'room-animation.webm';
+        link.click();
+        editor.dispatchEvent(new CustomEvent('studio:video-result', {
+            bubbles: true, detail: {blob, filename: link.download}
+        }));
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function run(record) {
+        if (busy || !frames.before || (record && !mime)) return;
+        busy = true;
+        sync();
+        resize();
+        let stream, recorder, result;
+        status(record ? 'Recording. Keep this tab open until the video is ready.' : 'Playing preview…');
+        try {
+            if (record) {
+                stream = canvas.captureStream(30);
+                recorder = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 4_000_000});
+                result = new Promise((resolve, reject) => {
+                    const parts = [];
+                    recorder.ondataavailable = event => { if (event.data.size) parts.push(event.data); };
+                    recorder.onstop = () => resolve(new Blob(parts, {type: mime}));
+                    recorder.onerror = () => reject(new Error('Could not record this video.'));
+                });
+                recorder.start();
+                await Promise.race([play(), result]);
+                if (recorder.state === 'recording') recorder.stop();
+                const blob = await result;
+                if (!blob.size) throw new Error('No video was recorded.');
+                downloadVideo(blob);
+            } else await play();
+            status(record ? 'Your video is ready.' : 'Preview finished.');
+        } catch (error) {
+            status(error.message || 'Could not create the video.');
+        } finally {
+            if (stream) stream.getTracks().forEach(track => track.stop());
+            busy = false;
+            sync();
+        }
+    }
+
+    field('preview').addEventListener('click', () => run(false));
+    field('download').addEventListener('click', () => run(true));
+    sync();
+}

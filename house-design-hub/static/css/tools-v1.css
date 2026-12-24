@@ -1,0 +1,135 @@
+/* AI House Design — video tool pages (tools-v1.css)
+   Added for the four tool landing pages built from the home-design.ai video
+   walkthroughs (Dec 2026): AI Interior Design, AI Cabinet Design,
+   AI Room Cleaner, AI Virtual Tour.
+   COLOURS — matched to the live site (white / dark black / greenish), from
+   the site's own zip (base 44821ffa): light theme --ds-ink #1A1A1A,
+   --ds-surface #fff, --ds-warm #F6F6F6, --ds-border #E5E5E5, green
+   #235d42 (theme-color) / #2D8A5E (accent-color). No pale sage, no cream.
+   This file is additive: it does not change any existing site CSS. */
+
+.tool-page { --hd-green: #235d42; --hd-green-2: #2D8A5E; --hd-green-dark: #1a4632;
+  --hd-ink: #1A1A1A; --hd-muted: #555555; --hd-line: #E5E5E5; --hd-warm: #F6F6F6;
+  --hd-card: #fff; background: #fff; color: var(--hd-ink); }
+
+.tool-hero { background: #fff; border: 1px solid var(--hd-line); border-radius: 18px;
+  padding: 2rem 1.5rem; display: grid; gap: 1.25rem; margin: 1.25rem 0 2rem; }
+@media (min-width: 860px) { .tool-hero { grid-template-columns: 1.1fr .9fr; align-items: center; padding: 2.5rem 2rem; } }
+.tool-hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.12; margin: .35rem 0 .6rem; color: var(--hd-ink); }
+.tool-hero .lead { font-size: 1.08rem; color: var(--hd-muted); max-width: 34rem; }
+.tool-hero figure { margin: 0; }
+.tool-hero figure img { width: 100%; height: auto; border-radius: 14px; display: block; }
+.tool-hero figcaption { font-size: .85rem; color: var(--hd-muted); margin-top: .4rem; }
+.promo-label { background: var(--hd-green); color: #fff; border-radius: 999px; padding: .25rem .7rem; font-size: .85rem; font-weight: 600; }
+.badge-row { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: .9rem 0 0; padding: 0; }
+.badge-row li { background: var(--hd-warm); border: 1px solid var(--hd-line); border-radius: 999px;
+  padding: .3rem .75rem; font-size: .85rem; font-weight: 600; color: var(--hd-green-dark); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+.tool-page .btn { display: inline-block; border: 1px solid var(--hd-ink); border-radius: 10px;
+  padding: .65rem 1.1rem; font-weight: 600; text-decoration: none; color: var(--hd-ink);
+  background: #fff; cursor: pointer; font-size: 1rem; }
+.tool-page .btn.primary { background: var(--hd-green); border-color: var(--hd-green); color: #fff; }
+.tool-page .btn.primary:hover { background: var(--hd-green-dark); border-color: var(--hd-green-dark); }
+.tool-page .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.tool-panel { border: 1px solid var(--hd-line); border-radius: 16px; background: var(--hd-card);
+  padding: 1.25rem; margin: 0 0 2rem; }
+.tool-panel h2 { margin-top: 0; color: var(--hd-ink); }
+.panel-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 860px) { .panel-grid { grid-template-columns: 380px 1fr; } }
+.panel-field { margin: 0 0 1rem; }
+.panel-field > span, .panel-field > label { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
+.panel-field .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
+.opt-grid { display: flex; flex-wrap: wrap; gap: .45rem; }
+.opt-btn { border: 1px solid var(--hd-line); background: #fff; color: var(--hd-ink); border-radius: 999px;
+  padding: .42rem .8rem; font-size: .92rem; cursor: pointer; }
+.opt-btn[aria-pressed="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+.opt-btn:hover { border-color: var(--hd-green); }
+.panel-field select, .panel-field input[type="text"], .panel-field textarea {
+  width: 100%; padding: .55rem .65rem; border: 1px solid var(--hd-line); border-radius: 9px; font: inherit; color: var(--hd-ink); background: #fff; }
+.panel-field textarea { min-height: 5.5rem; resize: vertical; }
+.tabs { display: flex; gap: .4rem; margin-bottom: 1rem; }
+.tab-btn { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink); border-radius: 9px 9px 0 0;
+  padding: .55rem 1rem; font-weight: 600; cursor: pointer; border-bottom: none; }
+.tab-btn[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+.tab-panel[hidden] { display: none; }
+.tool-status { background: var(--hd-warm); border: 1px solid var(--hd-line); border-radius: 10px;
+  padding: .7rem .9rem; font-size: .95rem; margin: .9rem 0 0; color: var(--hd-ink); }
+.tool-status strong { color: var(--hd-green-dark); }
+.preview-box { border: 1px solid var(--hd-line); border-radius: 12px; padding: .75rem; background: #fff; }
+.preview-box img, .preview-box canvas, .preview-box video { width: 100%; height: auto; border-radius: 10px; display: block; background: #1A1A1A; transition: opacity .5s ease; }
+.preview-box figcaption { font-size: .85rem; color: var(--hd-muted); margin-top: .45rem; }
+.qa-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+
+/* Before / after drag slider — SMOOTH transitions.
+   The reveal eases (0.5s, ease-out cubic) when the position changes via the
+   range input or a tap; while the pointer is dragging, the transition is
+   suspended so the handle follows the finger exactly. Both images share one
+   aspect ratio (16:10, object-fit cover) so the wipe never jumps geometry. */
+.ba-slider { position: relative; overflow: hidden; border-radius: 12px; line-height: 0;
+  touch-action: none; user-select: none; background: #1A1A1A; }
+.ba-slider img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+  filter: saturate(.97) contrast(1.02); }
+.ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
+  transition: clip-path .5s cubic-bezier(.22, .61, .36, 1); will-change: clip-path; }
+.ba-after.ba-wood { filter: sepia(.38) saturate(1.25) hue-rotate(-12deg) brightness(.98) contrast(1.02); }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25); transform: translateX(-50%);
+  transition: left .5s cubic-bezier(.22, .61, .36, 1); }
+.ba-slider.dragging .ba-after, .ba-slider.dragging .ba-handle { transition: none; }
+.ba-handle::after { content: "◂ ▸"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: #fff; color: var(--hd-green-dark); font-size: .8rem; padding: .45rem .55rem;
+  border-radius: 999px; box-shadow: 0 1px 6px rgba(0,0,0,.3); white-space: nowrap; }
+.ba-tag { position: absolute; top: .6rem; z-index: 2; background: rgba(0,0,0,.65); color: #fff;
+  font-size: .8rem; padding: .25rem .6rem; border-radius: 999px; line-height: 1.4; }
+.ba-tag.before { left: .6rem; } .ba-tag.after { right: .6rem; }
+.ba-range { width: 100%; margin-top: .6rem; accent-color: var(--hd-green-2); }
+.ba-note { font-size: .88rem; color: var(--hd-muted); margin-top: .45rem; }
+
+.tool-section { margin: 0 0 2.25rem; }
+.tool-section > h2 { font-size: 1.5rem; margin-bottom: .4rem; color: var(--hd-ink); }
+.tool-section > .section-lead { color: var(--hd-muted); max-width: 46rem; }
+.cap-grid, .why-grid { display: grid; gap: .9rem; margin-top: 1rem; }
+@media (min-width: 700px) { .cap-grid, .why-grid { grid-template-columns: repeat(3, 1fr); } }
+.cap-card, .why-card { border: 1px solid var(--hd-line); border-radius: 14px; background: #fff; padding: 1.1rem; }
+.cap-card h3, .why-card h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: var(--hd-ink); }
+.cap-card p, .why-card p { margin: 0; color: var(--hd-muted); font-size: .96rem; }
+.steps { counter-reset: step; display: grid; gap: .9rem; margin-top: 1rem; padding: 0; list-style: none; }
+@media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { border: 1px solid var(--hd-line); border-radius: 14px; background: #fff; padding: 1.1rem; }
+.steps li::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center;
+  width: 2rem; height: 2rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-weight: 700; margin-bottom: .5rem; }
+.steps h3 { margin: 0 0 .3rem; color: var(--hd-ink); } .steps p { margin: 0; color: var(--hd-muted); }
+.explore-grid { display: grid; gap: .9rem; margin-top: 1rem; }
+@media (min-width: 700px) { .explore-grid { grid-template-columns: repeat(3, 1fr); } }
+.explore-card { border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
+.explore-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+.explore-card div { padding: .85rem 1rem 1rem; }
+.explore-card h3 { margin: 0 0 .3rem; font-size: 1.02rem; color: var(--hd-ink); }
+.explore-card p { margin: 0 0 .6rem; color: var(--hd-muted); font-size: .93rem; }
+.explore-card a { font-weight: 600; color: var(--hd-green); }
+.tool-page .faq-item { border: 1px solid var(--hd-line); border-radius: 12px; background: #fff; padding: .85rem 1rem; margin-bottom: .6rem; }
+.tool-page .faq-item summary { font-weight: 600; cursor: pointer; color: var(--hd-ink); }
+.tool-page .faq-item p { color: var(--hd-muted); margin: .5rem 0 0; }
+.cta-band { background: #1A1A1A; color: #fff; border-radius: 18px; padding: 2rem 1.5rem; text-align: center; }
+.cta-band h2 { color: #fff; margin: 0 0 .5rem; }
+.cta-band p { opacity: .92; margin: 0 0 1.1rem; }
+.cta-band .btn.primary { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+.idea-grid { display: grid; gap: .9rem; margin-top: 1rem; }
+@media (min-width: 700px) { .idea-grid { grid-template-columns: repeat(3, 1fr); } }
+.idea-card { border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
+.idea-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.idea-card div { padding: .85rem 1rem 1rem; }
+.idea-card h3 { margin: 0 0 .3rem; font-size: 1.02rem; color: var(--hd-ink); }
+.idea-card p { margin: 0; color: var(--hd-muted); font-size: .93rem; }
+
+/* Modal (Choose a room type / Choose an image) */
+.tool-modal { border: none; border-radius: 16px; padding: 1.25rem; max-width: 640px; width: calc(100vw - 2rem); }
+.tool-modal::backdrop { background: rgba(0,0,0,.55); }
+.tool-modal h2 { margin-top: 0; color: var(--hd-ink); }
+.modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
+.modal-grid button { border: 1px solid var(--hd-line); border-radius: 10px; background: #fff;
+  padding: .6rem .4rem; cursor: pointer; font-size: .92rem; color: var(--hd-ink); }
+.modal-grid button:hover, .modal-grid button[aria-pressed="true"] { border-color: var(--hd-green); background: var(--hd-warm); }
+.modal-grid img { width: 100%; height: 90px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: .35rem; }
+.modal-close { margin-top: .5rem; }
