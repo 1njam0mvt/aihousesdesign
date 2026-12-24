@@ -880,6 +880,8 @@ WORKBENCH = {
         ),
         "hero_image": "img/tools/interior-empty-living-room.jpg",
         "hero_alt": "Bright empty modern room with white walls, dark wood floor and a large black-framed window",
+        "hero_section_image": "img/tools/interior-living-room-white-couch.jpg",
+        "hero_section_alt": "Living room with a white sofa",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your room concept",
         "tool_switcher": TOOL_SWITCHER_ALL,
@@ -1600,6 +1602,8 @@ WORKBENCH.update({
         ),
         hero_image="img/tools/interior-furnished-living-room-sofa-chairs.jpg",
         hero_alt="Furnished living room with a sofa and chairs",
+        hero_section_image="img/tools/interior-living-room-plant-filled.jpg",
+        hero_section_alt="Living room decorated with plants and soft furnishings",
         panel_title="Find your decor idea",
         upload={
             "label": "Upload a room photo",
@@ -1699,6 +1703,8 @@ WORKBENCH.update({
         ),
         hero_image="img/tools/interior-sunroom-large-windows.jpg",
         hero_alt="Bright empty sunroom with large windows on two walls and a ceiling fan",
+        hero_section_image="img/tools/interior-conservatory-windows.jpg",
+        hero_section_alt="Bright conservatory with large windows and daylight",
         panel_title="Design your windows",
         upload={
             "label": "Upload a room photo",
@@ -1798,6 +1804,8 @@ WORKBENCH.update({
         ),
         hero_image="img/tools/interior-empty-room-hardwood.jpg",
         hero_alt="Bright empty room with polished hardwood floors, light tan walls and a large window",
+        hero_section_image="img/tools/interior-bedroom-grey-carpet.jpg",
+        hero_section_alt="Bedroom with a grey carpet floor",
         panel_title="Design your floor",
         upload={
             "label": "Upload a room photo",
@@ -1897,6 +1905,8 @@ WORKBENCH.update({
         ),
         hero_image="img/tools/interior-wide-panoramic.jpg",
         hero_alt="Wide living room with chairs near a lamp and a wooden bookcase",
+        hero_section_image="img/tools/interior-dining-room-wooden-set.jpg",
+        hero_section_alt="Dining room with a white ceiling and a statement chandelier",
         panel_title="Design your ceiling",
         upload={
             "label": "Upload a room photo",
@@ -1996,6 +2006,8 @@ WORKBENCH.update({
         ),
         hero_image="img/tools/interior-furnished-living-room.jpg",
         hero_alt="Furnished loft living room with an emerald sofa against a brick wall",
+        hero_section_image="img/tools/interior-bedroom-grey-walls.jpg",
+        hero_section_alt="Bedroom with grey feature walls",
         panel_title="Design your walls",
         upload={
             "label": "Upload a room photo",

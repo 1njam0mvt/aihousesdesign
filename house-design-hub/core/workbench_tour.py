@@ -31,6 +31,8 @@ WORKBENCH = {
         "hero_alt": (
             "Furnished living room with a blue velvet sofa, palm plant and round coffee table"
         ),
+        "hero_section_image": "img/tools/interior-living-room-tv.jpg",
+        "hero_section_alt": "Living room with a television",
         "badges": ["Free to try", "No signup", "HD export"],
         "panel_title": "Make a room video",
         "tabs": [("transition", "Transition"), ("drone", "Drone")],
