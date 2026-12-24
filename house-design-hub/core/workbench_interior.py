@@ -715,7 +715,9 @@ WORKBENCH = {
         ),
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your room",
-        "tabs": [("design", "Design"), ("edit", "Edit")],
+        "result_pill": "AI-Generated Result",
+        "floor_plan_link": {"href": "/floor-plan-generator", "label": "Try Floor Plan Rendering"},
+        "tabs": [("design", "Design", "Transform your space"), ("edit", "Edit", "Make specific changes")],
         "upload": {
             "label": "Upload a room photo",
             "hint": "JPG, PNG or WebP.",
@@ -2098,6 +2100,7 @@ WORKBENCH.update({
         "hero_alt": "The same living room empty after the furniture was removed",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Clean your room",
+        "result_pill": "AI-Generated Result",
         "tabs": None,
         "upload": {
             "label": "Upload a room photo",
@@ -2234,6 +2237,7 @@ WORKBENCH.update({
         "hero_alt": "The same bathroom vanity in white with a marble top",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your cabinets",
+        "result_pill": "AI-Generated Result",
         "tabs": None,
         "upload": {
             "label": "Upload a cabinet or room photo",
@@ -2410,6 +2414,7 @@ WORKBENCH.update({
         "hero_alt": "The same living room with new furniture — light grey leather sofa, wood coffee table and light wood TV unit",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Replace your furniture",
+        "result_pill": "AI-Generated Result",
         "tabs": None,
         "upload": {
             "label": "Upload a room photo",
@@ -2550,6 +2555,7 @@ WORKBENCH.update({
         "hero_alt": "The same living room furnished with burnt-orange sofas, a round wood coffee table and a bookshelf",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Generate your furniture",
+        "result_pill": "AI-Generated Result",
         "tabs": None,
         "upload": {
             "label": "Upload a room photo",
