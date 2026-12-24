@@ -398,8 +398,13 @@
       {% endif %}
     </div>
     {% if workbench.hero_image %}
+    {# Dec 2026 hero-dedup fix: the hero below the workbench must NOT repeat
+       the preview photo. On pages without a slider the preview IS hero_image,
+       so those pages carry hero_section_image — a different photo for this
+       figure. Pages with a slider (the eleven sections) leave it unset and
+       keep showing hero_image (the after photo) here, as approved. #}
     <figure>
-      <img src="{{ url_for('static', filename=workbench.hero_image) }}" alt="{{ workbench.hero_alt|default(workbench.hero_title) }}" loading="lazy">
+      <img src="{{ url_for('static', filename=workbench.hero_section_image or workbench.hero_image) }}" alt="{{ workbench.hero_section_alt or workbench.hero_alt|default(workbench.hero_title) }}" loading="lazy">
     </figure>
     {% endif %}
   </section>
