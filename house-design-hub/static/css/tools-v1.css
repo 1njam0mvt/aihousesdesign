@@ -10,12 +10,14 @@
 
 .tool-page { --hd-green: #235d42; --hd-green-2: #2D8A5E; --hd-green-dark: #1a4632;
   --hd-ink: #1A1A1A; --hd-muted: #555555; --hd-line: #E5E5E5; --hd-warm: #F6F6F6;
-  --hd-card: #fff; background: #fff; color: var(--hd-ink); }
+  --hd-card: #fff; --hd-frame: #d8d2c4; --hd-dash: #c6c6c6; --hd-cream: #FAF9F6;
+  --hd-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #fff; color: var(--hd-ink); }
 
 .tool-hero { background: #fff; border: 1px solid var(--hd-line); border-radius: 18px;
   padding: 2rem 1.5rem; display: grid; gap: 1.25rem; margin: 1.25rem 0 2rem; }
 @media (min-width: 860px) { .tool-hero { grid-template-columns: 1.1fr .9fr; align-items: center; padding: 2.5rem 2rem; } }
-.tool-hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.12; margin: .35rem 0 .6rem; color: var(--hd-ink); }
+.tool-hero h1 { font-family: var(--hd-sans); font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800 !important; line-height: 1.1; letter-spacing: -.01em; margin: .35rem 0 .6rem; color: var(--hd-ink); }
 .tool-hero .lead { font-size: 1.08rem; color: var(--hd-muted); max-width: 34rem; }
 .tool-hero figure { margin: 0; }
 .tool-hero figure img { width: 100%; height: auto; border-radius: 14px; display: block; }
@@ -32,8 +34,10 @@
 .tool-page .btn.primary:hover { background: var(--hd-green-dark); border-color: var(--hd-green-dark); }
 .tool-page .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-.tool-panel { border: 1px solid var(--hd-line); border-radius: 16px; background: var(--hd-card);
-  padding: 1.25rem; margin: 0 0 2rem; }
+/* Dec 2026 look pass: no outer box around the workbench (the competitor
+   has none — only the dashed border around the preview). The divider
+   between controls and preview is added on .wb-controls below. */
+.tool-panel { border: none; background: transparent; padding: 0; margin: 0 0 2rem; }
 .tool-panel h2 { margin-top: 0; color: var(--hd-ink); }
 .panel-grid { display: grid; gap: 1.25rem; }
 @media (min-width: 860px) { .panel-grid { grid-template-columns: 380px 1fr; } }
@@ -56,7 +60,7 @@
 .tool-status { background: var(--hd-warm); border: 1px solid var(--hd-line); border-radius: 10px;
   padding: .7rem .9rem; font-size: .95rem; margin: .9rem 0 0; color: var(--hd-ink); }
 .tool-status strong { color: var(--hd-green-dark); }
-.preview-box { border: 1px solid var(--hd-line); border-radius: 12px; padding: .75rem; background: #fff; }
+.preview-box { border: 1px dashed var(--hd-dash); border-radius: 16px; padding: .75rem; background: #fff; }
 .preview-box img, .preview-box canvas, .preview-box video { width: 100%; height: auto; border-radius: 10px; display: block; background: #1A1A1A; transition: opacity .5s ease; }
 .preview-box figcaption { font-size: .85rem; color: var(--hd-muted); margin-top: .45rem; }
 .qa-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
@@ -66,48 +70,65 @@
    range input or a tap; while the pointer is dragging, the transition is
    suspended so the handle follows the finger exactly. Both images share one
    aspect ratio (16:10, object-fit cover) so the wipe never jumps geometry. */
-.ba-slider { position: relative; overflow: hidden; border-radius: 12px; line-height: 0;
+.ba-slider { position: relative; overflow: hidden; border: 1px solid var(--hd-frame); border-radius: 10px; line-height: 0;
   touch-action: none; user-select: none; background: #1A1A1A; }
 .ba-slider img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
   filter: saturate(.97) contrast(1.02); }
 .ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
   transition: clip-path .5s cubic-bezier(.22, .61, .36, 1); will-change: clip-path; }
 .ba-after.ba-wood { filter: sepia(.38) saturate(1.25) hue-rotate(-12deg) brightness(.98) contrast(1.02); }
-.ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff;
+.ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; z-index: 3;
   box-shadow: 0 0 0 1px rgba(0,0,0,.25); transform: translateX(-50%);
   transition: left .5s cubic-bezier(.22, .61, .36, 1); }
 .ba-slider.dragging .ba-after, .ba-slider.dragging .ba-handle { transition: none; }
-.ba-handle::after { content: "◂ ▸"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-  background: #fff; color: var(--hd-green-dark); font-size: .8rem; padding: .45rem .55rem;
-  border-radius: 999px; box-shadow: 0 1px 6px rgba(0,0,0,.3); white-space: nowrap; }
-.ba-tag { position: absolute; bottom: .6rem; z-index: 2; background: rgba(0,0,0,.65); color: #fff;
-  font-size: .8rem; padding: .25rem .6rem; border-radius: 999px; line-height: 1.4; }
+.ba-handle::after { content: "← →"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: #fff; color: var(--hd-green-dark); font-size: .85rem; font-weight: 700; padding: .45rem .55rem;
+  border: 1px solid rgba(0,0,0,.08); border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.35); white-space: nowrap; }
+.ba-tag { position: absolute; top: .6rem; z-index: 2; background: rgba(0,0,0,.65); color: #fff;
+  font-size: .8rem; font-weight: 600; padding: .25rem .6rem; border-radius: 999px; line-height: 1.4; }
 .ba-tag.before { left: .6rem; } .ba-tag.after { right: .6rem; }
 .tool-section { margin: 0 0 2.25rem; }
-.tool-section > h2 { font-size: 1.5rem; margin-bottom: .4rem; color: var(--hd-ink); }
+/* Dec 2026 look pass — alternating section backgrounds: the competitor
+   alternates white and light-grey section bands. Grey sections bleed
+   16px past the article column (the .wrap gutter) so the band reads
+   full-width on mobile, and their content stays aligned with the
+   white sections. Applied in the template (capabilities / how-it-works
+   / explore), so the alternation stays white, grey, white, grey… */
+.tool-section.tool-section-alt { background: var(--hd-warm); margin: 0 -16px 2.25rem; padding: 2rem 16px; }
+.tool-section > h2 { font-family: var(--hd-sans); font-size: clamp(1.55rem, 3vw, 1.9rem); font-weight: 800 !important; letter-spacing: -.01em; margin-bottom: .4rem; color: var(--hd-ink); }
 .tool-section > .section-lead { color: var(--hd-muted); max-width: 46rem; }
 .cap-grid, .why-grid { display: grid; gap: .9rem; margin-top: 1rem; }
 @media (min-width: 700px) { .cap-grid, .why-grid { grid-template-columns: repeat(3, 1fr); } }
-.cap-card, .why-card { border: 1px solid var(--hd-line); border-radius: 14px; background: #fff; padding: 1.1rem; }
-.cap-card h3, .why-card h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: var(--hd-ink); }
+/* Dec 2026 look pass — capabilities: no cards, no borders. Plain text
+   blocks on the alternating light-grey section background (see
+   .tool-section-alt); the section images are unbordered, rounded,
+   with a soft drop shadow. */
+.cap-card { border: none; background: transparent; padding: 0; }
+/* Dec 2026 look pass — why: no border, white, small radius, only a
+   very soft drop shadow. */
+.why-card { border: none; border-radius: 8px; background: #fff; padding: 1.1rem; box-shadow: 0 1px 4px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.06); }
+.cap-card h3, .why-card h3 { font-family: var(--hd-sans); margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 700 !important; color: var(--hd-ink); }
 .cap-card p, .why-card p { margin: 0; color: var(--hd-muted); font-size: .96rem; }
 .steps { counter-reset: step; display: grid; gap: .9rem; margin-top: 1rem; padding: 0; list-style: none; }
 @media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-.steps li { border: 1px solid var(--hd-line); border-radius: 14px; background: #fff; padding: 1.1rem; }
+/* Dec 2026 look pass — how-it-works: no cards, no borders, plain text
+   with solid green numbered circles (our theme green, not the
+   competitor's red). */
+.steps li { border: none; background: transparent; padding: 0; }
 .steps li::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center;
-  width: 2rem; height: 2rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-weight: 700; margin-bottom: .5rem; }
-.steps h3 { margin: 0 0 .3rem; color: var(--hd-ink); } .steps p { margin: 0; color: var(--hd-muted); }
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-size: 1.05rem; font-weight: 800; margin-bottom: .5rem; }
+.steps h3 { font-family: var(--hd-sans); margin: 0 0 .3rem; font-weight: 700 !important; color: var(--hd-ink); } .steps p { margin: 0; color: var(--hd-muted); }
 .explore-grid { display: grid; gap: .9rem; margin-top: 1rem; }
 @media (min-width: 700px) { .explore-grid { grid-template-columns: repeat(3, 1fr); } }
 .explore-card { border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
 .explore-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
 .explore-card div { padding: .85rem 1rem 1rem; }
-.explore-card h3 { margin: 0 0 .3rem; font-size: 1.02rem; color: var(--hd-ink); }
+.explore-card h3 { font-family: var(--hd-sans); margin: 0 0 .3rem; font-size: 1.02rem; font-weight: 700 !important; color: var(--hd-ink); }
 .explore-card p { margin: 0 0 .6rem; color: var(--hd-muted); font-size: .93rem; }
 .explore-card a { font-weight: 600; color: var(--hd-green); }
 /* v3: section figures (capabilities / how-it-works) and the styles grid. */
 .wb-section-figure { margin: 1rem 0 0; }
-.wb-section-figure img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--hd-line); }
+.wb-section-figure img { width: 100%; height: auto; display: block; border: none; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.12); }
 .wb-section-figure figcaption { margin-top: .5rem; color: var(--hd-muted); font-size: .93rem; }
 .style-grid { display: grid; gap: .9rem; margin-top: 1rem; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 700px) { .style-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -152,13 +173,17 @@
 .tool-doc { max-width: none; }
 .tool-doc h1 { margin-top: .25rem; }
 .wb-head { margin: .25rem 0 1.25rem; text-align: center; }
-.wb-head h1 { margin: 0 0 .4rem; }
+.wb-head h1 { font-family: var(--hd-sans); font-size: clamp(2.1rem, 4.5vw, 3.1rem); font-weight: 800 !important; line-height: 1.08; letter-spacing: -.01em; margin: 0 0 .4rem; }
 .wb-head .lead { max-width: none; }
 .wb-head .badge-row { justify-content: center; }
 .wb-grid { display: grid; gap: 1.25rem; }
-@media (min-width: 900px) { .wb-grid { grid-template-columns: 320px minmax(0, 1fr); } }
+/* Dec 2026 look pass — the vertical divider between the controls panel
+   and the preview (the competitor's workbench has no outer box, only a
+   thin divider beside its left column). Desktop only; stacked below. */
+@media (min-width: 900px) { .wb-grid { grid-template-columns: 320px minmax(0, 1fr); gap: 1.75rem; }
+  .wb-controls { border-right: 1px solid var(--hd-line); padding-right: 1.25rem; } }
 .wb-controls { display: flex; flex-direction: column; min-width: 0; }
-.wb-controls > h2 { margin-top: 0; }
+.wb-controls > h2 { font-family: var(--hd-sans); font-size: 1.45rem; font-weight: 800 !important; margin-top: 0; }
 .wb-controls form, .wb-controls .wb-noform { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .wb-submit { margin-top: auto; padding-top: 1rem; }
 .wb-submit p { margin-bottom: .6rem; }
@@ -168,10 +193,16 @@
 .wb-preview-tab { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink);
   border-radius: 999px; padding: .4rem 1.1rem; font-weight: 600; cursor: pointer; font-size: .92rem; }
 .wb-preview-tab[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
-.wb-preview-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+/* Dec 2026 look pass — the outer preview container carries the thin
+   dashed medium-light grey border (~16px radius) around a warm
+   off-white padded area, matching the competitor's preview box. The
+   slider / photo inside it carries its own solid frame (see
+   .ba-slider); the inner .preview-box drops its own border so the
+   preview never shows a double border. */
+.wb-preview-main { flex: 1; display: flex; flex-direction: column; min-width: 0; border: 1px dashed var(--hd-dash); border-radius: 16px; background: var(--hd-cream); padding: .75rem; }
 .wb-preview-main .ba-slider, .wb-preview-main .preview-box { flex: 1; min-height: 420px; }
 .wb-preview-main .ba-slider img { height: 100%; }
-.wb-preview-main .preview-box { display: flex; flex-direction: column; padding: .75rem; }
+.wb-preview-main .preview-box { display: flex; flex-direction: column; border: none; background: transparent; padding: 0; }
 .wb-preview-main .preview-box img { flex: 1; min-height: 0; object-fit: cover; aspect-ratio: auto; }
 .wb-preview-col [data-result-preview]:not([hidden]) { display: flex; flex-direction: column; flex: 1; min-height: 420px; }
 .wb-preview-col [data-result-preview] img { flex: 1; min-height: 0; object-fit: cover; aspect-ratio: auto; }

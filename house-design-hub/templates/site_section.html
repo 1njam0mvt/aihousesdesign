@@ -386,7 +386,7 @@
   {% endfor %}
   {% endif %}
   {% if workbench.capabilities %}
-  <section class="tool-section" aria-labelledby="wb-cap-title">
+  <section class="tool-section tool-section-alt" aria-labelledby="wb-cap-title">
     <h2 id="wb-cap-title">{{ workbench.capabilities.title }}</h2>
     {% if workbench.capabilities.image %}
     <figure class="wb-section-figure">
@@ -418,7 +418,7 @@
   </section>
   {% endif %}
   {% if workbench.steps %}
-  <section class="tool-section" id="how-it-works" aria-labelledby="wb-how-title">
+  <section class="tool-section tool-section-alt" id="how-it-works" aria-labelledby="wb-how-title">
     <h2 id="wb-how-title">{{ workbench.steps.title }}</h2>
     <ol class="steps">
       {% for heading, body in workbench.steps['items'] %}
@@ -447,7 +447,7 @@
   </section>
   {% endif %}
   {% if workbench.explore %}
-  <section class="tool-section" aria-labelledby="wb-explore-title">
+  <section class="tool-section tool-section-alt" aria-labelledby="wb-explore-title">
     <h2 id="wb-explore-title">{{ workbench.explore.title }}</h2>
     <div class="explore-grid">
       {% for label, body, image, href in workbench.explore.cards %}
