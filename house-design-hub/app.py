@@ -333,8 +333,14 @@ def guides():
 
 @lru_cache(maxsize=32)
 def resource_image_size(filename):
-    with Image.open(Path(app.static_folder) / "img" / filename) as image:
-        return image.size
+    try:
+        with Image.open(Path(app.static_folder) / "img" / filename) as image:
+            return image.size
+    except OSError:
+        # A referenced image may not be uploaded yet (or may be missing);
+        # never let that 500 the whole page. The <img> still renders and
+        # the size attributes are corrected on the next deploy.
+        return (1200, 800)
 
 
 def example_plans():
