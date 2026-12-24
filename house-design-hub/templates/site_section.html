@@ -115,7 +115,9 @@
            workbench.tool_switcher render it. #}
         <p class="panel-field"><label for="wb-tool-switcher">Tool</label>
         <select id="wb-tool-switcher" data-tool-switcher>
+        <optgroup label="Popular Tools">
         {% for label, href in workbench.tool_switcher %}<option value="{{ href }}"{% if href == path %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </optgroup>
         </select></p>
         {% endif %}
         <h2 id="tool-panel-title">{{ workbench.panel_title }}</h2>
@@ -368,6 +370,40 @@
       </div>
     </div>
   </section>
+  {% if workbench.hero_title %}
+  {# Hero below the workbench (Dec 2026 video flow): the competitor's
+     page runs workbench -> hero -> capabilities -> why -> how -> explore
+     -> FAQ -> CTA, one smooth scroll. Same headline as the preview
+     headline above — the competitor repeats a near-identical headline
+     in both places too. Our own words, our green buttons, never their
+     red. Buttons: back to the workbench, and down to How It Works (or
+     the page's own second button, e.g. the cabinet ideas grid). The
+     page's badges render as the green checkmark row. #}
+  <section class="tool-hero" aria-labelledby="wb-hero-title">
+    <div>
+      <h1 id="wb-hero-title">{{ workbench.hero_title }}</h1>
+      {% if workbench.hero_lead %}<p class="lead">{{ workbench.hero_lead }}</p>{% endif %}
+      <p class="hero-actions">
+        <a class="btn primary" href="#tool-panel">Start Designing →</a>
+        {% if workbench.hero_second_button %}
+        <a class="btn" href="{{ workbench.hero_second_button[1] }}">{{ workbench.hero_second_button[0] }}</a>
+        {% else %}
+        <a class="btn" href="#how-it-works">How It Works</a>
+        {% endif %}
+      </p>
+      {% if workbench.badges %}
+      <ul class="hero-checks">
+        {% for badge in workbench.badges %}<li>{{ badge }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% if workbench.hero_image %}
+    <figure>
+      <img src="{{ url_for('static', filename=workbench.hero_image) }}" alt="{{ workbench.hero_alt|default(workbench.hero_title) }}" loading="lazy">
+    </figure>
+    {% endif %}
+  </section>
+  {% endif %}
   {# Extra before/after pairs (cabinet page, owner-supplied pairs).
      Data-driven: the page's workbench.extra_sliders list, one slider
      per entry. Append an entry to add another pair — no template
@@ -426,6 +462,49 @@
       {% if workbench.capabilities.image_after_caption %}<figcaption>{{ workbench.capabilities.image_after_caption }}</figcaption>{% endif %}
     </figure>
     {% endif %}
+  </section>
+  {% endif %}
+  {% if workbench.ideas %}
+  {# Ideas grid (cabinet page, Dec 2026 video flow): six true-pair mini
+     sliders in cards — Before pill top-left, After pill top-right,
+     circular handle centred — each with a title and a short body. Data
+     is workbench.ideas: title, lead, cards[{before, after, before_alt,
+     after_alt, title, body}]. Only pages that set workbench.ideas
+     render it. The sliders are the same [data-ba-slider] component as
+     the workbench preview, so tools-v1.js drives them unchanged. #}
+  <section class="tool-section" aria-labelledby="wb-ideas-title">
+    <h2 id="wb-ideas-title">{{ workbench.ideas.title }}</h2>
+    {% if workbench.ideas.lead %}<p class="section-lead">{{ workbench.ideas.lead }}</p>{% endif %}
+    <div class="idea-grid">
+      {% for card in workbench.ideas.cards %}
+      <div class="idea-card">
+        <div class="ba-slider ba-top-tags" data-ba-slider tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="{{ url_for('static', filename=card.before) }}" alt="{{ card.before_alt }}" loading="lazy">
+          <img class="ba-after" src="{{ url_for('static', filename=card.after) }}" alt="{{ card.after_alt }}" loading="lazy">
+          <span class="ba-tag before">Before</span>
+          <span class="ba-tag after">After</span>
+          <span class="ba-handle" aria-hidden="true"></span>
+        </div>
+        <div class="idea-card-body"><h3>{{ card.title }}</h3><p>{{ card.body }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% if workbench.customize %}
+  {# Customize grid (cabinet page, Dec 2026 video flow): six cards with
+     a green icon square, a title and a short body. Data is
+     workbench.customize: title, lead, items[{icon, title, body}] —
+     icon is a single text glyph, not an emoji. Only pages that set
+     workbench.customize render it. #}
+  <section class="tool-section" aria-labelledby="wb-customize-title">
+    <h2 id="wb-customize-title">{{ workbench.customize.title }}</h2>
+    {% if workbench.customize.lead %}<p class="section-lead">{{ workbench.customize.lead }}</p>{% endif %}
+    <div class="why-grid">
+      {% for item in workbench.customize['items'] %}
+      <div class="why-card"><span class="customize-icon" aria-hidden="true">{{ item.icon }}</span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></div>
+      {% endfor %}
+    </div>
   </section>
   {% endif %}
   {% if workbench.why %}
