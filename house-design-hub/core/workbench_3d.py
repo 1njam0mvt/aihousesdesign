@@ -14,9 +14,10 @@ Notes (verified 2026-12-24):
   is the hero and the slider is None.
 - /features/room-planner has no true before/after pair in the zip, so its
   slider is None and the builder preview is the hero.
-- /features/virtual-staging uses the site's own TRUE same-room interior
-  pair (empty -> staged). It does NOT reference the broken furnishing
-  transition video (interior-furnishing-example.webm, 0:00/buffering).
+- /features/virtual-staging has no slider (slider is None) and does NOT
+  reference the broken furnishing transition video
+  (interior-furnishing-example.webm, 0:00/buffering). Its FAQ used to claim
+  both; corrected Dec 2026 (preview-fit fix).
 - static/video/courtyard-construction.mp4 exists on disk and is the
   six-stage Courtyard House construction film.
 - The 3D model studio (/ai-3d-model-generator) builds a house massing
@@ -803,11 +804,16 @@ WORKBENCH = {
             ),
             (
                 "Is there a staging video on this page?",
-                "Yes — further down this page, the furnishing transition "
-                "video shows the same empty room becoming furnished. Press "
-                "play to watch it. The slider above shows the same change "
-                "as still photos, so you can compare the two frames at "
-                "your own pace.",
+                # Dec 2026 preview-fit fix — the old answer claimed a
+                # furnishing-transition video and a slider above; neither
+                # exists on this page (slider is None, the old video file
+                # is broken and unreferenced). The comparison here is
+                # between two still photos.
+                "No. There is no video on this page — the comparison is "
+                "between two still photos: your empty room and the staged "
+                "concept. Upload a photo, pick a style and layout, and "
+                "press Generate to see the furnished concept beside the "
+                "original.",
             ),
         ],
         "cta": {

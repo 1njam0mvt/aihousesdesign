@@ -6,17 +6,14 @@ ALIASES_ADD / COMPARISON_ADD / MENU_FIXES / IMAGES_NEEDED into
 core/site_sections.py and renders them through templates/site_section.html.
 
 Honesty rules applied throughout (see BUILD-PLAN.md):
-- The site's only true same-room before/after pair is the interior-design
-  pair (static/img/features/interior-design-before/after-1200.webp):
-  the same empty oak-floor living room, furnished Japandi with a sage sofa.
-  Every other page that shows a slider either reuses that pair, clearly
-  labelled as the site's example room, or uses the same-photo finish-preview
-  tint (cabinet page only).
-- No true before/after pair exists for kitchen, bathroom, bedroom, window,
-  flooring, ceiling, wall or decor pages, so those pages use the site's
-  example-room pair and say so in the slider note. A finish-preview tint
-  was NOT used for whole-room redesign pages: a tint only changes colour,
-  and would mislead on a page whose tool redesigns the whole room.
+- True same-room before/after pairs (Dec 2026, owner-supplied, watermark-
+  cleaned): each of the 11 interior sections has its own verified pair(s)
+  — 24 pairs in docs/PHOTO-SOURCES.md §§D–N and CLEAN-SWAP-SECTION.md
+  §4. A slider renders only where such a pair exists; pages with no pair
+  (window, flooring, ceiling, wall, decor, room-design-concept) show a
+  single hero photo and no slider. No pair is reused across sections and
+  no pair is invented. (The Dec 2026 transitions audit,
+  TRANSITIONS-AUDIT.md, verifies all 34 workbench pages.)
 - The demo-repo copy said an uploaded photo "stays in your browser / is
   never uploaded". That is not true once Generate is wired to the real
   Pollinations photo workflow, so this module says instead that a photo is
@@ -700,6 +697,28 @@ USER_KITCHEN_EXAMPLES = (
      "White kitchen with a marble island, gold handles and double ovens"),
 )
 
+# Tool switcher (Dec 2026 video flow): the competitor's workbench has a
+# dropdown at the top of the left panel listing all its tools ("Popular
+# Tools"). Ours lists the site's 11 interior sections + Window Design, in
+# the same order on every page; the template marks the current page
+# selected and tools-v1.js navigates on change. One list, shared by all
+# pages in this file — do not keep per-page partial lists.
+TOOL_SWITCHER_ALL = [
+    ("AI Interior Design", "/features/interior-design"),
+    ("AI Cabinet Design", "/features/tools/cabinet-design"),
+    ("AI Room Cleaner", "/features/declutter-empty-room"),
+    ("Furniture Replacement", "/features/tools/furniture-replacement"),
+    ("Furniture Generator", "/features/tools/furniture-generator"),
+    ("Furniture Visualizer", "/features/tools/furniture-visualizer"),
+    ("Paint Color Visualizer", "/features/material-color-swap"),
+    ("Kitchen Design", "/use/ai-kitchen-design"),
+    ("Living Room Design", "/features/tools/living-room-design"),
+    ("Bedroom Design", "/use/ai-bedroom-design"),
+    ("Bathroom Design", "/use/ai-bathroom-design"),
+    ("Window Design", "/features/tools/window-design"),
+]
+
+
 WORKBENCH = {
     "/features/interior-design": {
         "hero_title": "Transform your space with AI interior design",
@@ -715,6 +734,7 @@ WORKBENCH = {
         ),
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your room",
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "result_pill": "AI-Generated Result",
         "floor_plan_link": {"href": "/floor-plan-generator", "label": "Try Floor Plan Rendering"},
         "tabs": [("design", "Design", "Transform your space"), ("edit", "Edit", "Make specific changes")],
@@ -862,6 +882,7 @@ WORKBENCH = {
         "hero_alt": "Bright empty modern room with white walls, dark wood floor and a large black-framed window",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your room concept",
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "tabs": None,
         "upload": {
             "label": "Upload a room photo (optional)",
@@ -975,14 +996,7 @@ WORKBENCH = {
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your kitchen",
         "tabs": None,
-        "tool_switcher": [
-            ("Kitchen Design", "/use/ai-kitchen-design"),
-            ("AI Cabinet Design", "/features/tools/cabinet-design"),
-            ("AI Interior Design", "/features/interior-design"),
-            ("AI Room Cleaner", "/features/declutter-empty-room"),
-            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
-            ("Paint Color Visualizer", "/features/material-color-swap"),
-        ],
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "upload": {
             "label": "Upload a kitchen photo",
             "hint": "JPG, PNG or WebP.",
@@ -1160,14 +1174,7 @@ WORKBENCH = {
         # Tool switcher (target screenshot): a dropdown at the top of the
         # panel listing the site's bathroom/interior tools; picking one
         # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
-        "tool_switcher": [
-            ("Bathroom Design", "/use/ai-bathroom-design"),
-            ("AI Cabinet Design", "/features/tools/cabinet-design"),
-            ("Bedroom Design", "/use/ai-bedroom-design"),
-            ("AI Interior Design", "/features/interior-design"),
-            ("Paint Color Visualizer", "/features/material-color-swap"),
-            ("AI Room Cleaner", "/features/declutter-empty-room"),
-        ],
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "upload": {
             "label": "Upload your bathroom image",
             # The screenshot promises "Images and PDF • Max 50MB", but
@@ -1380,14 +1387,7 @@ WORKBENCH = {
         # Tool switcher (target screenshot): a dropdown at the top of the
         # panel listing the site's bedroom/interior tools; picking one
         # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
-        "tool_switcher": [
-            ("Bedroom Design", "/use/ai-bedroom-design"),
-            ("AI Interior Design", "/features/interior-design"),
-            ("Living Room Design", "/features/tools/living-room-design"),
-            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
-            ("Paint Color Visualizer", "/features/material-color-swap"),
-            ("AI Room Cleaner", "/features/declutter-empty-room"),
-        ],
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "upload": {
             "label": "Upload your bedroom image",
             # The screenshot promises "Images and PDF • Max 50MB", but
@@ -1561,6 +1561,7 @@ def _short_page(**overrides):
     entry = {
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "tabs": None,
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "selects": [
             {"id": "model", "label": "Model", "options": ["Basic", "Advanced"]},
         ],
@@ -2100,6 +2101,7 @@ WORKBENCH.update({
         "hero_alt": "The same living room empty after the furniture was removed",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Clean your room",
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "result_pill": "AI-Generated Result",
         "tabs": None,
         "upload": {
@@ -2233,10 +2235,14 @@ WORKBENCH.update({
             "built-in storage, choose the cabinet type, colour and finish, "
             "and compare the look before you order anything."
         ),
+        # Hero second button (Dec 2026 video flow): the cabinet hero
+        # points at the ideas grid below instead of How It Works.
+        "hero_second_button": ("Explore Cabinet Design Ideas", "#wb-ideas-title"),
         "hero_image": USER_CABINET_VANITY_WHITE2,
         "hero_alt": "The same bathroom vanity in white with a marble top",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your cabinets",
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "result_pill": "AI-Generated Result",
         "tabs": None,
         "upload": {
@@ -2292,10 +2298,97 @@ WORKBENCH.update({
             "before_alt": "Bathroom vanity in oak with a beige countertop and triple mirror",
             "after_alt": "The same vanity in white with a marble top",
         },
-        # More true pairs below the workbench, rendered by the template's
-        # extra_sliders section. Append to USER_CABINET_EXTRA_SLIDERS
-        # to add another pair — no template change needed.
-        "extra_sliders": USER_CABINET_EXTRA_SLIDERS,
+        # Ideas grid (Dec 2026 video flow): the six true pairs on this
+        # page as mini-slider cards — the video's "AI Cabinet Design
+        # Ideas for Different Spaces" grid. This REPLACES the old
+        # extra_sliders full-width sliders (same six pairs: the main
+        # slider + USER_CABINET_EXTRA_SLIDERS). No pair is invented:
+        # every card is one of the six verified cabinet pairs.
+        "ideas": {
+            "title": "AI Cabinet Design Ideas for Different Spaces",
+            "lead": (
+                "See how new cabinets change real rooms — the same kitchen, "
+                "vanity, closet and laundry, before and after. Every card "
+                "below is a true before-and-after pair: same room, same "
+                "viewpoint."
+            ),
+            "cards": [
+                {
+                    "title": "Modern Kitchen Cabinets",
+                    "body": "A dated oak kitchen, renovated — flat matte cabinets and a white worktop, same room, same viewpoint.",
+                    "before": USER_CABINET_KITCHEN_OLD,
+                    "after": USER_CABINET_KITCHEN_RENOVATED,
+                    "before_alt": "Dated oak kitchen with a white fridge, before renovation",
+                    "after_alt": "The same kitchen renovated, flat matte cabinets and a white worktop",
+                },
+                {
+                    "title": "Bathroom Vanity Cabinet Ideas",
+                    "body": "The same bathroom vanity in oak with a beige top, then in white with a marble top.",
+                    "before": USER_CABINET_VANITY_OAK,
+                    "after": USER_CABINET_VANITY_WHITE2,
+                    "before_alt": "Bathroom vanity in oak with a beige countertop and triple mirror",
+                    "after_alt": "The same vanity in white with a marble top",
+                },
+                {
+                    "title": "Walk-in Closet Storage Ideas",
+                    "body": "Wire shelves first, then built-in white and wood wardrobes with a centre island — through the same doorway.",
+                    "before": USER_CABINET_CLOSET_WIRE,
+                    "after": USER_CABINET_CLOSET_BUILTIN,
+                    "before_alt": "Walk-in closet with wire shelving and clothes on hangers",
+                    "after_alt": "The same closet renovated into built-in white and wood wardrobes with a centre island",
+                },
+                {
+                    "title": "Built-in Storage Cabinets",
+                    "body": "A bare fireplace wall, then floor-to-ceiling bookshelves and cabinets around the fire — same chair, same rug.",
+                    "before": USER_CABINET_FIREPLACE_WALL_BEFORE,
+                    "after": USER_CABINET_FIREPLACE_BUILTIN,
+                    "before_alt": "Bare living-room wall with a fireplace, one chair and a lamp",
+                    "after_alt": "The same wall with built-in white bookshelves and cabinets around the fireplace",
+                },
+                {
+                    "title": "Custom Storage Cabinet Ideas",
+                    "body": "Bare wire shelves in the laundry room, then built-in mudroom cabinets with a bench, baskets and shoe cubbies.",
+                    "before": USER_CABINET_LAUNDRY_WIRE,
+                    "after": USER_CABINET_LAUNDRY_BUILTIN,
+                    "before_alt": "Laundry room with bare wire shelves and storage bins",
+                    "after_alt": "The same laundry room renovated into built-in white and wood mudroom cabinets with a bench, baskets and shoe cubbies",
+                },
+                {
+                    "title": "Vanity Finishes, White to Wood",
+                    "body": "One vanity, two finishes — white with a marble top and gold handles, then natural wood with silver knobs.",
+                    "before": USER_CABINET_VANITY_WHITE,
+                    "after": USER_CABINET_VANITY_WOOD,
+                    "before_alt": "Bathroom vanity in white with a marble top and gold handles",
+                    "after_alt": "The same vanity in natural wood with silver knobs",
+                },
+            ],
+        },
+        # Customize grid (Dec 2026 video flow): the video's "Customize
+        # Your AI Cabinet Design" six cards — our own words, same six
+        # ideas. Icons are single text glyphs (not emoji) in a green
+        # square (see .customize-icon in tools-v1.css).
+        "customize": {
+            "title": "Customize Your AI Cabinet Design",
+            "lead": (
+                "Create custom cabinet designs by choosing a space type, "
+                "exploring different design styles, and adjusting cabinet "
+                "doors, colours, and finishes to match your preferences."
+            ),
+            "items": [
+                {"icon": "⌂", "title": "Design Cabinets for Different Spaces",
+                 "body": "Kitchens, bathrooms, walk-in closets and built-in storage all start from the same panel — pick the space type and the cabinet ideas follow your room, not a showroom."},
+                {"icon": "◐", "title": "Explore Different Cabinet Styles",
+                 "body": "Modern, contemporary, minimalist, traditional, farmhouse, Scandinavian, industrial and rustic — try the styles on your own photo and see which one actually fits."},
+                {"icon": "▤", "title": "Choose Your Cabinet Door Style",
+                 "body": "Shaker, flat-panel, raised-panel, beadboard, glass-front or louvred — pick a door style, or leave it open and let the concept suggest one."},
+                {"icon": "●", "title": "Customize Cabinet Colors",
+                 "body": "White, black, grey, beige and natural wood, or a colour of your own — compare them on the same photo before you commit to one."},
+                {"icon": "▦", "title": "Explore Cabinet Materials and Finishes",
+                 "body": "Natural wood, painted finishes, matte, gloss and textured surfaces — the finish changes the whole look, so compare it on your room first."},
+                {"icon": "✦", "title": "Visualize Your AI Cabinet Design",
+                 "body": "Upload a room photo, set the style, door, colour and finish, and add any extra requirements — the concept shows the result before you order anything."},
+            ],
+        },
         "media": None,
         "capabilities": {
             "title": "What the cabinet tool does",
@@ -2414,6 +2507,7 @@ WORKBENCH.update({
         "hero_alt": "The same living room with new furniture — light grey leather sofa, wood coffee table and light wood TV unit",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Replace your furniture",
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "result_pill": "AI-Generated Result",
         "tabs": None,
         "upload": {
@@ -2555,6 +2649,7 @@ WORKBENCH.update({
         "hero_alt": "The same living room furnished with burnt-orange sofas, a round wood coffee table and a bookshelf",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Generate your furniture",
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "result_pill": "AI-Generated Result",
         "tabs": None,
         "upload": {
@@ -2709,14 +2804,7 @@ WORKBENCH.update({
         # Tool switcher (target screenshot): a dropdown at the top of the
         # panel listing the site's furniture/interior tools; picking one
         # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
-        "tool_switcher": [
-            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
-            ("AI Furniture Generator", "/features/tools/furniture-generator"),
-            ("AI Interior Design", "/features/interior-design"),
-            ("AI Cabinet Design", "/features/tools/cabinet-design"),
-            ("AI Room Cleaner", "/features/declutter-empty-room"),
-            ("AI Furniture Replacement", "/features/tools/furniture-replacement"),
-        ],
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "upload": {
             "label": "Upload a room photo",
             "hint": "JPG, PNG or WebP.",
@@ -2887,14 +2975,7 @@ WORKBENCH.update({
         # Tool switcher (target screenshot): a dropdown at the top of the
         # panel listing the site's paint/interior tools; picking one
         # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
-        "tool_switcher": [
-            ("Paint Color Visualizer", "/features/material-color-swap"),
-            ("Wall Design", "/features/tools/wall-design"),
-            ("AI Interior Design", "/features/interior-design"),
-            ("AI Exterior Renovator", "/features/tools/exterior-renovator"),
-            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
-            ("AI Room Cleaner", "/features/declutter-empty-room"),
-        ],
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "upload": {
             "label": "Upload your room image",
             "hint": "Click to upload or drag and drop. JPG, PNG or WebP.",
@@ -3084,14 +3165,7 @@ WORKBENCH.update({
         # Tool switcher (target screenshot): a dropdown at the top of the
         # panel listing the site's living-room/interior tools; picking one
         # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
-        "tool_switcher": [
-            ("Living Room Design", "/features/tools/living-room-design"),
-            ("AI Interior Design", "/features/interior-design"),
-            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
-            ("Paint Color Visualizer", "/features/material-color-swap"),
-            ("AI Room Cleaner", "/features/declutter-empty-room"),
-            ("AI Furniture Generator", "/features/tools/furniture-generator"),
-        ],
+        "tool_switcher": TOOL_SWITCHER_ALL,
         "upload": {
             "label": "Upload your room image",
             # The screenshot promises "Images and PDF • Max 50MB", but
