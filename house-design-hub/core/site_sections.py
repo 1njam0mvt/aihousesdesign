@@ -375,7 +375,14 @@ STUDIO_DESTINATIONS = {
     "AI floor plan generator": "/floor-plan-generator",
     "3D model generator": "/ai-3d-model-generator",
     "Home addition": "/home-addition-visualizer",
-    "Furniture design": "/ai-furniture-generator",
+    # "Furniture design" is deliberately NOT here any more (24 Dec 2026):
+    # the label used to point at the studio page /ai-furniture-generator,
+    # but the Features workbench page /features/tools/furniture-generator
+    # is now the proper section, so the menu falls through to
+    # PHOTO_ROUTES and links there instead — same as "Furniture
+    # replacement". The studio page itself is untouched and still
+    # reachable from /ai-studio and its direct URL (and from the
+    # workbench page's "Open the studio" button).
     "Room photo to video": "/image-to-video",
     "Image to DXF / DWG": "/image-to-dxf",
 }

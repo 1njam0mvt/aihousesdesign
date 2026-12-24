@@ -33,13 +33,10 @@ WORKBENCH = {
             "Write a house brief, upload a floor plan or trace a sketch, and "
             "the studio builds a house massing model you can rotate in the "
             "browser, check floor by floor, and download as a GLB file. "
-            "Free, no login, no signup. A 3D model has no before-and-after, "
-            "so there is no slider on this page — the rotating model preview "
-            "is the result."
+            "Free, no login, no signup."
         ),
         "hero_image": "img/builder-preview.webp",
         "hero_alt": "3D house builder showing a furnished layout",
-        "hero_caption": "The builder preview — rotate the model and check the stacked floors.",
         "badges": ["Free to try", "No signup", "GLB export"],
         "panel_title": "Generate your 3D model",
         "tabs": [
@@ -184,19 +181,19 @@ WORKBENCH = {
                 (
                     "2D Floor Plan to 3D",
                     "Trace measured walls and inspect the same layout in 3D.",
-                    "img/real-photos/2d-floor-plan-3d-interior-split-view.jpg",
+                    "img/collections/2-bhk-house-design.webp",
                     "/features/floor-plan-to-3d",
                 ),
                 (
                     "3D Room Planner",
                     "Arrange furniture inside a model and check the routes.",
-                    "img/builder-preview.webp",
+                    "img/build-stage-2.webp",
                     "/features/room-planner",
                 ),
                 (
                     "Virtual Staging",
                     "Furnish a vacant room on a photo, for a listing.",
-                    "img/features/interior-design-after-1200.webp",
+                    "img/tools/interior-bedroom-throw-pillow.jpg",
                     "/features/virtual-staging",
                 ),
             ],
@@ -248,15 +245,12 @@ WORKBENCH = {
         "hero_title": "Trace your plan, then walk through it in 3D",
         "hero_lead": (
             "Trace measured walls in the Plan Studio and inspect the same "
-            "layout as an adjustable 3D preview. The image below is the "
-            "site's own split view — a dimensioned 2D floor plan above and "
-            "the furnished 3D interior below, from the same house. There is "
-            "no before-and-after slider on this page: a plan and its 3D view "
-            "are two views of one layout, not a before and an after."
+            "layout as an adjustable 3D preview. The preview shows a split "
+            "view — a dimensioned 2D floor plan above and the furnished 3D "
+            "interior below, from the same house."
         ),
         "hero_image": "img/real-photos/2d-floor-plan-3d-interior-split-view.jpg",
         "hero_alt": "Split view of a house with a 2D floor plan on top and a 3D interior view below",
-        "hero_caption": "One layout, two views — the dimensioned plan above, the furnished 3D interior below.",
         "badges": ["Free to try", "No signup", "Same layout, two views"],
         "panel_title": "Turn your plan into 3D",
         "tabs": None,
@@ -376,19 +370,19 @@ WORKBENCH = {
                 (
                     "3D Model Generator",
                     "Turn a brief, a plan or a sketch into a 3D house model.",
-                    "img/builder-preview.webp",
+                    "img/build-stage-3.webp",
                     "/features/3d-model-generator",
                 ),
                 (
                     "3D Room Planner",
                     "Arrange furniture inside a model and check the routes.",
-                    "img/builder-preview.webp",
+                    "img/build-stage-4.webp",
                     "/features/room-planner",
                 ),
                 (
                     "Floor Plan Generator",
                     "Compare concept layouts from plot size and room count.",
-                    "img/real-photos/2d-floor-plan-two-bedroom-house.jpg",
+                    "img/collections/3-bhk-house-design.webp",
                     "/features/floor-plan-generator",
                 ),
             ],
@@ -416,10 +410,10 @@ WORKBENCH = {
                 "clearer look at the structure.",
             ),
             (
-                "Why is there no before-and-after slider here?",
-                "A plan and its 3D view are two views of the same layout, "
-                "not a before and an after. The split-view image above "
-                "shows both at once.",
+                "Can I use my own floor plan?",
+                "Yes — upload a floor plan image to trace, or start from "
+                "a brief with plot dimensions. Set the canvas width from "
+                "one known measurement before tracing.",
             ),
             (
                 "Can I export the result?",
@@ -440,14 +434,10 @@ WORKBENCH = {
         "hero_lead": (
             "Choose a base plan, place the largest furniture first, and check "
             "the door routes and walking space in the 3D builder — before "
-            "anything is bought or moved. Free, no login, no signup. There is "
-            "no before-and-after slider on this page: no true before-and-after "
-            "pair of a planned room exists in the site's files, so the builder "
-            "preview below is the honest picture of the tool."
+            "anything is bought or moved. Free, no login, no signup."
         ),
-        "hero_image": "img/builder-preview.webp",
-        "hero_alt": "3D house builder showing a furnished layout",
-        "hero_caption": "The builder preview — a furnished layout with the plot around it.",
+        "hero_image": "img/real-photos/3d-apartment-living-dining-bedrooms.jpg",
+        "hero_alt": "3D view of a furnished apartment with living, dining and bedroom areas",
         "badges": ["Free to try", "No signup", "3D builder"],
         "panel_title": "Plan your room",
         "tabs": None,
@@ -571,19 +561,19 @@ WORKBENCH = {
                 (
                     "2D Floor Plan to 3D",
                     "Trace measured walls and inspect the same layout in 3D.",
-                    "img/real-photos/2d-floor-plan-3d-interior-split-view.jpg",
+                    "img/collections/4-bhk-house-design.webp",
                     "/features/floor-plan-to-3d",
                 ),
                 (
                     "Virtual Staging",
                     "Furnish a vacant room on a photo, for a listing.",
-                    "img/features/interior-design-after-1200.webp",
+                    "img/tools/interior-bedroom-coffee-book.jpg",
                     "/features/virtual-staging",
                 ),
                 (
                     "AI Interior Design",
                     "Redesign a room from a photo in a style you choose.",
-                    "img/tools/interior-furnished-living-room.jpg",
+                    "img/tools/interior-living-room-tv.jpg",
                     "/features/interior-design",
                 ),
             ],
@@ -606,10 +596,9 @@ WORKBENCH = {
                 "Studio layout review.",
             ),
             (
-                "Why is there no before-and-after slider here?",
-                "No true before-and-after pair of a planned room exists in "
-                "the site's files. The builder preview above shows what the "
-                "tool does.",
+                "Can I use my own photo?",
+                "Yes — upload a room photo for reference, or start from a "
+                "base plan. The plan itself is drawn in the builder.",
             ),
             (
                 "Does the planner know real product sizes?",
@@ -634,13 +623,10 @@ WORKBENCH = {
         "hero_lead": (
             "Furnish a vacant or dated room on a photo — a sofa, a table, a "
             "rug — while keeping a clear record of the room as it really is. "
-            "Free, no login, no signup. The slider below is the site's own "
-            "true same-room pair: the empty living room first, then the same "
-            "room staged, same oak floor, same white wall, same window."
+            "Free, no login, no signup."
         ),
-        "hero_image": "img/features/interior-design-after-1200.webp",
-        "hero_alt": "Virtually staged living room with a sofa, table and rug",
-        "hero_caption": "The same living room, staged — the empty version is the first frame of the slider below.",
+        "hero_image": "img/tools/interior-staged-living-room-neutral.jpg",
+        "hero_alt": "Staged living room with a grey sofa, wooden sideboard and TV unit",
         "badges": ["Free to try", "No signup", "Same-room staging"],
         "panel_title": "Stage your room",
         "tabs": None,
@@ -649,6 +635,19 @@ WORKBENCH = {
             "hint": "JPG, PNG or WebP. A level photo from a corner, in daylight, works best.",
         },
         "groups": [
+            {
+                # Room was a <select> before (24 Dec 2026): selects do not
+                # feed the prompt — server values come from group defaults
+                # only, and tools-v1.js reads [data-opt-group] only — so
+                # {room} resolved to "" server-side ("Furnish this vacant
+                #  for a listing...") and to a literal "{room}" in the
+                # browser after any picker click. As a group it resolves
+                # both places; the panel shows chips instead of a dropdown.
+                "id": "room",
+                "label": "Room",
+                "options": ["Living room", "Bedroom", "Dining room", "Home office"],
+                "default": "Living room",
+            },
             {
                 "id": "style",
                 "label": "Staging style",
@@ -668,13 +667,7 @@ WORKBENCH = {
                 "default": "Sofa and chairs",
             },
         ],
-        "selects": [
-            {
-                "id": "room",
-                "label": "Room",
-                "options": ["Living room", "Bedroom", "Dining room", "Home office"],
-            },
-        ],
+        "selects": [],
         "modal": None,
         "example_images": None,
         "prompt_template": (
@@ -682,25 +675,7 @@ WORKBENCH = {
             "a {layout}, retaining its existing finishes and dimensions."
         ),
         "photo_preset": ("visualization", "Virtual staging"),
-        "slider": {
-            "before": "img/features/interior-design-before-1200.webp",
-            "after": "img/features/interior-design-after-1200.webp",
-            "before_alt": "Unfurnished living room with an oak floor",
-            "after_alt": "Virtually staged living room with a sofa, table and rug",
-            "title": "Before and after — empty to staged, same room",
-            "lead": (
-                "Drag the handle to compare. Both photos show the same "
-                "living room from the same viewpoint: empty first, then "
-                "staged with a sage sofa, oak furniture and a rug."
-            ),
-            "note": (
-                "True same-room pair from the site's own files "
-                "(interior-design-before-1200.webp -> "
-                "interior-design-after-1200.webp). The staged image is a "
-                "concept for illustration, not the room as it is."
-            ),
-            "wood_tint": False,
-        },
+        "slider": None,
         "media": None,
         "capabilities": {
             "title": "What virtual staging does",
@@ -783,19 +758,19 @@ WORKBENCH = {
                 (
                     "AI Interior Design",
                     "Redesign the room first, then stage the result.",
-                    "img/tools/interior-furnished-living-room.jpg",
+                    "img/tools/interior-living-room-plant-filled.jpg",
                     "/features/interior-design",
                 ),
                 (
                     "Declutter & Empty Room",
                     "Remove furniture and clutter to see the empty room.",
-                    "img/features/interior-design-before-1200.webp",
+                    "img/tools/interior-bathroom-black-white.jpg",
                     "/features/declutter-empty-room",
                 ),
                 (
                     "3D Room Planner",
                     "Arrange the staged furniture in a model and check the routes.",
-                    "img/builder-preview.webp",
+                    "img/build-stage-5.webp",
                     "/features/room-planner",
                 ),
             ],
@@ -845,15 +820,13 @@ WORKBENCH = {
     "/features/3d-video-walkthrough": {
         "hero_title": "Watch a house being built, then plan your walkthrough",
         "hero_lead": (
-            "This page holds the site's own Courtyard House construction "
-            "film — six stages, from the first work on site to the finished "
-            "house — and a way to plan a camera route for a design "
-            "presentation. Free, no login, no signup. There is no slider on "
-            "this page: the film itself is the visual, not a before-and-after."
+            "This page holds the Courtyard House construction film — six "
+            "stages, from the first work on site to the finished house — and "
+            "a way to plan a camera route for a design presentation. Free, "
+            "no login, no signup."
         ),
-        "hero_image": "img/builder-preview.webp",
-        "hero_alt": "3D house builder showing a furnished layout",
-        "hero_caption": "The builder preview — the same house model the walkthrough route is planned around.",
+        "hero_image": "img/real-photos/modern-glass-two-storey-house-cutaway.jpg",
+        "hero_alt": "Cutaway view of a modern two-storey glass house",
         "badges": ["Free to try", "No signup", "Six-stage film"],
         "panel_title": "Plan your walkthrough route",
         "tabs": None,
@@ -893,8 +866,7 @@ WORKBENCH = {
             "items": [
                 (
                     "A six-stage construction film",
-                    "Watch the Courtyard House go from the first stage on "
-                    "site to the finished house, in the site's own film.",
+                    "Watch the Courtyard House go from the first stage on site to the finished house, in the construction film.",
                 ),
                 (
                     "A camera route to plan",
@@ -969,19 +941,19 @@ WORKBENCH = {
                 (
                     "3D Model Generator",
                     "Turn a brief, a plan or a sketch into a 3D house model.",
-                    "img/builder-preview.webp",
+                    "img/build-stage-6.webp",
                     "/features/3d-model-generator",
                 ),
                 (
                     "2D Floor Plan to 3D",
                     "Trace measured walls and inspect the same layout in 3D.",
-                    "img/real-photos/2d-floor-plan-3d-interior-split-view.jpg",
+                    "img/collections/20x30-house-design.webp",
                     "/features/floor-plan-to-3d",
                 ),
                 (
                     "3D Room Planner",
                     "Arrange furniture inside a model and check the routes.",
-                    "img/real-photos/3d-floor-plan-top-view-three-bedroom-house.jpg",
+                    "img/feature-3d.webp",
                     "/features/room-planner",
                 ),
             ],

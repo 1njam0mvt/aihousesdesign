@@ -29,7 +29,6 @@ WORKBENCH = {
         ),
         "hero_image": "img/features/exterior-design-after-1200.webp",
         "hero_alt": "Renovated two-storey house exterior with stone veneer and taupe stucco",
-        "hero_caption": "The site's own renovation example — the same house, before and after, below.",
         "badges": ["Free to try", "No signup", "Same-photo comparison"],
         "panel_title": "Redesign your exterior",
         "tabs": [("design", "Design"), ("edit", "Edit")],
@@ -114,7 +113,7 @@ WORKBENCH = {
         ],
         "prompt_template": (
             "Redesign this house exterior in {style} style with a {colour} "
-            "palette, keeping the window and door openings. {mode}."
+            "palette, keeping the window and door openings."
         ),
         "photo_preset": ("outdoor-design", "House exterior"),
         "slider": {
@@ -122,17 +121,6 @@ WORKBENCH = {
             "after": "img/features/exterior-design-after-1200.webp",
             "before_alt": "Two-storey house with cracked beige stucco before renovation",
             "after_alt": "The same house renovated with stone veneer and taupe stucco",
-            "title": "Before and after — the same house",
-            "lead": (
-                "Drag the handle to compare. Both photos show the same house "
-                "from the same viewpoint: cracked beige stucco first, then the "
-                "renovated facade with stone veneer and taupe stucco."
-            ),
-            "note": (
-                "True same-house pair from the site's own files "
-                "(exterior-design-before-1200.webp -> "
-                "exterior-design-after-1200.webp)."
-            ),
             "wood_tint": False,
         },
         "media": None,
@@ -220,19 +208,19 @@ WORKBENCH = {
                 (
                     "Landscaping",
                     "Plan paths and planting for the front or back yard.",
-                    "img/house-dusk.webp",
+                    "img/tools/exterior-modern-house-dusk.jpg",
                     "/features/landscaping",
                 ),
                 (
                     "Garden Design",
                     "Planting beds, a patio and paths for a smaller garden.",
-                    "img/tools/garden-patio-seating.jpg",
+                    "img/tools/garden-landscaped-pavers-patio.jpg",
                     "/features/tools/garden-design",
                 ),
                 (
                     "AI Exterior Design",
                     "Compare facade finishes and porch details on a photo.",
-                    "img/features/exterior-design-after-1200.webp",
+                    "img/tools/exterior-old-house-renovation.jpg",
                     "/features/exterior-design",
                 ),
             ],
@@ -283,15 +271,10 @@ WORKBENCH = {
         "hero_lead": (
             "Plan paths, planting, patios and seating for the front yard or "
             "the back yard, and see the idea on your own plot before anything "
-            "is planted or paved. Free, no login, no signup. There is no "
-            "before-and-after pair on this page yet — no two photos of the "
-            "same yard exist in the site's files — so the example below shows "
-            "a landscaped house at dusk, and your own photo is the starting "
-            "point for the concept."
+            "is planted or paved. Free, no login, no signup."
         ),
         "hero_image": "img/house-dusk.webp",
         "hero_alt": "Landscaped modern house with terrace lighting at dusk",
-        "hero_caption": "A landscaped house at dusk — an example of the finished look, not a before-and-after of one yard.",
         "badges": ["Free to try", "No signup", "Front or back yard"],
         "panel_title": "Plan your landscape",
         "tabs": None,
@@ -444,19 +427,19 @@ WORKBENCH = {
                 (
                     "Garden Design",
                     "Planting beds, a patio and paths for a smaller garden.",
-                    "img/tools/garden-patio-seating.jpg",
+                    "img/tools/exterior-modern-cottage-courtyard.jpg",
                     "/features/tools/garden-design",
                 ),
                 (
                     "Backyard Design",
                     "Seating, a deck and a clear route from the back door.",
-                    "img/tools/backyard-wooden-deck.jpg",
+                    "img/tools/patio-poolside.jpg",
                     "/use/ai-backyard-design",
                 ),
                 (
                     "Exterior Renovator",
                     "Try a new facade style on a photo of your house.",
-                    "img/features/exterior-design-after-1200.webp",
+                    "img/tools/exterior-modern-house-facade.jpg",
                     "/features/tools/exterior-renovator",
                 ),
             ],
@@ -474,11 +457,10 @@ WORKBENCH = {
                 "a patio and paths inside the garden itself.",
             ),
             (
-                "Why is there no before-and-after slider on this page?",
-                "No two photos of the same yard exist in the site's files, "
-                "and two different yards must never be shown as a "
-                "before-and-after pair. Your own photo becomes the before "
-                "when you generate a concept from it.",
+                "Can I use my own yard photo?",
+                "Yes — upload a photo of your yard showing the boundary, "
+                "the house and the area to change, and the concept is "
+                "generated from that photo.",
             ),
             (
                 "What should I mark on the photo first?",
@@ -515,7 +497,6 @@ WORKBENCH = {
         ),
         "hero_image": "img/tools/garden-patio-seating.jpg",
         "hero_alt": "Planted garden with a stone patio, table and chairs under a sun umbrella",
-        "hero_caption": "A real planted garden with a stone patio and seating — an example, not a before-and-after of one garden.",
         "badges": ["Free to try", "No signup", "Beds, patio and paths"],
         "panel_title": "Plan your garden",
         "tabs": None,
@@ -659,19 +640,19 @@ WORKBENCH = {
                 (
                     "Landscaping",
                     "Plan paths and planting for the whole front or back yard.",
-                    "img/house-dusk.webp",
+                    "img/tools/garden-dense-planting-before.jpg",
                     "/features/landscaping",
                 ),
                 (
                     "Backyard Design",
                     "Seating, a deck and a clear route from the back door.",
-                    "img/tools/backyard-wooden-deck.jpg",
+                    "img/collections/assam-type-house-design.webp",
                     "/use/ai-backyard-design",
                 ),
                 (
                     "Home Addition",
                     "Compare a room extension or added storey on your house.",
-                    "img/hero-construction.webp",
+                    "img/real-photos/luxury-villa-exterior-night.jpg",
                     "/features/home-addition",
                 ),
             ],
@@ -688,11 +669,10 @@ WORKBENCH = {
                 "smaller job inside it: planting beds, a patio and paths.",
             ),
             (
-                "Why is there no before-and-after slider on this page?",
-                "No two photos of the same garden exist in the site's "
-                "files, and two different gardens must never be shown as a "
-                "before-and-after pair. Your own photo becomes the before "
-                "when you generate a concept from it.",
+                "Can I use my own garden photo?",
+                "Yes — upload a photo of your garden showing the beds, "
+                "the patio area and the path, and the concept is generated "
+                "from that photo.",
             ),
             (
                 "What photo works best?",
@@ -729,7 +709,6 @@ WORKBENCH = {
         ),
         "hero_image": "img/tools/backyard-wooden-deck.jpg",
         "hero_alt": "Real backyard with a wooden deck, built-in benches, lawn and stepping-stone path",
-        "hero_caption": "A real backyard with a wooden deck and lawn — an example of the space this page designs.",
         "badges": ["Free to try", "No signup", "Real backyard example"],
         "panel_title": "Plan your backyard",
         "tabs": None,
@@ -866,19 +845,19 @@ WORKBENCH = {
                 (
                     "Landscaping",
                     "Plan paths and planting for the whole front or back yard.",
-                    "img/house-dusk.webp",
+                    "img/real-photos/modern-two-storey-house-wood-facade.jpg",
                     "/features/landscaping",
                 ),
                 (
                     "Garden Design",
                     "Planting beds, a patio and paths for a smaller garden.",
-                    "img/tools/garden-patio-seating.jpg",
+                    "img/real-photos/modern-two-storey-loft-house-glass.jpg",
                     "/features/tools/garden-design",
                 ),
                 (
                     "Exterior Renovator",
                     "Try a new facade style on a photo of your house.",
-                    "img/features/exterior-design-after-1200.webp",
+                    "img/real-photos/modern-house-exterior-pool-3d-render.webp",
                     "/features/tools/exterior-renovator",
                 ),
             ],
@@ -895,11 +874,10 @@ WORKBENCH = {
                 "where people sit, in one daylight photo.",
             ),
             (
-                "Why is there no before-and-after slider on this page?",
-                "No two photos of the same backyard exist in the site's "
-                "files, and two different yards must never be shown as a "
-                "before-and-after pair. Your own photo becomes the before "
-                "when you generate a concept from it.",
+                "Can I use my own backyard photo?",
+                "Yes — upload a photo of your backyard showing the back "
+                "door, the trees and the seating area, and the concept is "
+                "generated from that photo.",
             ),
             (
                 "Can I plan a fire pit or a vegetable bed?",
@@ -937,7 +915,6 @@ WORKBENCH = {
         ),
         "hero_image": "img/hero-construction.webp",
         "hero_alt": "House under construction with exposed timber roof trusses and concrete frame",
-        "hero_caption": "A house under construction — an addition is building work, not just a picture.",
         "badges": ["Free to try", "No signup", "Measured brief"],
         "panel_title": "Visualise your home addition",
         "tabs": None,
@@ -1076,19 +1053,19 @@ WORKBENCH = {
                 (
                     "Exterior Renovator",
                     "Try a new facade style on a photo of your house.",
-                    "img/features/exterior-design-after-1200.webp",
+                    "img/real-photos/luxury-modern-villa-pool-multi-level-cutaway.jpg",
                     "/features/tools/exterior-renovator",
                 ),
                 (
                     "Floor Plan Editor",
                     "Draw the addition at a measured scale and export a plan.",
-                    "img/feature-2d.webp",
+                    "img/collections/house-design-plan.webp",
                     "/features/floor-plan-editor",
                 ),
                 (
                     "3D Room Planner",
                     "Arrange furniture inside the new room before building it.",
-                    "img/builder-preview.webp",
+                    "img/build-stage-1.webp",
                     "/features/room-planner",
                 ),
             ],
@@ -1122,10 +1099,11 @@ WORKBENCH = {
                 "type or position, and compare both against the same photo.",
             ),
             (
-                "Why is there no before-and-after slider on this page?",
-                "No two photos of the same house with and without the "
-                "addition exist in the site's files. Your own photo becomes "
-                "the before when you generate a concept from it.",
+                "What happens after I press Generate?",
+                "You get a concept of the addition on your own photo to "
+                "compare with the original. Check it against your "
+                "measurements, then have a qualified professional review "
+                "structure, setbacks and approvals before building.",
             ),
         ],
         "cta": {

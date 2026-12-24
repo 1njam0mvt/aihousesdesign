@@ -1,10 +1,12 @@
 /* AI House Design — video tool pages (tools-v1.js)
-   Client-side behaviour for the four tool landing pages. Everything runs in
-   the visitor's browser: uploads are read with FileReader and never leave
-   the page, option pickers change real state, and the Generate button shows
-   an honest preview. There is no AI backend behind these pages yet: the
-   status line says so in plain words, and no fake "generated" result is
-   ever shown for a visitor's own photo. */
+   Client-side behaviour for the tool landing pages. Everything runs in
+   the visitor's browser: uploads are previewed with FileReader, option
+   pickers change real state, and the Generate button submits the
+   workbench form (#photoForm) to the site's Pollinations photo
+   workflow (/api/generate/image, handled by studio-images.js) — the
+   result is a real generated image, never a faked preview. The
+   before/after divider is dragged by the on-image circular handle
+   (or arrow keys); there is no visible range track under the image. */
 
 (function () {
   'use strict';
@@ -48,7 +50,7 @@
       var file = input.files && input.files[0];
       if (!file) { return; }
       if (!/^image\//.test(file.type)) {
-        if (status) { status.textContent = 'That file is not an image. Please choose a JPG, PNG or WebP photo.'; }
+        if (status) { status.hidden = false; status.textContent = 'That file is not an image. Please choose a JPG, PNG or WebP photo.'; }
         return;
       }
       var reader = new FileReader();
@@ -56,22 +58,24 @@
         if (target) { target.src = e.target.result; target.hidden = false; }
         var gen = document.querySelector('[data-generate]');
         if (gen) { gen.disabled = false; }
-        if (status) { status.textContent = 'Photo loaded — it stays in your browser and is not uploaded anywhere. Choose your options, then press Generate preview.'; }
+        if (status) { status.hidden = false; status.textContent = 'Photo loaded. Choose your options, then press Generate.'; }
       };
       reader.readAsDataURL(file);
     });
   });
 
-  /* ---- Before / after drag slider ---- */
+  /* ---- Before / after drag slider ----
+     The divider is dragged by the on-image circular handle, or moved
+     with the arrow keys (the slider is focusable, role="slider").
+     There is no visible range track under the image. */
   $all('[data-ba-slider]').forEach(function (slider) {
     var after = $('.ba-after', slider);
     var handle = $('.ba-handle', slider);
-    var range = slider.parentElement ? slider.parentElement.querySelector('[data-ba-range]') : null;
     var setPos = function (pct) {
       pct = Math.max(0, Math.min(100, pct));
       if (after) { after.style.clipPath = 'inset(0 0 0 ' + pct + '%)'; }
       if (handle) { handle.style.left = pct + '%'; }
-      if (range && range.value !== String(Math.round(pct))) { range.value = Math.round(pct); }
+      slider.setAttribute('aria-valuenow', String(Math.round(pct)));
     };
     var fromEvent = function (ev) {
       var rect = slider.getBoundingClientRect();
@@ -87,34 +91,14 @@
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', up);
     });
-    if (range) { range.addEventListener('input', function () { setPos(Number(range.value)); }); }
-    setPos(50);
-  });
-
-  /* ---- Generate preview (honest demo): crossfade to the example result ---- */
-  $all('[data-generate]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var panel = btn.closest('[data-tool-panel]') || document;
-      var status = document.querySelector(btn.getAttribute('data-status') || '[data-generate-status]');
-      var preview = document.querySelector(btn.getAttribute('data-preview') || '[data-result-preview]');
-      var uploaded = panel.querySelector('[data-uploaded-preview]');
-      var example = preview ? preview.querySelector('[data-example-after]') : null;
-      btn.disabled = true;
-      btn.textContent = 'Preparing preview…';
-      setTimeout(function () {
-        btn.disabled = false;
-        btn.textContent = btn.getAttribute('data-label') || 'Generate preview';
-        if (preview) { preview.hidden = false; preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-        if (status) {
-          status.innerHTML = '<strong>Preview only.</strong> ' +
-            'This page has no AI backend yet, so nothing was generated from your photo. ' +
-            'The result shown is the worked example for this tool — the same layout you will get ' +
-            'once the live photo tool is connected. Your photo, if you uploaded one, stayed in your browser.';
-        }
-        if (example) { example.style.opacity = '1'; }
-        if (uploaded) { uploaded.style.opacity = '0.25'; }
-      }, 700);
+    slider.addEventListener('keydown', function (ev) {
+      var cur = parseFloat(slider.getAttribute('aria-valuenow')) || 50;
+      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') { setPos(cur - 5); ev.preventDefault(); }
+      else if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') { setPos(cur + 5); ev.preventDefault(); }
+      else if (ev.key === 'Home') { setPos(0); ev.preventDefault(); }
+      else if (ev.key === 'End') { setPos(100); ev.preventDefault(); }
     });
+    setPos(50);
   });
 
   /* ---- Choose an image / Choose a room type modals ---- */
@@ -137,7 +121,7 @@
       var target = document.querySelector('[data-chosen-image]');
       if (target) { target.src = src; target.alt = alt; target.hidden = false; }
       var status = document.querySelector('[data-upload-status]');
-      if (status) { status.textContent = 'Example photo chosen: ' + alt + '. You can still upload your own photo instead.'; }
+      if (status) { status.hidden = false; status.textContent = 'Example photo chosen: ' + alt + '. You can still upload your own photo instead.'; }
       var dlg = btn.closest('dialog');
       if (dlg) { dlg.close(); }
       var gen = document.querySelector('[data-generate]');
@@ -153,6 +137,76 @@
       if (out) { out.textContent = room; }
       var dlg = btn.closest('dialog');
       if (dlg) { dlg.close(); }
+    });
+  });
+
+  /* ---- Picker modals (Kitchen Design, Dec 2026): Lighting is a single
+     pick, Kitchen Elements is multi-pick. A tile click only marks the
+     pending selection; Confirm applies it to the panel row and the
+     hidden [data-prompt-key] input (which feeds the prompt via
+     collectPromptValues); Cancel closes without applying. When a picker
+     modal opens, its tiles reset to the applied value so Cancel
+     discards cleanly. ---- */
+  function applyPickerValue(group, value, label) {
+    var out = document.querySelector('[data-modal-output="' + group + '"]');
+    if (out) { out.textContent = label; }
+    var hidden = document.querySelector('input[data-prompt-key="' + group + '"]');
+    if (hidden) {
+      hidden.value = value;
+      hidden.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+  $all('[data-open-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = document.getElementById(btn.getAttribute('data-open-modal'));
+      if (!dlg || !dlg.querySelector('[data-pick-option], [data-pick-element]')) { return; }
+      var confirmBtn = dlg.querySelector('[data-confirm-modal]');
+      if (!confirmBtn) { return; }
+      var group = confirmBtn.getAttribute('data-confirm-modal');
+      var hidden = document.querySelector('input[data-prompt-key="' + group + '"]');
+      var applied = hidden ? hidden.value : 'None';
+      if (dlg.querySelector('[data-pick-element]')) {
+        var vals = applied === 'None' ? [] : applied.split(', ');
+        $all('[data-pick-element]', dlg).forEach(function (b) {
+          b.setAttribute('aria-pressed', vals.indexOf(b.getAttribute('data-value')) >= 0 ? 'true' : 'false');
+        });
+      } else {
+        $all('[data-pick-option]', dlg).forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-value') === applied ? 'true' : 'false');
+        });
+      }
+    });
+  });
+  $all('[data-pick-option]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = btn.closest('dialog');
+      if (!dlg) { return; }
+      $all('[data-pick-option]', dlg).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+    });
+  });
+  $all('[data-pick-element]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+  $all('[data-confirm-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = btn.closest('dialog');
+      if (!dlg) { return; }
+      var group = btn.getAttribute('data-confirm-modal');
+      var value, label;
+      if (dlg.querySelector('[data-pick-element]')) {
+        var vals = $all('[data-pick-element][aria-pressed="true"]', dlg).map(function (b) { return b.getAttribute('data-value'); });
+        value = vals.length ? vals.join(', ') : 'None';
+        label = vals.length === 0 ? 'None' : (vals.length === 1 ? vals[0] : vals.length + ' elements selected');
+      } else {
+        var sel = dlg.querySelector('[data-pick-option][aria-pressed="true"]');
+        value = sel ? sel.getAttribute('data-value') : 'None';
+        label = value;
+      }
+      applyPickerValue(group, value, label);
+      dlg.close();
     });
   });
 
@@ -347,11 +401,28 @@
       target.value = template.replace(/\{([a-z0-9_-]+)\}/gi, function (m, key) {
         return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : m;
       });
+      /* Additional Information box (Kitchen Design, Dec 2026): free text
+         appended to the composed prompt. It is not a placeholder, so
+         nothing literal can show; an empty box adds nothing. */
+      var notes = form.querySelector('[data-prompt-notes]');
+      if (notes && notes.value.trim()) {
+        target.value += ' Additional information: ' + notes.value.trim();
+      }
+      /* Keep Existing Furniture toggle (Bathroom Design, Dec 2026):
+         when on, append its text to the composed prompt. It is not a
+         placeholder, so nothing literal can show; off adds nothing. */
+      $all('[data-prompt-toggle]', form).forEach(function (tgl) {
+        if (tgl.checked && tgl.getAttribute('data-toggle-text')) {
+          target.value += ' ' + tgl.getAttribute('data-toggle-text');
+        }
+      });
     };
     form.addEventListener('click', function (ev) {
       if (ev.target.closest('[data-opt-group] .opt-btn, [data-pick-room]')) { setTimeout(update, 0); }
     });
     form.addEventListener('change', function () { setTimeout(update, 0); });
+    var notesField = form.querySelector('[data-prompt-notes]');
+    if (notesField) { notesField.addEventListener('input', function () { setTimeout(update, 0); }); }
     update();
   });
 
@@ -428,12 +499,66 @@
     });
   });
 
-  /* Worked-example reveal: unhide the example result figure. */
+  /* ---- Preview / History tabs above the preview box ---- */
+  function showPreviewTab(col, tab) {
+    var main = col.querySelector('[data-preview-main]');
+    var example = col.querySelector('[data-result-preview]');
+    var showHistory = tab === 'history';
+    $all('[data-preview-tab]', col).forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-preview-tab') === tab ? 'true' : 'false');
+    });
+    if (main) { main.hidden = showHistory; }
+    if (example) { example.hidden = !showHistory; }
+  }
+  $all('[data-preview-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var col = btn.closest('[data-preview-col]') || document;
+      showPreviewTab(col, btn.getAttribute('data-preview-tab'));
+    });
+  });
+
+  /* Worked-example reveal: switch to the History tab, which shows the
+     example result figure. */
   $all('[data-show-example]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var panel = btn.closest('[data-tool-panel]') || document;
+      var col = panel.querySelector('[data-preview-col]');
       var preview = panel.querySelector('[data-result-preview]');
-      if (preview) { preview.hidden = false; preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      if (col && preview) { showPreviewTab(col, 'history'); preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      else if (preview) { preview.hidden = false; preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
+  });
+
+  /* Colour picker strip (Paint Color Visualizer, Dec 2026): thumbnail
+     strip + swatch dots under an extra slider swap the slider's After
+     image. The Before side never changes; the caption follows the
+     picked variant. Pressed state is matched by image src so the thumb
+     and the dot for the same variant stay in sync. */
+  $all('[data-variant-strip], [data-variant-swatches]').forEach(function (strip) {
+    strip.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-variant-src]');
+      if (!btn) { return; }
+      var section = strip.closest('.wb-extra-slider');
+      if (!section) { return; }
+      var src = btn.getAttribute('data-variant-src');
+      var after = section.querySelector('img.ba-after');
+      if (after) {
+        after.src = src;
+        after.alt = btn.getAttribute('data-variant-alt') || after.alt;
+      }
+      $all('[data-variant-src]', section).forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-variant-src') === src ? 'true' : 'false');
+      });
+      var caption = section.querySelector('[data-variant-caption]');
+      if (caption) { caption.textContent = 'After: ' + (btn.getAttribute('data-variant-label') || ''); }
+    });
+  });
+
+  /* Tool switcher: a <select data-tool-switcher> at the top of a workbench
+     panel navigates to the chosen tool page (Furniture Visualizer, Dec 2026). */
+  $all('[data-tool-switcher]').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      if (sel.value) { window.location.href = sel.value; }
     });
   });
 })();

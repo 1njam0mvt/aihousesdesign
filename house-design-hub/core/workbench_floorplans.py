@@ -28,7 +28,6 @@ WORKBENCH = {
         ),
         "hero_image": "img/real-photos/2d-floor-plan-two-bedroom-house.jpg",
         "hero_alt": "Two-bedroom plan with labelled spaces",
-        "hero_caption": "A dimensioned two-bedroom concept plan. Generated layouts are planning concepts, not construction drawings.",
         "badges": ["Free", "No login", "Measured concept"],
         "panel_title": "Build your floor plan brief",
         "tabs": None,
@@ -48,7 +47,7 @@ WORKBENCH = {
         "modal": None,
         "example_images": [
             ("img/real-photos/2d-floor-plan-two-bedroom-house.jpg", "Two-bedroom plan with labelled spaces", "Two-bedroom plan"),
-            ("img/real-photos/2d-floor-plan-3d-interior-split-view.jpg", "Floor plan above a furnished three-dimensional interior view", "Plan with 3D view"),
+            ("img/real-photos/3d-floor-plan-dark-background-blueprint.jpg", "3D floor plan on a dark blueprint background", "Blueprint floor plan"),
             # Free-to-use dimensioned plans (Wikimedia Commons; CC BY-SA
             # authors credited in the alt text, CC0 needs no attribution).
             ("img/tools/floor-plan-2bhk-bungalow.jpg", "2 BHK bungalow floor plan (Wikimedia Commons, CC BY-SA 4.0, Jithurad4539)", "2 BHK bungalow plan"),
@@ -94,9 +93,9 @@ WORKBENCH = {
         "explore": {
             "title": "Explore more floor plan tools",
             "cards": [
-                ("Floor Plan Editor", "Draw walls and furniture at a measured scale and reopen a saved drawing.", "img/feature-2d.webp", "/features/floor-plan-editor"),
-                ("2D Floor Plan to 3D", "Trace measured walls in the Plan Studio and inspect the same layout as a 3D preview.", "img/builder-preview.webp", "/features/floor-plan-to-3d"),
-                ("AI House Design", "Start with a plot and brief, then inspect a dimensioned plan, 3D model and elevation.", "img/real-photos/2d-floor-plan-3d-interior-split-view.jpg", "/features/ai-house-design"),
+                ("Floor Plan Editor", "Draw walls and furniture at a measured scale and reopen a saved drawing.", "img/collections/30x40-house-design.webp", "/features/floor-plan-editor"),
+                ("2D Floor Plan to 3D", "Trace measured walls in the Plan Studio and inspect the same layout as a 3D preview.", "img/collections/30x50-house-design.webp", "/features/floor-plan-to-3d"),
+                ("AI House Design", "Start with a plot and brief, then inspect a dimensioned plan, 3D model and elevation.", "img/collections/bungalow-design.webp", "/features/ai-house-design"),
             ],
         },
         "faq": [
@@ -122,9 +121,8 @@ WORKBENCH = {
             "Turn a brief into a first floor plan: plot dimensions, rooms and "
             "floors in, a dimensioned concept out. Free, no login, no signup."
         ),
-        "hero_image": "img/real-photos/2d-floor-plan-3d-interior-split-view.jpg",
-        "hero_alt": "Floor plan above a furnished three-dimensional interior view",
-        "hero_caption": "A plan and its furnished 3D view side by side. Start with the plan to identify fixed openings.",
+        "hero_image": "img/real-photos/3d-floor-plan-top-view-three-bedroom-house.jpg",
+        "hero_alt": "Top-down 3D floor plan of a three-bedroom house",
         "badges": ["Free", "No login", "Brief to plan"],
         "panel_title": "Create your first floor plan",
         "tabs": None,
@@ -143,14 +141,14 @@ WORKBENCH = {
         ],
         "modal": None,
         "example_images": [
-            ("img/real-photos/2d-floor-plan-two-bedroom-house.jpg", "Two-bedroom plan with labelled spaces", "Two-bedroom plan"),
-            ("img/real-photos/2d-floor-plan-house-garage-garden.jpg", "Measured floor plan showing house, garage and garden", "House, garage and garden"),
+            ("img/real-photos/small-top-down-apartment-plan.jpg", "Small top-down apartment plan", "Small apartment plan"),
+            ("img/real-photos/top-down-three-bedroom-apartment-plan.jpg", "Top-down plan of a three-bedroom apartment", "Three-bedroom apartment plan"),
             # Free-to-use dimensioned plans (Wikimedia Commons; CC BY-SA
             # authors credited in the alt text, CC0 needs no attribution).
-            ("img/tools/floor-plan-2bhk-bungalow.jpg", "2 BHK bungalow floor plan (Wikimedia Commons, CC BY-SA 4.0, Jithurad4539)", "2 BHK bungalow plan"),
-            ("img/tools/floor-plan-3bedroom-coloured.jpg", "Coloured 3-bedroom home plan (Wikimedia Commons, CC BY-SA 4.0, S2dgent)", "3-bedroom coloured plan"),
-            ("img/tools/floor-plan-cad-35x30-plot.jpg", "CAD home plan for a 35 by 30 ft plot (Wikimedia Commons, CC0, Er. Ayush Tomar)", "35x30 plot CAD plan"),
-            ("img/tools/floor-plan-duplex-1395-sqft.jpg", "Duplex floor plan, 1,395 sq ft (Wikimedia Commons, CC BY-SA 4.0, SmartVilla)", "Duplex 1,395 sq ft plan"),
+            ("img/real-photos/3d-isometric-apartment-floor-plan.jpg", "3D isometric apartment floor plan", "Isometric apartment plan"),
+            ("img/real-photos/top-down-3d-house-plan-bedrooms-garden.jpg", "Top-down 3D house plan with bedrooms and garden", "House plan with garden"),
+            ("img/real-photos/top-down-apartment-plan-dining-living.jpg", "Top-down apartment plan with dining and living areas", "Dining and living plan"),
+            ("img/real-photos/labelled-single-storey-dollhouse-house.jpg", "Labelled single-storey dollhouse house plan", "Single-storey dollhouse plan"),
         ],
         "prompt_template": (
             "Create a floor plan concept for a {plot_size} plot with {bedrooms} "
@@ -190,9 +188,9 @@ WORKBENCH = {
         "explore": {
             "title": "Explore more floor plan tools",
             "cards": [
-                ("AI Floor Plan Generator", "Compare concept layouts using plot dimensions, room count, storeys and facing.", "img/real-photos/2d-floor-plan-two-bedroom-house.jpg", "/floor-plan-generator"),
-                ("Floor Plan Editor", "Draw walls and furniture at a measured scale and reopen a saved drawing.", "img/feature-2d.webp", "/features/floor-plan-editor"),
-                ("Sketch to Floor Plan", "Convert a measured sketch into editable lines using a trace of the original plan.", "img/real-photos/before-after-living-room-sketch-furnished.jpg", "/features/sketch-to-floor-plan"),
+                ("AI Floor Plan Generator", "Compare concept layouts using plot dimensions, room count, storeys and facing.", "img/collections/contemporary-house-design.webp", "/floor-plan-generator"),
+                ("Floor Plan Editor", "Draw walls and furniture at a measured scale and reopen a saved drawing.", "img/collections/duplex-house-design.webp", "/features/floor-plan-editor"),
+                ("Sketch to Floor Plan", "Convert a measured sketch into editable lines using a trace of the original plan.", "img/collections/farmhouse-design.webp", "/features/sketch-to-floor-plan"),
             ],
         },
         "faq": [
@@ -219,7 +217,6 @@ WORKBENCH = {
         ),
         "hero_image": "img/feature-2d.webp",
         "hero_alt": "Architectural floor plan with dimensions and room labels",
-        "hero_caption": "A measured plan drawn to scale. Set the canvas width from a known measurement before you trace.",
         "badges": ["Free", "No login", "Measured scale"],
         "panel_title": "Edit your floor plan",
         "tabs": None,
@@ -270,9 +267,9 @@ WORKBENCH = {
         "explore": {
             "title": "Explore more floor plan tools",
             "cards": [
-                ("AI Floor Plan Generator", "Compare concept layouts using plot dimensions, room count, storeys and facing.", "img/real-photos/2d-floor-plan-two-bedroom-house.jpg", "/floor-plan-generator"),
-                ("Layout Review & Clearance Checks", "Check measured door swings, furniture overlaps and object clearance in the drawing.", "img/feature-2d.webp", "/features/layout-self-audit"),
-                ("Image to CAD", "Trace a reference image and export measured drawing lines to DXF or DWG.", "img/real-photos/2d-floor-plan-house-garage-garden.jpg", "/features/image-to-cad"),
+                ("AI Floor Plan Generator", "Compare concept layouts using plot dimensions, room count, storeys and facing.", "img/collections/low-cost-village-house-design.webp", "/floor-plan-generator"),
+                ("Layout Review & Clearance Checks", "Check measured door swings, furniture overlaps and object clearance in the drawing.", "img/collections/mansion-design.webp", "/features/layout-self-audit"),
+                ("Image to CAD", "Trace a reference image and export measured drawing lines to DXF or DWG.", "img/collections/minimalist-house-design.webp", "/features/image-to-cad"),
             ],
         },
         "faq": [
@@ -299,7 +296,6 @@ WORKBENCH = {
         ),
         "hero_image": "img/real-photos/before-after-living-room-sketch-furnished.jpg",
         "hero_alt": "Living room sketch alongside a furnished design concept",
-        "hero_caption": "Keep the sketch with the concept. Compare the window position and main furniture layout before treating the image as a brief.",
         "badges": ["Free", "No login", "Sketch to lines"],
         "panel_title": "Turn your sketch into a plan",
         "tabs": None,
@@ -351,9 +347,9 @@ WORKBENCH = {
         "explore": {
             "title": "Explore more floor plan tools",
             "cards": [
-                ("Floor Plan Editor", "Draw walls and furniture at a measured scale and reopen a saved drawing.", "img/feature-2d.webp", "/features/floor-plan-editor"),
-                ("Image to CAD", "Trace a reference image and export measured drawing lines to DXF or DWG.", "img/real-photos/2d-floor-plan-house-garage-garden.jpg", "/features/image-to-cad"),
-                ("AI Floor Plan Generator", "Compare concept layouts using plot dimensions, room count, storeys and facing.", "img/real-photos/2d-floor-plan-two-bedroom-house.jpg", "/floor-plan-generator"),
+                ("Floor Plan Editor", "Draw walls and furniture at a measured scale and reopen a saved drawing.", "img/collections/modern-house-design.webp", "/features/floor-plan-editor"),
+                ("Image to CAD", "Trace a reference image and export measured drawing lines to DXF or DWG.", "img/collections/north-facing-house-design.webp", "/features/image-to-cad"),
+                ("AI Floor Plan Generator", "Compare concept layouts using plot dimensions, room count, storeys and facing.", "img/collections/passive-house-design.webp", "/floor-plan-generator"),
             ],
         },
         "faq": [
@@ -380,7 +376,6 @@ WORKBENCH = {
         ),
         "hero_image": "img/real-photos/2d-floor-plan-house-garage-garden.jpg",
         "hero_alt": "Measured floor plan showing house, garage and garden",
-        "hero_caption": "A measured plan with house, garage and garden. Set the scale from a measured wall before tracing.",
         "badges": ["Free", "No login", "DXF / DWG export"],
         "panel_title": "Convert a plan image to CAD",
         "tabs": None,
@@ -433,9 +428,9 @@ WORKBENCH = {
         "explore": {
             "title": "Explore more floor plan tools",
             "cards": [
-                ("Image to DXF / DWG", "Trace horizontal and vertical lines from a clear drawing at a scale you set.", "img/collections/house-design-plan.webp", "/image-to-dxf"),
-                ("Floor Plan Editor", "Draw walls and furniture at a measured scale and reopen a saved drawing.", "img/feature-2d.webp", "/features/floor-plan-editor"),
-                ("Sketch to Floor Plan", "Convert a measured sketch into editable lines using a trace of the original plan.", "img/real-photos/before-after-living-room-sketch-furnished.jpg", "/features/sketch-to-floor-plan"),
+                ("Image to DXF / DWG", "Trace horizontal and vertical lines from a clear drawing at a scale you set.", "img/collections/single-floor-house-design.webp", "/image-to-dxf"),
+                ("Floor Plan Editor", "Draw walls and furniture at a measured scale and reopen a saved drawing.", "img/collections/small-house-design.webp", "/features/floor-plan-editor"),
+                ("Sketch to Floor Plan", "Convert a measured sketch into editable lines using a trace of the original plan.", "img/collections/south-facing-house-design.webp", "/features/sketch-to-floor-plan"),
             ],
         },
         "faq": [
@@ -461,9 +456,8 @@ WORKBENCH = {
             "rotatable 3D model and elevation from the generated concept. Free, "
             "no login, no signup."
         ),
-        "hero_image": "img/real-photos/2d-floor-plan-3d-interior-split-view.jpg",
-        "hero_alt": "Floor plan above a furnished three-dimensional interior view",
-        "hero_caption": "A plan and its furnished 3D view. The plan and the model describe the same concept.",
+        "hero_image": "img/real-photos/aerial-3d-floor-plan-modern-house-garden.jpg",
+        "hero_alt": "Aerial 3D floor plan of a modern house with a garden",
         "badges": ["Free", "No login", "Plan + 3D + elevation"],
         "panel_title": "Design your house from a brief",
         "tabs": None,
@@ -482,8 +476,8 @@ WORKBENCH = {
         ],
         "modal": None,
         "example_images": [
-            ("img/real-photos/2d-floor-plan-3d-interior-split-view.jpg", "Floor plan above a furnished three-dimensional interior view", "Plan with 3D view"),
-            ("img/collections/house-design-plan.webp", "Dimensioned house plan with interior furniture and surrounding gardens", "Dimensioned house plan"),
+            ("img/real-photos/white-minimalist-apartment-3d-plan.jpg", "White minimalist apartment 3D plan", "Minimalist apartment plan"),
+            ("img/real-photos/two-storey-isometric-house-labelled-floors.jpg", "Two-storey isometric house with labelled floors", "Two-storey labelled house"),
         ],
         "prompt_template": (
             "Design a {style} house on a {plot_size} plot with {bedrooms} bedrooms "
@@ -528,9 +522,9 @@ WORKBENCH = {
         "explore": {
             "title": "Explore more house design tools",
             "cards": [
-                ("3D Model Generator", "Generate a house massing model from a floor plan and export it as GLB.", "img/builder-preview.webp", "/ai-3d-model-generator"),
-                ("AI Floor Plan Generator", "Compare concept layouts using plot dimensions, room count, storeys and facing.", "img/real-photos/2d-floor-plan-two-bedroom-house.jpg", "/floor-plan-generator"),
-                ("2D Floor Plan to 3D", "Trace measured walls in the Plan Studio and inspect the same layout as a 3D preview.", "img/feature-3d.webp", "/features/floor-plan-to-3d"),
+                ("3D Model Generator", "Generate a house massing model from a floor plan and export it as GLB.", "img/feature-4d.webp", "/ai-3d-model-generator"),
+                ("AI Floor Plan Generator", "Compare concept layouts using plot dimensions, room count, storeys and facing.", "img/collections/traditional-house-design.webp", "/floor-plan-generator"),
+                ("2D Floor Plan to 3D", "Trace measured walls in the Plan Studio and inspect the same layout as a 3D preview.", "img/collections/villa-design.webp", "/features/floor-plan-to-3d"),
             ],
         },
         "faq": [

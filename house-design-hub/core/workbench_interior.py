@@ -47,17 +47,657 @@ DESIGN_MODES = (
 # a page has no pair of its own.
 INTERIOR_BEFORE = "img/features/interior-design-before-1200.webp"
 INTERIOR_AFTER = "img/features/interior-design-after-1200.webp"
-INTERIOR_PAIR_NOTE = (
-    "This is the site's own example room — the same living room from the "
-    "same viewpoint, empty before and furnished after. No true before/after "
-    "pair exists for this room yet, so the example room shows what the tool "
-    "does instead. A true before and after of your own room comes from "
-    "running the tool on your photo."
+
+# User-supplied photos (24 Dec 2026) — used ONLY on /features/interior-design.
+# 1.webp/2.webp are the same living room empty, then furnished: a true
+# same-room pair that replaces the pair above on that one page. The pair
+# above stays in use on the tour page and the finish preview, which the
+# user did not send images for. (The declutter page used to reuse it
+# reversed; since 24 Dec 2026 it uses the owner's own cleaner pairs
+# below instead.)
+USER_INTERIOR_BEFORE = "img/tools/user-interior-before.webp"
+USER_INTERIOR_AFTER = "img/tools/user-interior-after.webp"
+USER_INTERIOR_CREAM = "img/tools/user-interior-cream.webp"
+USER_ROOM_SCAN = "img/tools/user-room-scan.webp"
+# 5.webp/6.webp cropped into 18 tiles (384x288 each) for the styles grid.
+USER_STYLE_TILES = (
+    ("img/tools/user-style-01.webp", "Scandinavian"),
+    ("img/tools/user-style-02.webp", "Boho"),
+    ("img/tools/user-style-03.webp", "Japandi"),
+    ("img/tools/user-style-04.webp", "Minimalist"),
+    ("img/tools/user-style-05.webp", "Mid-Century"),
+    ("img/tools/user-style-06.webp", "Modern"),
+    ("img/tools/user-style-07.webp", "Coastal"),
+    ("img/tools/user-style-08.webp", "Rustic"),
+    ("img/tools/user-style-09.webp", "Contemporary"),
+    ("img/tools/user-style-10.webp", "Curved modern"),
+    ("img/tools/user-style-11.webp", "Sectional contemporary"),
+    ("img/tools/user-style-12.webp", "Modern luxe"),
+    ("img/tools/user-style-13.webp", "Moody industrial"),
+    ("img/tools/user-style-14.webp", "Bright Scandinavian"),
+    ("img/tools/user-style-15.webp", "Japandi calm"),
+    ("img/tools/user-style-16.webp", "Warm mid-century"),
+    ("img/tools/user-style-17.webp", "Industrial brick"),
+    ("img/tools/user-style-18.webp", "Boho rattan"),
 )
-INTERIOR_PAIR_LEAD = (
-    "Drag the handle to compare. Both photos show the site's example room: "
-    "the same living room, same oak floor, same white wall, same window — "
-    "empty on one side, furnished on the other."
+
+# User-supplied photos (24 Dec 2026) — used ONLY on
+# /features/tools/cabinet-design. Three batches, 22 images total.
+# Batch 1 (9): 1_cabinate.webp/2_cabinet.webp are the SAME bathroom
+# vanity in white, then natural wood — a true finish-change pair.
+# 7.webp/8.webp are the SAME kitchen before and after renovation.
+# Batch 2 (5): 11.webp/12.webp are the SAME vanity in oak, then white
+# with a marble top; 13.webp/14.webp are the SAME closet, wire
+# shelving before and built-in wardrobes after. 10.webp is an extra
+# kitchen example. No file is used on any other page. The explore
+# grid below is a plain list — the next batch appends cards (and
+# extra_sliders entries) to it with no template rework.
+USER_CABINET_VANITY_WHITE = "img/tools/user-cabinet-vanity-white.webp"
+USER_CABINET_VANITY_WOOD = "img/tools/user-cabinet-vanity-wood.webp"
+USER_CABINET_CLOSET_WALKIN = "img/tools/user-cabinet-closet-walkin.webp"
+USER_CABINET_KITCHEN_MODERN = "img/tools/user-cabinet-kitchen-modern.webp"
+USER_CABINET_KITCHEN_FARMHOUSE = "img/tools/user-cabinet-kitchen-farmhouse.webp"
+USER_CABINET_BUILTIN_FIREPLACE = "img/tools/user-cabinet-builtin-fireplace.webp"
+USER_CABINET_KITCHEN_OLD = "img/tools/user-cabinet-kitchen-old.webp"
+USER_CABINET_KITCHEN_RENOVATED = "img/tools/user-cabinet-kitchen-renovated.webp"
+USER_CABINET_KITCHEN_DARKWOOD = "img/tools/user-cabinet-kitchen-darkwood.webp"
+USER_CABINET_KITCHEN_CREAM_OAK = "img/tools/user-cabinet-kitchen-cream-oak.webp"
+USER_CABINET_VANITY_OAK = "img/tools/user-cabinet-vanity-oak.webp"
+USER_CABINET_VANITY_WHITE2 = "img/tools/user-cabinet-vanity-white2.webp"
+USER_CABINET_CLOSET_WIRE = "img/tools/user-cabinet-closet-wire.webp"
+USER_CABINET_CLOSET_BUILTIN = "img/tools/user-cabinet-closet-builtin.webp"
+# Batch 3 (8 more, 24 Dec 2026) — 22 cabinet images total. 15/16 are
+# the SAME fireplace wall, bare then built-in; 17/18 are the SAME
+# laundry room, wire shelves then built-in mudroom cabinets. 19–22 are
+# extra example cards (kitchen, vanity, closet, fireplace built-ins).
+USER_CABINET_FIREPLACE_WALL_BEFORE = "img/tools/user-cabinet-fireplace-wall-before.webp"
+USER_CABINET_FIREPLACE_BUILTIN = "img/tools/user-cabinet-fireplace-builtin.webp"
+USER_CABINET_LAUNDRY_WIRE = "img/tools/user-cabinet-laundry-wire.webp"
+USER_CABINET_LAUNDRY_BUILTIN = "img/tools/user-cabinet-laundry-builtin.webp"
+USER_CABINET_KITCHEN_WHITE_ISLAND = "img/tools/user-cabinet-kitchen-white-island.webp"
+USER_CABINET_VANITY_GOLD = "img/tools/user-cabinet-vanity-gold.webp"
+USER_CABINET_CLOSET_WHITE_ISLAND = "img/tools/user-cabinet-closet-white-island.webp"
+USER_CABINET_FIREPLACE_BUILTIN_LIT = "img/tools/user-cabinet-fireplace-builtin-lit.webp"
+# Extra before/after pairs for the cabinet page, rendered by the
+# template's extra_sliders section (one slider per entry, in order).
+# Append a dict here to add another pair — no template change needed.
+USER_CABINET_EXTRA_SLIDERS = (
+    {
+        "title": "The same vanity, white to wood",
+        "lead": "One vanity, two finishes — white with a marble top and gold handles, then natural wood with silver knobs. A finish change is exactly what this tool does.",
+        "before": USER_CABINET_VANITY_WHITE,
+        "after": USER_CABINET_VANITY_WOOD,
+        "before_alt": "Bathroom vanity in white with a marble top and gold handles",
+        "after_alt": "The same vanity in natural wood with silver knobs",
+    },
+    {
+        "title": "A dated kitchen, renovated",
+        "lead": "The same kitchen, oak cabinets and all, before and after the renovation.",
+        "before": USER_CABINET_KITCHEN_OLD,
+        "after": USER_CABINET_KITCHEN_RENOVATED,
+        "before_alt": "Dated oak kitchen with a white fridge, before renovation",
+        "after_alt": "The same kitchen renovated, flat matte cabinets and a white worktop",
+    },
+    {
+        "title": "A wire-shelved closet, built in",
+        "lead": "The same closet through the same doorway — wire shelves first, built-in wardrobes after.",
+        "before": USER_CABINET_CLOSET_WIRE,
+        "after": USER_CABINET_CLOSET_BUILTIN,
+        "before_alt": "Walk-in closet with wire shelving and clothes on hangers",
+        "after_alt": "The same closet renovated into built-in white and wood wardrobes with a centre island",
+    },
+    {
+        "title": "A bare fireplace wall, built in",
+        "lead": "The same wall, one chair and the same rug — bare first, then floor-to-ceiling bookshelves and cabinets around the fireplace.",
+        "before": USER_CABINET_FIREPLACE_WALL_BEFORE,
+        "after": USER_CABINET_FIREPLACE_BUILTIN,
+        "before_alt": "Bare living-room wall with a fireplace, one chair and a lamp",
+        "after_alt": "The same wall with built-in white bookshelves and cabinets around the fireplace",
+    },
+    {
+        "title": "Wire laundry shelves, built into a mudroom",
+        "lead": "The same laundry room, same floor tiles — bare wire shelves first, then built-in white and wood cabinets with a bench and shoe cubbies.",
+        "before": USER_CABINET_LAUNDRY_WIRE,
+        "after": USER_CABINET_LAUNDRY_BUILTIN,
+        "before_alt": "Laundry room with bare wire shelves and storage bins",
+        "after_alt": "The same laundry room renovated into built-in white and wood mudroom cabinets with a bench, baskets and shoe cubbies",
+    },
+)
+
+# User-supplied photos (24 Dec 2026) — used ONLY on
+# /features/declutter-empty-room (AI Room Cleaner). 8 images, four
+# verified true same-room pairs. The cleaner REMOVES furniture, so
+# every pair runs the other way round from the interior/cabinet
+# pairs: Before = FURNISHED, After = EMPTY. 2.webp/1.webp are the
+# SAME living room furnished, then empty (the MAIN slider, matching
+# the owner's target screenshot); 4.webp/3.webp the SAME sage-green
+# room; 6.webp/5.webp the SAME open-plan kitchen and living room;
+# 8.webp/7.webp the SAME sea-view room. No file is used on any other
+# page. All eight were watermark-cleaned (see docs/PHOTO-SOURCES.md
+# section F) before they were copied into static/img/tools/.
+USER_CLEANER_LIVING_FURNISHED = "img/tools/user-cleaner-living-furnished.webp"
+USER_CLEANER_LIVING_EMPTY = "img/tools/user-cleaner-living-empty.webp"
+USER_CLEANER_SAGE_FURNISHED = "img/tools/user-cleaner-sage-furnished.webp"
+USER_CLEANER_SAGE_EMPTY = "img/tools/user-cleaner-sage-empty.webp"
+USER_CLEANER_OPENPLAN_FURNISHED = "img/tools/user-cleaner-openplan-furnished.webp"
+USER_CLEANER_OPENPLAN_EMPTY = "img/tools/user-cleaner-openplan-empty.webp"
+USER_CLEANER_SEAVIEW_FURNISHED = "img/tools/user-cleaner-seaview-furnished.webp"
+USER_CLEANER_SEAVIEW_EMPTY = "img/tools/user-cleaner-seaview-empty.webp"
+# Extra before/after pairs for the cleaner page, rendered by the
+# template's extra_sliders section (one slider per entry, in order).
+# Append a dict here to add another pair — no template change needed.
+# Direction is always furnished -> empty: this tool removes furniture.
+USER_CLEANER_EXTRA_SLIDERS = (
+    {
+        "title": "A sage-green room, cleared",
+        "lead": "The same room, the same light through the same windows — grey sofas, rug and plant first, then just the room.",
+        "before": USER_CLEANER_SAGE_FURNISHED,
+        "after": USER_CLEANER_SAGE_EMPTY,
+        "before_alt": "Sage-green living room furnished with grey sofas, a round coffee table and a plant",
+        "after_alt": "The same sage-green room empty, light wood floor and three art frames kept",
+    },
+    {
+        "title": "An open-plan kitchen and living room, cleared",
+        "lead": "The same open-plan room — sectional, coffee table and island stools first, then the empty floor and the same white kitchen.",
+        "before": USER_CLEANER_OPENPLAN_FURNISHED,
+        "after": USER_CLEANER_OPENPLAN_EMPTY,
+        "before_alt": "Open-plan kitchen and living room furnished with a grey sectional, black coffee table and island stools",
+        "after_alt": "The same open-plan room empty, dark wood floor and white kitchen kept",
+    },
+    {
+        "title": "A sea-view room, cleared",
+        "lead": "The same room with the same view — dark sofas and TV unit first, then the empty room and the windows.",
+        "before": USER_CLEANER_SEAVIEW_FURNISHED,
+        "after": USER_CLEANER_SEAVIEW_EMPTY,
+        "before_alt": "Sea-view living room furnished with dark sofas and a TV on a white unit",
+        "after_alt": "The same sea-view room empty, dark feature wall and tiled floor kept",
+    },
+)
+
+# User-supplied photos (24 Dec 2026) — used ONLY on
+# /features/tools/furniture-replacement. 10 images, five verified
+# true same-room pairs. Both sides are furnished — Before = OLD
+# furniture, After = NEW furniture in the same room. 2.webp/1.webp
+# are the SAME living room, old olive sofas then new grey leather
+# (the MAIN slider); 3.webp/4.webp the SAME coffered-ceiling room,
+# dark sofa and green chairs then cream sofa and tan chairs;
+# 5.webp/6.webp the SAME stone-fireplace room, burgundy velvet
+# chairs then leather and beige armchairs; 7.webp/8.webp the SAME
+# bedroom, black metal bed then navy velvet bed; 9.webp/10.webp the
+# SAME kitchen, white gloss cabinets then natural wood cabinets.
+# No file is used on any other page. All ten were watermark-cleaned
+# (see docs/PHOTO-SOURCES.md section G) before they were copied into
+# static/img/tools/.
+USER_FURNITURE_LIVING_OLD = "img/tools/user-furniture-living-old.webp"
+USER_FURNITURE_LIVING_NEW = "img/tools/user-furniture-living-new.webp"
+USER_FURNITURE_COFFERED_OLD = "img/tools/user-furniture-coffered-old.webp"
+USER_FURNITURE_COFFERED_NEW = "img/tools/user-furniture-coffered-new.webp"
+USER_FURNITURE_FIREPLACE_OLD = "img/tools/user-furniture-fireplace-old.webp"
+USER_FURNITURE_FIREPLACE_NEW = "img/tools/user-furniture-fireplace-new.webp"
+USER_FURNITURE_BEDROOM_OLD = "img/tools/user-furniture-bedroom-old.webp"
+USER_FURNITURE_BEDROOM_NEW = "img/tools/user-furniture-bedroom-new.webp"
+USER_FURNITURE_KITCHEN_WHITE = "img/tools/user-furniture-kitchen-white.webp"
+USER_FURNITURE_KITCHEN_WOOD = "img/tools/user-furniture-kitchen-wood.webp"
+# Extra before/after pairs for the furniture page, rendered by the
+# template's extra_sliders section (one slider per entry, in order).
+# Append a dict here to add another pair — no template change needed.
+# Direction is always old furniture -> new furniture, same room.
+USER_FURNITURE_EXTRA_SLIDERS = (
+    {
+        "title": "A coffered-ceiling room, refurnished",
+        "lead": "The same room, same ceiling, shelves and French doors — dark sofa and green chairs first, then a cream sofa and tan leather chairs.",
+        "before": USER_FURNITURE_COFFERED_OLD,
+        "after": USER_FURNITURE_COFFERED_NEW,
+        "before_alt": "Coffered-ceiling living room with a dark grey sofa, green and brown leather chairs and a wicker coffee table",
+        "after_alt": "The same room with a cream sofa, tan leather chairs, a light wood coffee table and a brown ottoman",
+    },
+    {
+        "title": "A fireplace room, refurnished",
+        "lead": "The same stone fireplace and blue built-in shelves — burgundy velvet chairs first, then a leather armchair and a beige one.",
+        "before": USER_FURNITURE_FIREPLACE_OLD,
+        "after": USER_FURNITURE_FIREPLACE_NEW,
+        "before_alt": "Stone-fireplace living room with two burgundy velvet chairs and a glass coffee table",
+        "after_alt": "The same room with a brown leather armchair, a beige armchair and a dark wood coffee table",
+    },
+    {
+        "title": "A bedroom, refurnished",
+        "lead": "The same bedroom, same window and wood floor — black metal bed and grey linen first, then a navy velvet bed with dark blue curtains.",
+        "before": USER_FURNITURE_BEDROOM_OLD,
+        "after": USER_FURNITURE_BEDROOM_NEW,
+        "before_alt": "Bedroom with a black metal bed frame, grey linen bedding and sheer white curtains",
+        "after_alt": "The same bedroom with a navy velvet upholstered bed, navy bedding, dark blue curtains and a brass nightstand",
+    },
+    {
+        "title": "The same kitchen, white to wood",
+        "lead": "The same kitchen, same window, sink, hob and oven — white gloss cabinets and a steel worktop first, then natural wood cabinets and a white worktop.",
+        "before": USER_FURNITURE_KITCHEN_WHITE,
+        "after": USER_FURNITURE_KITCHEN_WOOD,
+        "before_alt": "Kitchen with white gloss cabinets and a stainless steel countertop",
+        "after_alt": "The same kitchen with natural wood cabinets, a white countertop and hanging pans",
+    },
+)
+
+# User-supplied photos (24 Dec 2026) — used ONLY on
+# /features/tools/furniture-generator. 16 images in two batches
+# (8 + 8), "for now" — more may follow. Exactly ONE true pair
+# exists: 1.webp/2.webp are the SAME living room empty, then
+# furnished with burnt-orange sofas (the MAIN slider, empty ->
+# furnished — this tool GENERATES furniture into an empty room).
+# The other 14 are single concept/product images for the concepts
+# gallery below the workbench — never before/after pairs. In
+# particular 4.webp and 7.webp are the SAME chair design in two
+# colours (dark brown leather vs tan leather): colour variants, NOT
+# a before/after pair — they must never be slider-paired. No file
+# is used on any other page. All sixteen were watermark-cleaned
+# (see docs/PHOTO-SOURCES.md section H) before they were copied
+# into static/img/tools/.
+USER_GENERATOR_ROOM_EMPTY = "img/tools/user-generator-room-empty.webp"
+USER_GENERATOR_ROOM_FURNISHED = "img/tools/user-generator-room-furnished.webp"
+USER_GENERATOR_CONCEPT_BLUEPRINT = "img/tools/user-generator-concept-blueprint.webp"
+USER_GENERATOR_CHAIR_BROWN = "img/tools/user-generator-chair-brown.webp"
+USER_GENERATOR_SOFA_BOUCLE = "img/tools/user-generator-sofa-boucle.webp"
+USER_GENERATOR_CHAIR_TEDDY = "img/tools/user-generator-chair-teddy.webp"
+USER_GENERATOR_CHAIR_TAN = "img/tools/user-generator-chair-tan.webp"
+USER_GENERATOR_SOFA_SAGE = "img/tools/user-generator-sofa-sage.webp"
+USER_GENERATOR_SOFA_BEIGE = "img/tools/user-generator-sofa-beige.webp"
+USER_GENERATOR_SOFA_LEATHER = "img/tools/user-generator-sofa-leather.webp"
+USER_GENERATOR_CHAIR_OFFICE = "img/tools/user-generator-chair-office.webp"
+USER_GENERATOR_CHAIR_DINING = "img/tools/user-generator-chair-dining.webp"
+USER_GENERATOR_BEDROOM_JAPANDI = "img/tools/user-generator-bedroom-japandi.webp"
+USER_GENERATOR_BEDROOM_FUTURISTIC = "img/tools/user-generator-bedroom-futuristic.webp"
+USER_GENERATOR_MEDIA_CONSOLE = "img/tools/user-generator-media-console.webp"
+USER_GENERATOR_DINING_SET = "img/tools/user-generator-dining-set.webp"
+# Furniture concepts gallery for the generator page, rendered by the
+# template's styles section (one tile per entry, in order). A plain
+# data list on purpose: to add a later owner image for this section,
+# copy the file into static/img/tools/ and append a (src, label, alt)
+# tuple here — no template change needed. The third element is the
+# tile's alt text; the interior page's 2-tuples keep the old
+# "<label> living room" alt. No count is promised anywhere in the
+# page copy — the gallery grows as the owner sends more images.
+USER_GENERATOR_CONCEPTS = (
+    (USER_GENERATOR_CONCEPT_BLUEPRINT, "Blueprint concept",
+     "Living room with a holographic 3D house projection over a blueprint on the coffee table"),
+    (USER_GENERATOR_CHAIR_BROWN, "Dark leather chair",
+     "Dark brown leather wingback lounge chair on a chrome disc base"),
+    (USER_GENERATOR_SOFA_BOUCLE, "Bouclé sofa",
+     "Cream bouclé curved sofa with a travertine coffee table"),
+    (USER_GENERATOR_CHAIR_TEDDY, "Teddy-bear chair",
+     "Transparent teddy-bear chair filled with flowers and fairy lights"),
+    (USER_GENERATOR_CHAIR_TAN, "Tan leather chair",
+     "Tan leather lounge chair with black metal legs"),
+    (USER_GENERATOR_SOFA_SAGE, "Sage linen sofa",
+     "Sage green three-seater linen sofa"),
+    (USER_GENERATOR_SOFA_BEIGE, "Beige linen sofa",
+     "Beige linen sofa in a bright living room with a round wood coffee table"),
+    (USER_GENERATOR_SOFA_LEATHER, "Brown leather sofa",
+     "Brown leather sofa with black abstract art and a concrete floor"),
+    (USER_GENERATOR_CHAIR_OFFICE, "Office chair",
+     "Black mesh ergonomic office chair"),
+    (USER_GENERATOR_CHAIR_DINING, "Dining chair",
+     "Walnut dining chair with a grey cushion"),
+    (USER_GENERATOR_BEDROOM_JAPANDI, "Japandi bedroom",
+     "Japandi bedroom with a light wood platform bed, tatami mats and a paper lantern"),
+    (USER_GENERATOR_BEDROOM_FUTURISTIC, "Smart bed",
+     "Futuristic smart bed with blue LED lighting and holographic displays"),
+    (USER_GENERATOR_MEDIA_CONSOLE, "Media console",
+     "Wall-mounted TV with a dark grey floating media console"),
+    (USER_GENERATOR_DINING_SET, "Oak dining set",
+     "Light oak dining table with four chairs"),
+)
+
+# /features/tools/furniture-visualizer. 6 images, all owner-supplied
+# 24 Dec 2026. Exactly ONE true pair exists: 1.webp/2.webp are the
+# SAME living room empty, then furnished with a green sofa, an oval
+# wood coffee table and a tan leather chair (the MAIN slider,
+# empty -> furnished — this tool VISUALIZES furniture in an empty
+# room, so the slider runs empty -> furnished like the generator).
+# The other 4 are single room visuals for the gallery below the
+# workbench — never before/after pairs. No file is used on any other
+# page. All six were watermark-cleaned (see docs/PHOTO-SOURCES.md
+# section I) before they were copied into static/img/tools/.
+USER_VISUALIZER_ROOM_EMPTY = "img/tools/user-visualizer-room-empty.webp"
+USER_VISUALIZER_ROOM_FURNISHED = "img/tools/user-visualizer-room-furnished.webp"
+USER_VISUALIZER_LIVING_GREEN = "img/tools/user-visualizer-living-green.webp"
+USER_VISUALIZER_LIVING_PRODUCTS = "img/tools/user-visualizer-living-products.webp"
+USER_VISUALIZER_CORNER_CHAIR = "img/tools/user-visualizer-corner-chair.webp"
+USER_VISUALIZER_SELECT_CHAIR = "img/tools/user-visualizer-select-chair.webp"
+# Furniture looks gallery for the visualizer page, rendered by the
+# template's styles section (one tile per entry, in order). A plain
+# data list on purpose: to add a later owner image for this section,
+# copy the file into static/img/tools/ and append a (src, label, alt)
+# tuple here — no template change needed. No count is promised
+# anywhere in the page copy.
+USER_VISUALIZER_EXAMPLES = (
+    (USER_VISUALIZER_LIVING_GREEN, "Green sofa living room",
+     "Living room with a green sofa, cream bouclé chair and rust chair by a grid window"),
+    (USER_VISUALIZER_LIVING_PRODUCTS, "Sofa, chair and table set",
+     "Living room with a green sofa, rust armchair and round wood coffee table, with a product strip of the three pieces"),
+    (USER_VISUALIZER_CORNER_CHAIR, "Leather chair corner",
+     "Living room corner with a tan leather swivel chair, black sideboard and arc floor lamp"),
+    (USER_VISUALIZER_SELECT_CHAIR, "Pick a chair to swap",
+     "Living room with a tan leather chair inside a dashed selection box, ready to replace"),
+)
+
+# /features/material-color-swap (Paint Color Visualizer). 12 images,
+# all owner-supplied 24 Dec 2026, FINAL for this section. Exactly TWO
+# true pairs exist: 1->2 (living room + kitchen, white walls -> sage
+# green, the MAIN slider) and 7->8 (vaulted living room, white walls
+# -> pale blue, the second slider). The vaulted room has ONE shared
+# before (7) with FIVE colour variants (8, 9, 10, 11, 12) — it is
+# presented as ONE slider (7->8) plus a colour picker strip, never as
+# five separate sliders reusing the same before. The other 4 are
+# single colour-example rooms for the gallery below the workbench —
+# never before/after pairs. No file is used on any other page. All
+# twelve were watermark-cleaned (see docs/PHOTO-SOURCES.md section J)
+# before they were copied into static/img/tools/.
+USER_PAINT_LIVING_WHITE = "img/tools/user-paint-living-white.webp"
+USER_PAINT_LIVING_SAGE = "img/tools/user-paint-living-sage.webp"
+USER_PAINT_BEDROOM_TERRACOTTA = "img/tools/user-paint-bedroom-terracotta.webp"
+USER_PAINT_LIVING_SAGE_GREEN = "img/tools/user-paint-living-sage-green.webp"
+USER_PAINT_KITCHEN_DARK = "img/tools/user-paint-kitchen-dark.webp"
+USER_PAINT_LIVING_WHITE_GREY = "img/tools/user-paint-living-white-grey.webp"
+USER_PAINT_VAULTED_WHITE = "img/tools/user-paint-vaulted-white.webp"
+USER_PAINT_VAULTED_BLUE = "img/tools/user-paint-vaulted-blue.webp"
+USER_PAINT_VAULTED_BEIGE = "img/tools/user-paint-vaulted-beige.webp"
+USER_PAINT_VAULTED_SAGE = "img/tools/user-paint-vaulted-sage.webp"
+USER_PAINT_VAULTED_MINT = "img/tools/user-paint-vaulted-mint.webp"
+USER_PAINT_VAULTED_RED = "img/tools/user-paint-vaulted-red.webp"
+# Colour Style tiles (target screenshot): the six colour stories for
+# the panel picker. Each tile is an owner image — no tile image was
+# invented. The tile labels are the prompt values ({color-style}).
+# Default is Fresh Nature: the main slider shows the sage result, so
+# the panel, the prompt and the slider agree on first render.
+USER_PAINT_COLOR_STYLES = (
+    {"label": "Ocean Breeze", "image": USER_PAINT_VAULTED_BLUE,
+     "alt": "Vaulted living room with pale blue walls and a blue-grey sofa"},
+    {"label": "Cozy Warmth", "image": USER_PAINT_VAULTED_BEIGE,
+     "alt": "Vaulted living room with warm beige walls and a tan sofa"},
+    {"label": "Fresh Nature", "image": USER_PAINT_LIVING_SAGE,
+     "alt": "Living room and kitchen with a sage green wall"},
+    {"label": "Urban Minimal", "image": USER_PAINT_LIVING_WHITE_GREY,
+     "alt": "Living room with white walls and a grey sofa"},
+    {"label": "Soft Pastels", "image": USER_PAINT_VAULTED_MINT,
+     "alt": "Vaulted living room with a pale mint fireplace wall and a pink sofa"},
+    {"label": "Bold Contrast", "image": USER_PAINT_VAULTED_RED,
+     "alt": "Vaulted living room with a red sofa, black balcony railing and striped rug"},
+)
+# Vaulted-room colour variants for the picker strip under the second
+# slider (template extra_sliders "variants"): (src, label, alt, dot).
+# The before (7, white walls) is shared — it is the slider's Before
+# side, never a strip thumb. The dot is the variant's wall colour,
+# shown in the swatch row under the strip. Image 12 is a bolder
+# restyle, not pure paint — the railing and rug change too — and its
+# label/alt say so honestly.
+USER_PAINT_VAULTED_VARIANTS = (
+    (USER_PAINT_VAULTED_BLUE, "Pale blue",
+     "Vaulted living room with pale blue walls and a blue-grey sofa", "#A9BECD"),
+    (USER_PAINT_VAULTED_BEIGE, "Warm beige",
+     "Vaulted living room with warm beige walls and a tan sofa", "#D9C4A6"),
+    (USER_PAINT_VAULTED_SAGE, "Sage green",
+     "Vaulted living room with a sage green fireplace wall and a sage sofa", "#8BA082"),
+    (USER_PAINT_VAULTED_MINT, "Mint + pink",
+     "Vaulted living room with a pale mint fireplace wall and a pink sofa", "#A9D1BE"),
+    (USER_PAINT_VAULTED_RED, "Bold red",
+     "Vaulted living room restyled with a red sofa, black balcony railing and a striped rug — a bolder restyle, not just paint", "#A63A2A"),
+)
+# Second slider for the paint page: the vaulted room, white -> pale
+# blue, with the other four variants as a picker strip (see
+# "variants" — the template renders the strip + swatch row under
+# this slider). Only ONE vaulted slider exists: the shared before
+# (7) is never repeated as five sliders.
+USER_PAINT_EXTRA_SLIDERS = (
+    {
+        "title": "The same vaulted room, five colour stories",
+        "lead": "One white-walled vaulted room, five paint directions. Pick a thumbnail or a colour dot below to swap the After side — the Before side never changes.",
+        "before": USER_PAINT_VAULTED_WHITE,
+        "after": USER_PAINT_VAULTED_BLUE,
+        "before_alt": "Vaulted living room with white walls, a fireplace and a beige sofa",
+        "after_alt": "The same room with pale blue walls and a blue-grey sofa",
+        "variants": list(USER_PAINT_VAULTED_VARIANTS),
+        "caption": "After: Pale blue",
+    },
+)
+# Colour-example rooms for the gallery below the workbench (template
+# styles section). A plain data list on purpose — append a tuple to
+# grow it. No count is promised anywhere in the page copy.
+USER_PAINT_EXAMPLES = (
+    (USER_PAINT_BEDROOM_TERRACOTTA, "Terracotta bedroom",
+     "Bedroom with terracotta walls, a white bed and white wardrobes"),
+    (USER_PAINT_LIVING_SAGE_GREEN, "Sage living room",
+     "Living room with pale sage walls and a dark green sofa"),
+    (USER_PAINT_KITCHEN_DARK, "Dark luxury kitchen",
+     "Luxury kitchen with dark wood, black marble and an ocean view"),
+    (USER_PAINT_LIVING_WHITE_GREY, "White walls, grey sofa",
+     "Living room with white walls, a grey sofa and a TV — ready for colour"),
+)
+
+# User-supplied photos (24 Dec 2026) — used ONLY on
+# /features/tools/living-room-design. 5-ee1cd8a4.webp/6-2ec8871d.webp
+# are the same room photographed twice — empty old room, then the SAME
+# room renovated: the ONE true pair (the MAIN slider). 1, 2 and 4 are
+# single living rooms (example cards only). 3-a70df8fb.webp is NOT used:
+# it shows the same blue-sofa luxury room as the Luxury style tile
+# (6-def6ed61.webp) from a different angle, so it is dropped to keep
+# the no-duplicate rule — no room appears twice on the page. The 9
+# style images (1-9ec9ace0..9-390873c6) are the Living Room Style grid
+# tiles, one per style, in the screenshot's grid order. See
+# docs/PHOTO-SOURCES.md section L and LIVING-ROOM-SECTION.md.
+USER_LIVING_EMPTY_OLD = "img/tools/user-living-empty-old.webp"
+USER_LIVING_RENOVATED = "img/tools/user-living-renovated.webp"
+USER_LIVING_MODERN_WHITE = "img/tools/user-living-modern-white.webp"
+USER_LIVING_GREY_SOFA = "img/tools/user-living-grey-sofa.webp"
+USER_LIVING_ELEGANT_CREAM = "img/tools/user-living-elegant-cream.webp"
+# Living Room Style tiles (target screenshot): the nine styles in the
+# screenshot's grid order — Modern, Scandinavian, Minimalist /
+# Industrial, Bohemian, Luxury / New Chinese, European, Mediterranean.
+# Each tile is an owner image — no tile image was invented. The tile
+# labels are the prompt values ({living-room-style}). Default is
+# Modern: the main slider shows the renovated result, so the panel,
+# the prompt and the slider agree on first render.
+USER_LIVING_STYLE_TILES = (
+    {"label": "Modern", "image": "img/tools/user-living-style-modern.webp",
+     "alt": "Modern living room with a beige sofa, abstract art and a wood panel wall"},
+    {"label": "Scandinavian", "image": "img/tools/user-living-style-scandinavian.webp",
+     "alt": "Scandinavian living room with a grey sofa, wood armchair, floor lamp and plants"},
+    {"label": "Minimalist", "image": "img/tools/user-living-style-minimalist.webp",
+     "alt": "Minimalist living room with a grey sofa, marble coffee table and a wood panel wall"},
+    {"label": "Industrial", "image": "img/tools/user-living-style-industrial.webp",
+     "alt": "Industrial living room with concrete walls, a leather Chesterfield sofa and Edison bulbs"},
+    {"label": "Bohemian", "image": "img/tools/user-living-style-bohemian.webp",
+     "alt": "Bohemian living room with a mustard sofa, macramé, plants, rattan and a patterned rug"},
+    {"label": "Luxury", "image": "img/tools/user-living-style-luxury.webp",
+     "alt": "Luxury living room with a blue curved sofa, green marble wall, gold and a chandelier"},
+    {"label": "New Chinese", "image": "img/tools/user-living-style-new-chinese.webp",
+     "alt": "New Chinese living room with dark wood, a lantern, mountain painting, bonsai and a tea set"},
+    {"label": "European", "image": "img/tools/user-living-style-european.webp",
+     "alt": "European living room with a red velvet sofa, chandelier, portraits and a bookcase"},
+    {"label": "Mediterranean", "image": "img/tools/user-living-style-mediterranean.webp",
+     "alt": "Mediterranean living room with white plaster walls, arches, an olive tree and blue cushions"},
+)
+# Example living rooms for the gallery below the workbench (template
+# styles section). A plain data list on purpose — append a tuple to
+# grow it. No count is promised anywhere in the page copy. The
+# blue-sofa luxury room is NOT listed here: it is already the Luxury
+# style tile above, and no room appears twice on the page.
+USER_LIVING_EXAMPLES = (
+    (USER_LIVING_MODERN_WHITE, "Bright modern living room",
+     "Bright modern living room with a white sectional, wood coffee table and a big grid window"),
+    (USER_LIVING_GREY_SOFA, "Grey sofa living room",
+     "Living room with a grey sofa and armchair, white walls and plants"),
+    (USER_LIVING_ELEGANT_CREAM, "Elegant cream living room",
+     "Elegant living room with a cream sofa, dark wood, chandelier and heavy curtains"),
+)
+
+# User-supplied photos (24 Dec 2026) — used ONLY on
+# /use/ai-bedroom-design. 1-ecfbbd16.webp/2-7972b840.webp are the same
+# room photographed twice — empty old bedroom, then the SAME room
+# renovated: the ONE true pair (the MAIN slider). 3-7 are single
+# bedrooms (example cards only). No two images from different rooms
+# are combined anywhere. See docs/PHOTO-SOURCES.md section M and
+# BEDROOM-SECTION.md.
+USER_BEDROOM_EMPTY_OLD = "img/tools/user-bedroom-empty-old.webp"
+USER_BEDROOM_RENOVATED = "img/tools/user-bedroom-renovated.webp"
+USER_BEDROOM_MESSY_KIDS = "img/tools/user-bedroom-messy-kids.webp"
+USER_BEDROOM_JAPANDI = "img/tools/user-bedroom-japandi.webp"
+USER_BEDROOM_BEIGE = "img/tools/user-bedroom-beige.webp"
+USER_BEDROOM_NIGHT_BLUE = "img/tools/user-bedroom-night-blue.webp"
+USER_BEDROOM_MINIMALIST = "img/tools/user-bedroom-minimalist.webp"
+# Example bedrooms for the gallery below the workbench (template
+# styles section). A plain data list on purpose — append a tuple to
+# grow it. No count is promised anywhere in the page copy.
+USER_BEDROOM_EXAMPLES = (
+    (USER_BEDROOM_MESSY_KIDS, "Messy kids bedroom",
+     "Kids bedroom with an unmade bed, clothes on the floor and a doll on the shelf"),
+    (USER_BEDROOM_JAPANDI, "Japandi bedroom",
+     "Japandi bedroom with shoji screens, tatami and a low wood bed"),
+    (USER_BEDROOM_BEIGE, "Beige bedroom",
+     "Beige bedroom with an upholstered bed, armchair and a big window"),
+    (USER_BEDROOM_NIGHT_BLUE, "Night bedroom, blue wall",
+     "Modern night bedroom with a blue panel wall, city view and a pendant lamp"),
+    (USER_BEDROOM_MINIMALIST, "Minimalist bedroom",
+     "Minimalist bedroom in beige with a window seat and track lighting"),
+)
+
+# User-supplied photos (24 Dec 2026) — used ONLY on /use/ai-bathroom-design.
+# 1-24ce590a.webp/2-308b468c.webp are the same room photographed twice —
+# old empty bathroom, then the SAME room renovated: the ONE true pair (the
+# MAIN slider). 3-6 are single bathrooms (example cards only, in the
+# sections below the workbench). 1-32a7fd17..6-63335124 are the six
+# Bathroom Elements modal tiles (picker thumbnails only — never pairs,
+# never scroll-up singles). The Lighting modal reuses the kitchen's six
+# living-room lighting thumbnails (USER_KITCHEN_LIGHTING_TILES) — the
+# owner confirmed the same thumbnails are used in both the kitchen and
+# the bathroom Lighting modals and sent no new lighting images. See
+# docs/PHOTO-SOURCES.md section N and BATHROOM-SECTION.md.
+USER_BATHROOM_OLD_PINK = "img/tools/user-bathroom-old-pink.webp"
+USER_BATHROOM_RENOVATED_MARBLE = "img/tools/user-bathroom-renovated-marble.webp"
+USER_BATHROOM_TILE_SWATCHES = "img/tools/user-bathroom-tile-swatches.webp"
+USER_BATHROOM_STYLES_COLLAGE = "img/tools/user-bathroom-styles-collage.webp"
+USER_BATHROOM_COMPACT_LAUNDRY = "img/tools/user-bathroom-compact-laundry.webp"
+USER_BATHROOM_MODERN_SHOWER = "img/tools/user-bathroom-modern-shower.webp"
+USER_BATHROOM_ELEMENT_BATHTUB = "img/tools/user-bathroom-element-bathtub.webp"
+USER_BATHROOM_ELEMENT_SHOWER = "img/tools/user-bathroom-element-shower.webp"
+USER_BATHROOM_ELEMENT_TOILET = "img/tools/user-bathroom-element-toilet.webp"
+USER_BATHROOM_ELEMENT_SINK = "img/tools/user-bathroom-element-sink.webp"
+USER_BATHROOM_ELEMENT_MIRROR = "img/tools/user-bathroom-element-mirror.webp"
+USER_BATHROOM_ELEMENT_TOWEL_RACK = "img/tools/user-bathroom-element-towel-rack.webp"
+# The 4 single bathrooms as example cards in the sections below the
+# workbench ("More bathrooms to try"). Never before/after pairs.
+USER_BATHROOM_EXAMPLES = (
+    (USER_BATHROOM_TILE_SWATCHES, "Tile and finish swatches",
+     "Tile and finish swatches — beige, tan, grey and blue mosaic tiles on white"),
+    (USER_BATHROOM_STYLES_COLLAGE, "Four bathroom styles",
+     "Four bathroom styles in one — dark slate shower, bright double vanity, white bathroom and plant-filled bathroom"),
+    (USER_BATHROOM_COMPACT_LAUNDRY, "Compact laundry bathroom",
+     "Compact bathroom with a glass shower, wall-hung toilet, washer-dryer and shelving"),
+    (USER_BATHROOM_MODERN_SHOWER, "Modern white shower room",
+     "Modern white shower room with a glass shower, digital controls and a vanity"),
+)
+# Bathroom Elements modal tiles (target screenshot, Dec 2026): one
+# owner-supplied close-up per element, in the screenshot's tile order.
+# Multi-pick: Confirm applies the comma-joined list, or "None" when
+# nothing is picked (kitchen pattern).
+USER_BATHROOM_ELEMENT_TILES = (
+    {"label": "Bathtub", "image": USER_BATHROOM_ELEMENT_BATHTUB,
+     "alt": "Freestanding bathtub by big windows with plants and a city view"},
+    {"label": "Shower", "image": USER_BATHROOM_ELEMENT_SHOWER,
+     "alt": "Walk-in shower with wood tile, a running rain head and a towel rail"},
+    {"label": "Toilet", "image": USER_BATHROOM_ELEMENT_TOILET,
+     "alt": "Wall-hung white toilet against grey tiles"},
+    {"label": "Sink", "image": USER_BATHROOM_ELEMENT_SINK,
+     "alt": "Rectangular vessel sink with a gold faucet, dark slate tiles and a candle"},
+    {"label": "Mirror", "image": USER_BATHROOM_ELEMENT_MIRROR,
+     "alt": "Double walnut vanity with two vessel sinks and a big backlit mirror"},
+    {"label": "Towel Rack", "image": USER_BATHROOM_ELEMENT_TOWEL_RACK,
+     "alt": "Heated towel rack with copper and brass rails, blue and green towels"},
+)
+
+# User-supplied photos (24 Dec 2026) — used ONLY on /use/ai-kitchen-design.
+# 1-1f7e1e7e.webp/2-673d0279.webp are the same kitchen photographed
+# twice — old dated oak, then the SAME kitchen renovated white: a true
+# pair (the MAIN slider). 3-6 are single kitchens (example cards only).
+# 7-12 are the same living room in six lightings — the Lighting picker
+# modal thumbnails ONLY, never kitchen page images. The
+# 1-50cdc14f..10-c870f954 batch is ten close-ups — the Kitchen Elements
+# modal tiles ONLY. See docs/PHOTO-SOURCES.md section K and
+# KITCHEN-SECTION.md.
+USER_KITCHEN_OLD_OAK = "img/tools/user-kitchen-old-oak.webp"
+USER_KITCHEN_RENOVATED_WHITE = "img/tools/user-kitchen-renovated-white.webp"
+USER_KITCHEN_MODERN_ISLAND = "img/tools/user-kitchen-modern-island.webp"
+USER_KITCHEN_WHITE_GREY = "img/tools/user-kitchen-white-grey.webp"
+USER_KITCHEN_DARK = "img/tools/user-kitchen-dark.webp"
+USER_KITCHEN_WHITE_GOLD = "img/tools/user-kitchen-white-gold.webp"
+USER_KITCHEN_LIGHT_DAYLIGHT = "img/tools/user-kitchen-light-daylight.webp"
+USER_KITCHEN_LIGHT_COOL_WHITE = "img/tools/user-kitchen-light-cool-white.webp"
+USER_KITCHEN_LIGHT_EVENING = "img/tools/user-kitchen-light-evening.webp"
+USER_KITCHEN_LIGHT_GOLDEN_HOUR = "img/tools/user-kitchen-light-golden-hour.webp"
+USER_KITCHEN_LIGHT_SPOTLIGHT = "img/tools/user-kitchen-light-spotlight.webp"
+USER_KITCHEN_LIGHT_COZY = "img/tools/user-kitchen-light-cozy.webp"
+USER_KITCHEN_ELEMENT_CABINETRY = "img/tools/user-kitchen-element-cabinetry.webp"
+USER_KITCHEN_ELEMENT_COUNTERTOP = "img/tools/user-kitchen-element-countertop.webp"
+USER_KITCHEN_ELEMENT_ISLAND = "img/tools/user-kitchen-element-island.webp"
+USER_KITCHEN_ELEMENT_SINK = "img/tools/user-kitchen-element-sink.webp"
+USER_KITCHEN_ELEMENT_COOKTOP = "img/tools/user-kitchen-element-cooktop.webp"
+USER_KITCHEN_ELEMENT_OVEN = "img/tools/user-kitchen-element-oven.webp"
+USER_KITCHEN_ELEMENT_HOOD = "img/tools/user-kitchen-element-hood.webp"
+USER_KITCHEN_ELEMENT_FRIDGE = "img/tools/user-kitchen-element-fridge.webp"
+USER_KITCHEN_ELEMENT_DISHWASHER = "img/tools/user-kitchen-element-dishwasher.webp"
+USER_KITCHEN_ELEMENT_PLANTS = "img/tools/user-kitchen-element-plants.webp"
+# Lighting picker tiles (target screenshot, Dec 2026): the "None" tile has
+# no image (a blank tile, like the screenshot). The subtitles are plain
+# descriptions in our own words — the competitor's Kelvin numbers were
+# not copied.
+USER_KITCHEN_LIGHTING_TILES = (
+    {"label": "None", "image": None, "subtitle": "Natural room lighting"},
+    {"label": "Natural Daylight", "image": USER_KITCHEN_LIGHT_DAYLIGHT,
+     "alt": "Living room in soft natural daylight", "subtitle": "Soft sunlight"},
+    {"label": "Cool White Office Light", "image": USER_KITCHEN_LIGHT_COOL_WHITE,
+     "alt": "Living room in cool white light", "subtitle": "Even and clear"},
+    {"label": "Ambient Evening", "image": USER_KITCHEN_LIGHT_EVENING,
+     "alt": "Living room in warm evening light, lamps on", "subtitle": "Layered warm light"},
+    {"label": "Golden Hour", "image": USER_KITCHEN_LIGHT_GOLDEN_HOUR,
+     "alt": "Living room in warm golden sunlight", "subtitle": "Warm sunset"},
+    {"label": "Directional Spotlight", "image": USER_KITCHEN_LIGHT_SPOTLIGHT,
+     "alt": "Living room with a strong sunbeam shadow", "subtitle": "Dramatic focus"},
+    {"label": "Warm Cozy Home", "image": USER_KITCHEN_LIGHT_COZY,
+     "alt": "Living room in the evening with the table lamp and arc lamp on", "subtitle": "Soft layered glow"},
+)
+# Kitchen Elements modal tiles (target screenshot, Dec 2026): one
+# close-up per element, in the screenshot's tile order.
+USER_KITCHEN_ELEMENT_TILES = (
+    {"label": "Cabinetry", "image": USER_KITCHEN_ELEMENT_CABINETRY,
+     "alt": "Light wood kitchen cabinets with a marble backsplash"},
+    {"label": "Countertop", "image": USER_KITCHEN_ELEMENT_COUNTERTOP,
+     "alt": "Marble kitchen island countertop with a black faucet"},
+    {"label": "Kitchen Island", "image": USER_KITCHEN_ELEMENT_ISLAND,
+     "alt": "Kitchen island with a fluted wood front and three stools"},
+    {"label": "Sink", "image": USER_KITCHEN_ELEMENT_SINK,
+     "alt": "Copper kitchen sink with a gold faucet and herb pots"},
+    {"label": "Cooktop", "image": USER_KITCHEN_ELEMENT_COOKTOP,
+     "alt": "Gas cooktop with cast iron skillets"},
+    {"label": "Oven", "image": USER_KITCHEN_ELEMENT_OVEN,
+     "alt": "Built-in oven, lit, in wood cabinets"},
+    {"label": "Range Hood", "image": USER_KITCHEN_ELEMENT_HOOD,
+     "alt": "Stainless range hood over a dark tile backsplash"},
+    {"label": "Refrigerator", "image": USER_KITCHEN_ELEMENT_FRIDGE,
+     "alt": "Stainless side-by-side fridge in walnut cabinets"},
+    {"label": "Dishwasher", "image": USER_KITCHEN_ELEMENT_DISHWASHER,
+     "alt": "Open dishwasher, racks full of plates, bowls and glasses"},
+    {"label": "Plants", "image": USER_KITCHEN_ELEMENT_PLANTS,
+     "alt": "Green pothos plant in a pot on a kitchen windowsill"},
+)
+# The 4 single kitchens as example cards in the sections below the
+# workbench ("More kitchen ideas to try"). Never before/after pairs.
+USER_KITCHEN_EXAMPLES = (
+    (USER_KITCHEN_MODERN_ISLAND, "Modern white kitchen",
+     "Modern white kitchen with a marble island, black ovens and a big window"),
+    (USER_KITCHEN_WHITE_GREY, "White and grey kitchen",
+     "White and grey U-shaped kitchen with a stainless fridge and a gas range"),
+    (USER_KITCHEN_DARK, "Dark charcoal kitchen",
+     "Dark charcoal kitchen with a marble backsplash and a steel hood"),
+    (USER_KITCHEN_WHITE_GOLD, "White kitchen, gold handles",
+     "White kitchen with a marble island, gold handles and double ovens"),
 )
 
 WORKBENCH = {
@@ -68,21 +708,17 @@ WORKBENCH = {
             "you like, and see how the room could look furnished. Start from "
             "an empty room or restyle the one you already have."
         ),
-        "hero_image": INTERIOR_AFTER,
+        "hero_image": USER_INTERIOR_AFTER,
         "hero_alt": (
-            "The same living room as the slider below, furnished in Japandi "
-            "with a sage sofa and oak furniture"
-        ),
-        "hero_caption": (
-            "The site's own example room — empty in the before photo, "
-            "furnished here. Same room, same viewpoint."
+            "The same living room furnished in mid-century modern with tan "
+            "leather sofas, a teal armchair and a sputnik chandelier"
         ),
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your room",
         "tabs": [("design", "Design"), ("edit", "Edit")],
         "upload": {
             "label": "Upload a room photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         # Design-tab pickers (from the demo-repo interior page). The Edit tab
         # uses the edit-mode and quick-action groups below, plus a
@@ -108,12 +744,12 @@ WORKBENCH = {
             "options": list(ROOM_TYPES),
         },
         "example_images": [
-            (INTERIOR_BEFORE, "The site's own empty living room", "Empty living room (site's own)"),
-            ("img/tools/interior-empty-room-hardwood.jpg", "Empty room with hardwood floor", "Empty hardwood room"),
-            ("img/tools/interior-modern-kitchen.jpg", "Modern kitchen", "Kitchen"),
-            ("img/tools/interior-modern-bedroom.jpg", "Modern bedroom", "Bedroom"),
-            ("img/tools/interior-modern-bathroom.jpg", "Modern bathroom", "Bathroom"),
-            ("img/tools/interior-wide-panoramic.jpg", "Wide living room with chairs and bookcase", "Wide living room"),
+            (USER_INTERIOR_BEFORE, "Empty living room", "Empty living room"),
+            ("img/tools/interior-empty-bedroom-set.jpg", "Empty bedroom, ready to furnish", "Empty bedroom"),
+            ("img/tools/interior-kitchen-white-cupboards.jpg", "Spacious kitchen with white cupboards", "White-cupboard kitchen"),
+            ("img/tools/interior-bedroom-beige.jpg", "Modern bedroom in warm beige", "Beige bedroom"),
+            ("img/tools/interior-bathroom-marble.jpg", "Bathroom with marble walls and shelves", "Marble bathroom"),
+            ("img/tools/interior-living-room-plants.jpg", "Living room with a sofa and plants", "Living room with plants"),
         ],
         "prompt_template": (
             "Redesign this {room} in {style} style ({mode}). Keep the existing "
@@ -121,28 +757,21 @@ WORKBENCH = {
         ),
         "photo_preset": ("interiors", "Interior style transfer"),
         "slider": {
-            "before": INTERIOR_BEFORE,
-            "after": INTERIOR_AFTER,
-            "before_alt": "Empty living room with oak floor and a white wall, before furnishing",
-            "after_alt": "The same living room furnished in Japandi with a sage sofa and oak furniture",
-            "title": "Before and after — an empty room, furnished",
-            "lead": (
-                "Drag the handle to compare. This is the site's own "
-                "before-and-after pair: the same living room from the same "
-                "viewpoint — same oak floor, same white wall, same window on "
-                "the right. Only the furniture was added."
-            ),
-            "note": (
-                "True same-room pair from the site's own files "
-                "(interior-design-before-1200.webp to "
-                "interior-design-after-1200.webp). A true before-and-after of "
-                "your own room comes from running the tool on your photo."
-            ),
+            "before": USER_INTERIOR_BEFORE,
+            "after": USER_INTERIOR_AFTER,
+            "before_alt": "Empty living room with beige walls and a wood floor, before furnishing",
+            "after_alt": "The same living room furnished in mid-century modern with tan leather sofas, a teal armchair and a sputnik chandelier",
             "wood_tint": False,
         },
         "media": None,
         "capabilities": {
             "title": "What the interior tool does",
+            "image": USER_INTERIOR_CREAM,
+            "image_alt": "Furnished living room in soft cream with a white sofa and panelled wall",
+            "image_caption": "A furnished living room in soft cream — one of the looks the tool can aim for.",
+            "image_after": USER_ROOM_SCAN,
+            "image_after_alt": "Living room with a room-scan overlay showing measurements, light levels and furniture dimensions",
+            "image_after_caption": "The tool reads the room first — shape, light, furniture and measurements — before suggesting a design.",
             "items": [
                 ("Reads your room first",
                  "It looks at the shape of the room, the light and what is already fixed — doors, windows, built-in storage — before suggesting anything."),
@@ -158,7 +787,7 @@ WORKBENCH = {
                 ("Free, no account",
                  "Try a room without signing up or paying. The tool panel above works on the example photos right now."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Every room, not just living rooms",
                  "Kitchen, bedroom, bathroom, office, dining room and more — pick the room type and the layout follows it."),
                 ("Keep what you like",
@@ -180,25 +809,29 @@ WORKBENCH = {
                  "Press Generate to see the concept for your photo, then take the brief to the designer or download the concept."),
             ],
         },
+        "styles": {
+            "title": "Living-room styles to try",
+            "tiles": list(USER_STYLE_TILES),
+        },
         "explore": {
             "title": "Explore more AI tools for every room",
             "cards": [
                 ("AI Cabinet Design",
                  "Try kitchen cabinets, bathroom vanities and wardrobes in your own room.",
-                 "img/tools/interior-modern-kitchen.jpg", "/features/tools/cabinet-design"),
+                 "img/tools/interior-kitchen-navy-lower.jpg", "/features/tools/cabinet-design"),
                 ("AI Room Cleaner",
                  "Clear the furniture out of a room photo and see the empty space first.",
-                 "img/tools/interior-furnished-living-room-sofa-chairs.jpg", "/features/declutter-empty-room"),
+                 "img/tools/interior-living-room-festive.jpg", "/features/declutter-empty-room"),
                 ("AI Virtual Tour",
                  "Turn a room photo into a short walkthrough video with camera motion.",
-                 "img/tools/interior-wide-panoramic.jpg", "/features/image-to-video"),
+                 "img/collections/3d-house-design.webp", "/features/image-to-video"),
             ],
         },
         "faq": [
             ("Is the AI interior design tool free?",
              "Yes. The tool panel on this page is free to try on the example photos, and there is no login. The live photo redesign on the site is also free."),
             ("Do I need to sign up?",
-             "No. There is no account on this site. Your photo is sent to the image service only when you press Generate, to make your concept."),
+             "No. There is no account on this site. Your photo is only used to make your design."),
             ("What makes a good room photo?",
              "Daylight, taken from a corner so two walls are visible, with the whole room in frame. Avoid photos taken at night or with a strong flash, and keep the camera level."),
             ("Will the result match my room exactly?",
@@ -206,7 +839,7 @@ WORKBENCH = {
             ("Can I use the result for my whole house?",
              "Yes. Take the room brief into the AI House Designer and the 3D builder, where the same style can be carried through the floor plan and the other rooms."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room and the worked before-and-after pair on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         "cta": {
             "title": "Ready to redesign your room?",
@@ -225,13 +858,12 @@ WORKBENCH = {
         ),
         "hero_image": "img/tools/interior-empty-living-room.jpg",
         "hero_alt": "Bright empty modern room with white walls, dark wood floor and a large black-framed window",
-        "hero_caption": "A concept starts from an empty room — this one is a free-to-use example photo.",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your room concept",
         "tabs": None,
         "upload": {
             "label": "Upload a room photo (optional)",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         "groups": [
             {"id": "design-mode", "label": "Design mode", "options": list(DESIGN_MODES), "default": "Redesign"},
@@ -253,16 +885,7 @@ WORKBENCH = {
             "({mode}). Practical circulation, storage and layered lighting."
         ),
         "photo_preset": ("interiors", "Room design concept"),
-        "slider": {
-            "before": INTERIOR_BEFORE,
-            "after": INTERIOR_AFTER,
-            "before_alt": "The site's example room, empty, with oak floor and a white wall",
-            "after_alt": "The site's example room furnished in Japandi with a sage sofa",
-            "title": "Before and after — the site's example room",
-            "lead": INTERIOR_PAIR_LEAD,
-            "note": INTERIOR_PAIR_NOTE,
-            "wood_tint": False,
-        },
+        "slider": None,
         "media": None,
         "capabilities": {
             "title": "What a room concept gives you",
@@ -308,13 +931,13 @@ WORKBENCH = {
             "cards": [
                 ("AI Interior Design",
                  "Furnish your own room photo in the style from your concept.",
-                 "img/tools/interior-furnished-living-room-sofa-chairs.jpg", "/features/interior-design"),
+                 "img/tools/interior-living-room-neutral.jpg", "/features/interior-design"),
                 ("AI Cabinet Design",
                  "Plan the cabinets and storage that your concept calls for.",
-                 "img/tools/interior-modern-kitchen.jpg", "/features/tools/cabinet-design"),
+                 "img/tools/interior-kitchen-charcoal-oak.jpg", "/features/tools/cabinet-design"),
                 ("AI Room Cleaner",
                  "Empty the room first, then build the concept on a clean slate.",
-                 "img/tools/interior-empty-room-hardwood.jpg", "/features/declutter-empty-room"),
+                 "img/tools/interior-living-room-chandelier.jpg", "/features/declutter-empty-room"),
             ],
         },
         "faq": [
@@ -329,7 +952,7 @@ WORKBENCH = {
             ("Can I change the style later?",
              "Yes. Pick another style in the panel and generate again — the room type and layout direction stay, the palette and furniture change."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         "cta": {
             "title": "Ready to see your room as a concept?",
@@ -339,48 +962,99 @@ WORKBENCH = {
         "studio_link": None,
     },
     "/use/ai-kitchen-design": {
-        "hero_title": "AI kitchen design — see your kitchen before you renovate",
+        "hero_title": "See your ideal kitchen before you renovate",
         "hero_lead": (
-            "Upload a photo of your kitchen and compare layouts, cabinet "
-            "fronts and finishes. Check the route between the sink, hob and "
-            "fridge before you spend anything on a renovation."
+            "Upload a photo of your kitchen, pick the cabinets, worktops "
+            "and lighting, and preview the remodelled kitchen side by side "
+            "with the original — free, no login."
         ),
-        "hero_image": "img/tools/interior-modern-kitchen.jpg",
-        "hero_alt": "Modern kitchen with beige gloss cabinets and a white worktop",
-        "hero_caption": "A modern kitchen example — free-to-use photo. Your own kitchen photo is what the tool works from.",
+        "hero_image": USER_KITCHEN_RENOVATED_WHITE,
+        "hero_alt": "Renovated white kitchen with shaker cabinets, white subway tile and a brass hood",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your kitchen",
         "tabs": None,
+        "tool_switcher": [
+            ("Kitchen Design", "/use/ai-kitchen-design"),
+            ("AI Cabinet Design", "/features/tools/cabinet-design"),
+            ("AI Interior Design", "/features/interior-design"),
+            ("AI Room Cleaner", "/features/declutter-empty-room"),
+            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
+            ("Paint Color Visualizer", "/features/material-color-swap"),
+        ],
         "upload": {
             "label": "Upload a kitchen photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         "groups": [
-            {"id": "design-mode", "label": "Design mode", "options": list(DESIGN_MODES), "default": "Redesign"},
-            {"id": "design-style", "label": "Design style", "options": list(STYLES), "default": "Modern"},
+            {"id": "kitchen-style", "label": "Kitchen style", "options": ["Modern", "Traditional", "Minimalist", "Scandinavian", "Mid-Century", "Industrial"], "default": "Modern"},
+            {"id": "cabinet-finish", "label": "Cabinet Finish", "section": "Material", "options": ["Original", "Wood", "Glossy Lacquer", "Matte Lacquer", "Laminate", "Brushed Metal", "Glass Front"], "default": "Original"},
+            {"id": "countertop", "label": "Countertop", "options": ["Original", "Marble", "Quartz", "Sintered Slab", "Granite", "Butcher Block", "Stainless Steel", "Terrazzo", "Concrete"], "default": "Original"},
+            {"id": "backsplash", "label": "Backsplash", "options": ["Original", "Subway Tile", "Mosaic", "Marble Slab", "Fish-scale Tile", "Patterned Tile", "Metal Tile"], "default": "Original"},
+            {"id": "flooring", "label": "Flooring", "options": ["Original", "Hardwood", "Wood-look Tile", "Terrazzo", "Natural Stone", "Microcement"], "default": "Original"},
+            # Lighting and Kitchen Elements are picked in modals (target
+            # screenshots, Dec 2026) — see the "modal" key and the
+            # picker-modals block in templates/site_section.html. They
+            # are still groups, so the server resolves {lighting} and
+            # {elements} from their defaults and the prompt never shows
+            # a literal. Lighting is a single pick; elements is
+            # multi-pick (Confirm applies the comma-joined list, or
+            # "None" when nothing is picked).
+            {"id": "lighting", "label": "Lighting", "options": ["None", "Natural Daylight", "Cool White Office Light", "Ambient Evening", "Golden Hour", "Directional Spotlight", "Warm Cozy Home"], "default": "None", "modal": {"id": "kitchen-lighting-modal", "title": "Lighting", "tiles": USER_KITCHEN_LIGHTING_TILES, "pick": "option", "button_label": "Choose"}},
+            {"id": "elements", "label": "Kitchen Elements", "options": ["None", "Cabinetry", "Countertop", "Kitchen Island", "Sink", "Cooktop", "Oven", "Range Hood", "Refrigerator", "Dishwasher", "Plants"], "default": "None", "modal": {"id": "kitchen-elements-modal", "title": "Kitchen Elements", "tiles": USER_KITCHEN_ELEMENT_TILES, "pick": "element", "button_label": "Choose"}},
         ],
+        "notes": {
+            "label": "Additional Information",
+            "hint": "(Optional)",
+            "placeholder": "e.g. Add more cabinet storage, switch to modern appliances, use bright countertops, optimize the work triangle layout...",
+        },
         "selects": [
-            {"id": "model", "label": "Model", "options": ["Basic", "Advanced"]},
+            # The tool has one model only, Basic, free. No higher tier
+            # exists on this site (same as the other owner sections).
+            {"id": "model", "label": "Model", "options": ["Basic"]},
         ],
         "modal": None,
-        "example_images": None,
+        "example_images": [
+            # Owner-supplied true pair (24 Dec 2026), offered first in
+            # the modal: the SAME kitchen photographed twice — old dated
+            # oak, then renovated white. Direction is old -> renovated:
+            # this tool remodels a kitchen.
+            (USER_KITCHEN_OLD_OAK, "Old dated oak kitchen with a beige tile backsplash and a patterned floor", "Old oak kitchen"),
+            (USER_KITCHEN_RENOVATED_WHITE, "The same kitchen renovated — white shaker cabinets, white subway tile, gold faucet and a brass hood", "Renovated white kitchen"),
+        ],
         "prompt_template": (
-            "Redesign this kitchen in {style} style ({mode}). Keep the "
-            "existing plumbing, window and door positions. Improve "
+            "Redesign this kitchen in {kitchen-style} style. Cabinet "
+            "finish: {cabinet-finish}; countertop: {countertop}; "
+            "backsplash: {backsplash}; flooring: {flooring}. Lighting: "
+            "{lighting}. Kitchen elements to include: {elements}. Keep "
+            "the existing plumbing, window and door positions. Improve "
             "circulation, storage and task lighting."
         ),
         "photo_preset": ("interiors", "Kitchen design"),
         "slider": {
-            "before": INTERIOR_BEFORE,
-            "after": INTERIOR_AFTER,
-            "before_alt": "The site's example room, empty, with oak floor and a white wall",
-            "after_alt": "The site's example room furnished in Japandi with a sage sofa",
-            "title": "Before and after — the site's example room",
-            "lead": INTERIOR_PAIR_LEAD,
-            "note": INTERIOR_PAIR_NOTE,
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider:
+            # the SAME kitchen photographed twice — old dated oak, then
+            # renovated white with shaker cabinets, white subway tile,
+            # a gold faucet and a brass hood. Direction is old ->
+            # renovated: this tool remodels a kitchen. This is the
+            # centrepiece in the preview box.
+            "before": USER_KITCHEN_OLD_OAK,
+            "after": USER_KITCHEN_RENOVATED_WHITE,
+            "before_alt": "Old dated oak kitchen with a beige tile backsplash and a patterned floor",
+            "after_alt": "The same kitchen renovated — white shaker cabinets, white subway tile, gold faucet and a brass hood",
             "wood_tint": False,
         },
+        # No extra_sliders: exactly one true pair exists for this
+        # section. The 4 single kitchens are NOT pairs — they go in
+        # the "styles" gallery below, never in a slider.
+        # Result pill (target screenshot): "AI-Generated Result" above
+        # the preview slider. Gold, as in the screenshot — the one
+        # accent the target keeps; the Generate button stays green.
+        "result_pill": "AI-Generated Result",
         "media": None,
+        "styles": {
+            "title": "More kitchen ideas to try",
+            "tiles": list(USER_KITCHEN_EXAMPLES),
+        },
         "capabilities": {
             "title": "What the kitchen tool does",
             "items": [
@@ -400,9 +1074,9 @@ WORKBENCH = {
                 ("Measure before you order",
                  "The concept is a starting point — always check the real wall length, door swing and appliance sizes before ordering."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Compare, don't guess",
-                 "The example before-and-after pair shows the same room empty and furnished, so a change is easy to judge."),
+                 "The example before-and-after pair shows the same kitchen before and after renovation, so a change is easy to judge."),
                 ("Cabinets and room, together",
                  "When the layout works, open the cabinet designer and plan the storage on the same brief."),
                 ("Part of the whole house",
@@ -414,8 +1088,8 @@ WORKBENCH = {
             "items": [
                 ("Upload your kitchen photo",
                  "Photograph it from a corner in daylight, with the whole run of cabinets in frame. Or choose an example image to try the panel."),
-                ("Choose the style and mode",
-                 "Pick one of 8 styles and a design mode, then name what must stay — the sink, the window, the door."),
+                ("Choose the materials and lighting",
+                 "Pick a cabinet finish, countertop, backsplash and flooring, then a lighting mood and the elements to focus on — and add anything else in the Additional Information box."),
                 ("Generate and check the measurements",
                  "Press Generate to see the concept, then measure the real wall and check every idea against it."),
             ],
@@ -425,13 +1099,13 @@ WORKBENCH = {
             "cards": [
                 ("AI Cabinet Design",
                  "Plan the kitchen cabinets, drawers and finishes in detail.",
-                 "img/tools/interior-modern-kitchen.jpg", "/features/tools/cabinet-design"),
+                 "img/tools/interior-kitchen-black-white-island.jpg", "/features/tools/cabinet-design"),
                 ("AI Interior Design",
                  "Redesign the adjoining dining or living area in the same style.",
-                 "img/tools/interior-furnished-living-room-sofa-chairs.jpg", "/features/interior-design"),
+                 "img/tools/interior-living-room-kitchen-zone.jpg", "/features/interior-design"),
                 ("AI Room Cleaner",
                  "Empty the kitchen first, then plan the layout on a clean slate.",
-                 "img/tools/interior-empty-room-hardwood.jpg", "/features/declutter-empty-room"),
+                 "img/tools/interior-dining-room-wooden-set.jpg", "/features/declutter-empty-room"),
             ],
         },
         "faq": [
@@ -444,9 +1118,11 @@ WORKBENCH = {
             ("What photo works best?",
              "A corner photo in daylight, with the whole cabinet run and the floor visible. Avoid wide-angle distortion and photos taken at an angle."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
+            ("What are the Lighting and Kitchen Elements pickers?",
+             "Lighting sets the mood of the concept — pick a daylight or evening look from the Lighting picker. Kitchen Elements names the parts to focus on — cabinets, island, sink and the rest — so the concept spends its effort where you care most. Pick one lighting and as many elements as you like, then press Confirm."),
         ],
         "cta": {
             "title": "Ready to see your kitchen redesigned?",
@@ -456,47 +1132,138 @@ WORKBENCH = {
         "studio_link": None,
     },
     "/use/ai-bathroom-design": {
-        "hero_title": "AI bathroom design — plan the shower, basin and storage first",
+        # Owner-supplied photos (24 Dec 2026), 12 images: one true
+        # pair + 4 scroll-up singles + 6 Bathroom Elements tiles.
+        # Target: the competitor's Bathroom Design workbench screenshots
+        # (image-1ab6b881.png main, image-16b05755.png Lighting modal,
+        # image-652eb666.png Bathroom Elements modal): left panel with
+        # tool dropdown, upload box, floor-plan link, Design Style
+        # dropdown, Lighting and Bathroom Elements picker rows, Keep
+        # Existing Furniture toggle and Additional Information box;
+        # right Preview/History tabs, gold result pill, big before/after
+        # slider. Matched in green/white/black — the competitor's red
+        # Generate and Confirm stay green here.
+        # Own headline (not the competitor's): same promise, our own words.
+        "hero_title": "See your dream bathroom before you renovate",
         "hero_lead": (
-            "Upload a photo of your bathroom and compare layouts, vanities "
-            "and finishes. Sketch the shower, basin and door swing together "
-            "before you commit to tile or fittings."
+            "Upload a photo of your bathroom, pick a style, and preview "
+            "a functional layout with fixtures, tiles and storage to match "
+            "— free, no login."
         ),
-        "hero_image": "img/tools/interior-modern-bathroom.jpg",
-        "hero_alt": "Modern bathroom with a freestanding tub and a vanity",
-        "hero_caption": "A modern bathroom example — free-to-use photo. Your own bathroom photo is what the tool works from.",
+        "hero_image": USER_BATHROOM_RENOVATED_MARBLE,
+        "hero_alt": "The same bathroom renovated — white marble, glass shower, freestanding tub and wood vanity",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your bathroom",
         "tabs": None,
-        "upload": {
-            "label": "Upload a bathroom photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
-        },
-        "groups": [
-            {"id": "design-mode", "label": "Design mode", "options": list(DESIGN_MODES), "default": "Redesign"},
-            {"id": "design-style", "label": "Design style", "options": list(STYLES), "default": "Modern"},
+        # Tool switcher (target screenshot): a dropdown at the top of the
+        # panel listing the site's bathroom/interior tools; picking one
+        # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
+        "tool_switcher": [
+            ("Bathroom Design", "/use/ai-bathroom-design"),
+            ("AI Cabinet Design", "/features/tools/cabinet-design"),
+            ("Bedroom Design", "/use/ai-bedroom-design"),
+            ("AI Interior Design", "/features/interior-design"),
+            ("Paint Color Visualizer", "/features/material-color-swap"),
+            ("AI Room Cleaner", "/features/declutter-empty-room"),
         ],
+        "upload": {
+            "label": "Upload your bathroom image",
+            # The screenshot promises "Images and PDF • Max 50MB", but
+            # the form only accepts JPG/PNG/WebP images, so the hint
+            # keeps the honest wording used on the other owner pages.
+            "hint": "Click to upload or drag and drop. JPG, PNG or WebP.",
+        },
+        # Floor-plan link (target screenshot): "Have a floor plan? Try
+        # Floor Plan Rendering" under the upload box. It points at the
+        # site's real floor plan generator — the template renders it
+        # only when a page sets workbench.floor_plan_link.
+        "floor_plan_link": {"href": "/floor-plan-generator", "label": "Try Floor Plan Rendering"},
+        "groups": [
+            # Design Style (target screenshot): a style picker, shown
+            # as a dropdown on the competitor's page. This site renders
+            # style groups as pill rows (same as the interior, kitchen
+            # and bedroom pages) — the options and the default match the
+            # screenshot: Scandinavian is the selected style there.
+            # The prompt resolves {style} from this group id
+            # (app.py alias map), so it must stay a group, not a select.
+            {"id": "design-style", "label": "Design Style", "options": list(STYLES), "default": "Scandinavian"},
+            # Lighting and Bathroom Elements are picked in modals (target
+            # screenshots, Dec 2026) — see the "modal" key and the
+            # picker-modals block in templates/site_section.html. They
+            # are still groups, so the server resolves {lighting} and
+            # {elements} from their defaults and the prompt never shows
+            # a literal. Lighting is a single pick; elements is
+            # multi-pick (Confirm applies the comma-joined list, or
+            # "None" when nothing is picked).
+            # Lighting reuses the kitchen's six living-room lighting
+            # thumbnails (USER_KITCHEN_LIGHTING_TILES) — the owner
+            # confirmed the same thumbnails are used in both the kitchen
+            # and the bathroom Lighting modals and sent no new ones.
+            {"id": "lighting", "label": "Lighting", "options": ["None", "Natural Daylight", "Cool White Office Light", "Ambient Evening", "Golden Hour", "Directional Spotlight", "Warm Cozy Home"], "default": "None", "modal": {"id": "bathroom-lighting-modal", "title": "Lighting", "tiles": USER_KITCHEN_LIGHTING_TILES, "pick": "option", "button_label": "Choose"}},
+            {"id": "elements", "label": "Bathroom Elements", "options": ["None", "Bathtub", "Shower", "Toilet", "Sink", "Mirror", "Towel Rack"], "default": "None", "modal": {"id": "bathroom-elements-modal", "title": "Bathroom Elements", "tiles": USER_BATHROOM_ELEMENT_TILES, "pick": "element", "button_label": "Choose"}},
+        ],
+        # Keep Existing Furniture toggle (target screenshot): off by
+        # default. When on, tools-v1.js appends the toggle text to the
+        # composed prompt ([data-prompt-toggle]) — it is not a prompt
+        # placeholder, so nothing literal can show. The toggle is a new
+        # shared control (templates/site_section.html workbench.toggles).
+        "toggles": [
+            {"id": "keep-furniture", "label": "Keep Existing Furniture",
+             "hint": "Preserve current furniture in your redesign",
+             "prompt_text": "Keep the existing furniture in the redesign.",
+             "default": False},
+        ],
+        # Additional Information (target screenshot): the free-text box
+        # under the toggle. The template's "notes" box (kitchen
+        # pattern) appends the text to the composed prompt via
+        # tools-v1.js ([data-prompt-notes]) — it is not a prompt
+        # placeholder, so nothing literal can show.
+        "notes": {
+            "label": "Additional Information",
+            "hint": "(Optional)",
+            "placeholder": "e.g. Add more storage space, switch to modern fixtures, use brighter tiles, rethink the vanity layout...",
+        },
         "selects": [
-            {"id": "model", "label": "Model", "options": ["Basic", "Advanced"]},
+            # Model sits at the panel bottom, above Generate — the tool has
+            # one model only, Basic, free. No higher tier exists on this site.
+            # The screenshot's "Fast & efficient" model note has no slot in
+            # the shared select markup, so it is not rendered.
+            {"id": "model", "label": "Model", "options": ["Basic"]},
         ],
         "modal": None,
-        "example_images": None,
+        "example_images": [
+            # The one true pair on this page: the SAME bathroom
+            # photographed twice — empty old bathroom, then renovated. The
+            # modal offers the pair first.
+            (USER_BATHROOM_OLD_PINK, "Empty old bathroom with pink and cream checkerboard tiles, a bare bulb and exposed pipes", "Empty old bathroom"),
+            (USER_BATHROOM_RENOVATED_MARBLE, "The same bathroom renovated — white marble, glass shower, freestanding tub and wood vanity", "Renovated bathroom"),
+        ],
         "prompt_template": (
-            "Redesign this bathroom in {style} style ({mode}). Keep the "
-            "existing plumbing, window and door swing. Improve circulation, "
-            "storage and task lighting."
+            "Redesign this bathroom in {style} style for a calm, "
+            "easy-to-clean room. Lighting: {lighting}. Bathroom elements "
+            "to include: {elements}. Keep the existing plumbing, window "
+            "and door swing. Improve circulation, storage and task lighting."
         ),
         "photo_preset": ("interiors", "Bathroom design"),
         "slider": {
-            "before": INTERIOR_BEFORE,
-            "after": INTERIOR_AFTER,
-            "before_alt": "The site's example room, empty, with oak floor and a white wall",
-            "after_alt": "The site's example room furnished in Japandi with a sage sofa",
-            "title": "Before and after — the site's example room",
-            "lead": INTERIOR_PAIR_LEAD,
-            "note": INTERIOR_PAIR_NOTE,
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider:
+            # the SAME bathroom photographed twice — old empty bathroom
+            # (pink and cream checkerboard tiles, bare bulb, exposed
+            # pipes, dirty floor), then renovated (white marble, glass
+            # shower, freestanding tub, wood vanity). Direction is old
+            # -> renovated: this tool remodels a bathroom. This is the
+            # centrepiece in the preview box, and it is the exact pair
+            # in the target screenshot's main before/after.
+            "before": USER_BATHROOM_OLD_PINK,
+            "after": USER_BATHROOM_RENOVATED_MARBLE,
+            "before_alt": "Empty old bathroom with pink and cream checkerboard tiles, a bare bulb and exposed pipes",
+            "after_alt": "The same bathroom renovated — white marble, glass shower, freestanding tub and wood vanity",
             "wood_tint": False,
         },
+        # Result pill (target screenshot): "AI-Generated Result" above
+        # the preview slider. Gold, as in the screenshot — the one
+        # accent the target keeps; the Generate button stays green.
+        "result_pill": "AI-Generated Result",
         "media": None,
         "capabilities": {
             "title": "What the bathroom tool does",
@@ -517,9 +1284,9 @@ WORKBENCH = {
                 ("Measure before you order",
                  "The concept is a starting point — always check the real wall lengths, door swing and pipe positions before ordering."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Compare, don't guess",
-                 "The example before-and-after pair shows the same room empty and furnished, so a change is easy to judge."),
+                 "The before-and-after pair is the same bathroom, old then renovated, so a change is easy to judge."),
                 ("Vanity and room, together",
                  "When the layout works, open the cabinet designer and plan the vanity storage on the same brief."),
                 ("Part of the whole house",
@@ -531,24 +1298,35 @@ WORKBENCH = {
             "items": [
                 ("Upload your bathroom photo",
                  "Photograph it from the door in daylight, with the shower, basin and floor in frame. Or choose an example image to try the panel."),
-                ("Choose the style and mode",
-                 "Pick one of 8 styles and a design mode, then name what must stay — the WC, the window, the door swing."),
+                ("Pick a bathroom style, lighting and elements",
+                 "Choose one of 8 styles — Modern, Traditional, Minimalist, Scandinavian, Mid-Century, Industrial, Coastal or Japandi — pick a lighting and the fixtures to keep, then name what must stay in the Additional Information box."),
                 ("Generate and check the measurements",
                  "Press Generate to see the concept, then measure the real room and check every idea against it."),
             ],
+        },
+        # Example bathrooms — a plain data list
+        # (USER_BATHROOM_EXAMPLES), so later owner images slot in by
+        # appending a tuple. No count is promised in the copy: the
+        # gallery grows as the owner sends more images.
+        "styles": {
+            "title": "More bathrooms to try",
+            "tiles": list(USER_BATHROOM_EXAMPLES),
         },
         "explore": {
             "title": "Explore more AI tools for every room",
             "cards": [
                 ("AI Cabinet Design",
                  "Plan the bathroom vanity, drawers and finishes in detail.",
-                 "img/tools/interior-modern-bathroom.jpg", "/features/tools/cabinet-design"),
+                 "img/tools/interior-kitchen-dark-wood.jpg", "/features/tools/cabinet-design"),
                 ("AI Interior Design",
                  "Redesign the adjoining bedroom in the same style.",
-                 "img/tools/interior-modern-bedroom.jpg", "/features/interior-design"),
+                 "img/tools/interior-living-room-wood-furniture.jpg", "/features/interior-design"),
+                ("Bedroom Design",
+                 "Redesign the adjoining bedroom in the same style.",
+                 "img/tools/interior-bedroom-beige.jpg", "/use/ai-bedroom-design"),
                 ("AI Room Cleaner",
                  "Empty the bathroom first, then plan the layout on a clean slate.",
-                 "img/tools/interior-empty-room-hardwood.jpg", "/features/declutter-empty-room"),
+                 "img/tools/interior-conservatory-windows.jpg", "/features/declutter-empty-room"),
             ],
         },
         "faq": [
@@ -561,69 +1339,135 @@ WORKBENCH = {
             ("What photo works best?",
              "A photo from the doorway in daylight, with the floor visible and the door swing clear. Avoid steam, mirrors catching the flash, and wide-angle distortion."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         "cta": {
             "title": "Ready to see your bathroom redesigned?",
             "body": "Upload a photo, pick a style, and compare the layout — free, no login.",
             "button": "Try Bathroom Design now",
         },
+        # No studio flagship for this tool (no /ai-bathroom-design page
+        # exists), so no studio_link. The thin
+        # /features/tools/bathroom-design preset 301s here via
+        # ALIASES_ADD below (kitchen pattern).
         "studio_link": None,
     },
     "/use/ai-bedroom-design": {
-        "hero_title": "AI bedroom design — leave space around the bed",
+        # Owner-supplied photos (24 Dec 2026), 7 images, one true
+        # pair. Target: the competitor's Bedroom Design workbench
+        # screenshot (Screenshot_2026-12-24_182757.png): left panel
+        # with tool dropdown, upload box, floor-plan link, Design
+        # Style dropdown and Additional Information box; right
+        # Preview/History tabs, gold result pill, big before/after
+        # slider. Matched in green/white/black — the competitor's
+        # red Generate stays green here.
+        # Own headline (not the competitor's): same promise, our own words.
+        "hero_title": "See your dream bedroom before you change a thing",
         "hero_lead": (
-            "Upload a photo of your bedroom and compare bed positions, "
-            "wardrobes and lighting. Leave space around the bed and test the "
-            "wardrobe against the door swing before you buy anything."
+            "Upload a photo of your bedroom, pick a style, and preview "
+            "a sleep-friendly layout with colours and lighting to match "
+            "— free, no login."
         ),
-        "hero_image": "img/tools/interior-modern-bedroom.jpg",
-        "hero_alt": "Modern bedroom with a bed, mirror and carpet",
-        "hero_caption": "A modern bedroom example — free-to-use photo. Your own bedroom photo is what the tool works from.",
+        "hero_image": USER_BEDROOM_RENOVATED,
+        "hero_alt": "The same bedroom renovated — beige walls, bed, nightstands, plants and curtains",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your bedroom",
         "tabs": None,
-        "upload": {
-            "label": "Upload a bedroom photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
-        },
-        "groups": [
-            {"id": "design-mode", "label": "Design mode", "options": list(DESIGN_MODES), "default": "Redesign"},
-            {"id": "design-style", "label": "Design style", "options": list(STYLES), "default": "Modern"},
+        # Tool switcher (target screenshot): a dropdown at the top of the
+        # panel listing the site's bedroom/interior tools; picking one
+        # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
+        "tool_switcher": [
+            ("Bedroom Design", "/use/ai-bedroom-design"),
+            ("AI Interior Design", "/features/interior-design"),
+            ("Living Room Design", "/features/tools/living-room-design"),
+            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
+            ("Paint Color Visualizer", "/features/material-color-swap"),
+            ("AI Room Cleaner", "/features/declutter-empty-room"),
         ],
+        "upload": {
+            "label": "Upload your bedroom image",
+            # The screenshot promises "Images and PDF • Max 50MB", but
+            # the form only accepts JPG/PNG/WebP images, so the hint
+            # keeps the honest wording used on the other owner pages.
+            "hint": "Click to upload or drag and drop. JPG, PNG or WebP.",
+        },
+        # Floor-plan link (target screenshot): "Have a floor plan? Try
+        # Floor Plan Rendering" under the upload box. It points at the
+        # site's real floor plan generator — the template renders it
+        # only when a page sets workbench.floor_plan_link.
+        "floor_plan_link": {"href": "/floor-plan-generator", "label": "Try Floor Plan Rendering"},
+        "groups": [
+            # Design Style (target screenshot): a style picker, shown
+            # as a dropdown on the competitor's page. This site renders
+            # style groups as pill rows (same as the interior and
+            # kitchen pages) — the options and the default match the
+            # screenshot: Scandinavian is the selected style there.
+            # The prompt resolves {style} from this group id
+            # (app.py alias map), so it must stay a group, not a select.
+            {"id": "design-style", "label": "Design Style", "options": list(STYLES), "default": "Scandinavian"},
+        ],
+        # Additional Information (target screenshot): the free-text box
+        # under Design Style. The template's "notes" box (kitchen
+        # pattern) appends the text to the composed prompt via
+        # tools-v1.js ([data-prompt-notes]) — it is not a prompt
+        # placeholder, so nothing literal can show.
+        "notes": {
+            "label": "Additional Information",
+            "hint": "(Optional)",
+            "placeholder": "e.g. Add warm lighting, switch to minimalist furniture, use soft colours, open up the space...",
+        },
         "selects": [
-            {"id": "model", "label": "Model", "options": ["Basic", "Advanced"]},
+            # Model sits at the panel bottom, above Generate — the tool has
+            # one model only, Basic, free. No higher tier exists on this site.
+            # The screenshot's "Fast & efficient" model note has no slot in
+            # the shared select markup, so it is not rendered.
+            {"id": "model", "label": "Model", "options": ["Basic"]},
         ],
         "modal": None,
-        "example_images": None,
+        "example_images": [
+            # The one true pair on this page: the SAME bedroom
+            # photographed twice — empty old bedroom, then renovated. The
+            # modal offers the pair first.
+            (USER_BEDROOM_EMPTY_OLD, "Empty old bedroom with peeling floral wallpaper, bare bulb and dirty carpet", "Empty old bedroom"),
+            (USER_BEDROOM_RENOVATED, "The same bedroom renovated — beige walls, bed, nightstands, plants and curtains", "Renovated bedroom"),
+        ],
         "prompt_template": (
-            "Redesign this bedroom in {style} style ({mode}). Keep the "
-            "existing bed position, wardrobe and door swing. Improve "
-            "circulation, storage and task lighting."
+            "Design this bedroom in {style} style for better sleep. Keep "
+            "the existing bed position, wardrobe, windows and door swing "
+            "— restyle the colours, lighting and furniture to match the style."
         ),
         "photo_preset": ("interiors", "Bedroom design"),
         "slider": {
-            "before": INTERIOR_BEFORE,
-            "after": INTERIOR_AFTER,
-            "before_alt": "The site's example room, empty, with oak floor and a white wall",
-            "after_alt": "The site's example room furnished in Japandi with a sage sofa",
-            "title": "Before and after — the site's example room",
-            "lead": INTERIOR_PAIR_LEAD,
-            "note": INTERIOR_PAIR_NOTE,
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider:
+            # the SAME bedroom photographed twice — empty old bedroom
+            # (peeling floral wallpaper, bare bulb, dirty carpet), then
+            # renovated (beige walls, bed, nightstands, plants,
+            # curtains). Direction is empty -> renovated: this tool
+            # restyles a bedroom. This is the centrepiece in the
+            # preview box, and it is the exact pair in the target
+            # screenshot's main before/after.
+            "before": USER_BEDROOM_EMPTY_OLD,
+            "after": USER_BEDROOM_RENOVATED,
+            "before_alt": "Empty old bedroom with peeling floral wallpaper, bare bulb and dirty carpet",
+            "after_alt": "The same bedroom renovated — beige walls, bed, nightstands, plants and curtains",
             "wood_tint": False,
         },
+        # Result pill (target screenshot): "AI-Generated Result" above
+        # the preview slider. Gold, as in the screenshot — the one
+        # accent the target keeps; the Generate button stays green.
+        "result_pill": "AI-Generated Result",
         "media": None,
         "capabilities": {
             "title": "What the bedroom tool does",
             "items": [
-                ("Tests the bed position first",
-                 "The bed decides the room. Compare it against the window, the wardrobe and the door before anything else is placed."),
-                ("Plans wardrobes that open",
-                 "Sliding or hinged, floor-to-ceiling or freestanding — checked against the door swing and the space beside the bed."),
-                ("Separates sleep from work",
-                 "A reading lamp, a small desk or a dressing corner, placed so the bed stays a place to rest."),
+                ("Sleep-first layouts",
+                 "The bed, the light and the quiet corners come first — the layout is planned around rest, not just looks."),
+                ("Compare empty and renovated on the same photo",
+                 "The same viewpoint shows the difference honestly, before and after, so you can judge the style against your own room."),
+                ("Colour and lighting for sleep",
+                 "Warm or cool, bright or dim — preview the colour and lighting schemes on your own bedroom before you buy anything."),
             ],
         },
         "why": {
@@ -634,9 +1478,9 @@ WORKBENCH = {
                 ("Measure before you order",
                  "The concept is a starting point — always check the real wall lengths, door swing and bed size before ordering."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Compare, don't guess",
-                 "The example before-and-after pair shows the same room empty and furnished, so a change is easy to judge."),
+                 "The before-and-after pair is the same bedroom, empty then renovated, so a change is easy to judge."),
                 ("Wardrobe and room, together",
                  "When the layout works, open the cabinet designer and plan the wardrobe storage on the same brief."),
                 ("Part of the whole house",
@@ -648,24 +1492,35 @@ WORKBENCH = {
             "items": [
                 ("Upload your bedroom photo",
                  "Photograph it from a corner in daylight, with the bed, wardrobe and door in frame. Or choose an example image to try the panel."),
-                ("Choose the style and mode",
-                 "Pick one of 8 styles and a design mode, then name what must stay — the bed, the wardrobe, the window."),
-                ("Generate and check the measurements",
-                 "Press Generate to see the concept, then measure the real room and check every idea against it."),
+                ("Pick a bedroom style",
+                 "Choose one of 8 styles — Scandinavian, Modern, Minimalist, Traditional, Mid-Century, Industrial, Coastal or Japandi — then name what must stay in the Additional Information box."),
+                ("Generate and compare",
+                 "Press Generate to see the concept, then drag the slider to compare it with the room as it is now — and measure the real room before ordering."),
             ],
+        },
+        # Example bedrooms — a plain data list
+        # (USER_BEDROOM_EXAMPLES), so later owner images slot in by
+        # appending a tuple. No count is promised in the copy: the
+        # gallery grows as the owner sends more images.
+        "styles": {
+            "title": "More bedrooms to try",
+            "tiles": list(USER_BEDROOM_EXAMPLES),
         },
         "explore": {
             "title": "Explore more AI tools for every room",
             "cards": [
                 ("AI Cabinet Design",
                  "Plan the wardrobe, drawers and finishes in detail.",
-                 "img/tools/interior-modern-bedroom.jpg", "/features/tools/cabinet-design"),
+                 "img/tools/interior-kitchen-wood-peninsula.jpg", "/features/tools/cabinet-design"),
                 ("AI Interior Design",
                  "Redesign the adjoining living area in the same style.",
-                 "img/tools/interior-furnished-living-room-sofa-chairs.jpg", "/features/interior-design"),
+                 "img/tools/interior-living-room-couch-tv.jpg", "/features/interior-design"),
+                ("Living Room Design",
+                 "Restyle the living room in the same style as the bedroom.",
+                 "img/tools/interior-living-room-fireplace.jpg", "/features/tools/living-room-design"),
                 ("AI Room Cleaner",
                  "Empty the bedroom first, then plan the layout on a clean slate.",
-                 "img/tools/interior-empty-room-hardwood.jpg", "/features/declutter-empty-room"),
+                 "img/tools/interior-bedroom-grey-carpet.jpg", "/features/declutter-empty-room"),
             ],
         },
         "faq": [
@@ -678,15 +1533,19 @@ WORKBENCH = {
             ("What photo works best?",
              "A corner photo in daylight, with the bed, wardrobe and door all visible. Avoid photos taken at night or with a strong flash."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         "cta": {
-            "title": "Ready to see your bedroom redesigned?",
-            "body": "Upload a photo, pick a style, and compare the layout — free, no login.",
+            "title": "Ready to see your dream bedroom?",
+            "body": "Upload a photo, pick a style, and preview the new room — free, no login.",
             "button": "Try Bedroom Design now",
         },
+        # No studio flagship for this tool (no /ai-bedroom-design page
+        # exists), so no studio_link. The thin
+        # /features/tools/bedroom-design preset 301s here via
+        # ALIASES_ADD below (kitchen pattern).
         "studio_link": None,
     },
 }
@@ -705,16 +1564,7 @@ def _short_page(**overrides):
         ],
         "modal": None,
         "example_images": None,
-        "slider": {
-            "before": INTERIOR_BEFORE,
-            "after": INTERIOR_AFTER,
-            "before_alt": "The site's example room, empty, with oak floor and a white wall",
-            "after_alt": "The site's example room furnished in Japandi with a sage sofa",
-            "title": "Before and after — the site's example room",
-            "lead": INTERIOR_PAIR_LEAD,
-            "note": INTERIOR_PAIR_NOTE,
-            "wood_tint": False,
-        },
+        "slider": None,
         "media": None,
         "explore": {
             "title": "Explore more AI tools for every room",
@@ -747,11 +1597,10 @@ WORKBENCH.update({
         ),
         hero_image="img/tools/interior-furnished-living-room-sofa-chairs.jpg",
         hero_alt="Furnished living room with a sofa and chairs",
-        hero_caption="A furnished living room example — free-to-use photo. Your own room photo is what the tool works from.",
         panel_title="Find your decor idea",
         upload={
             "label": "Upload a room photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         groups=[
             {"id": "design-style", "label": "Design style", "options": list(STYLES), "default": "Modern"},
@@ -784,7 +1633,7 @@ WORKBENCH.update({
                 ("Decide before you spend",
                  "A concept costs nothing; the wrong rug does not. Compare the idea against your room first."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Every room, one panel",
                  "Living room, bedroom, office and more — the same panel works for each one."),
                 ("Compare, don't guess",
@@ -814,14 +1663,28 @@ WORKBENCH.update({
             ("Can I try the same idea in another room?",
              "Yes. Use the same style in the panel with a photo of the other room, and the palette carries across while the layout follows the new room."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         cta={
             "title": "Ready to find your decor idea?",
             "body": "Upload a photo, pick a style, and see the concept — free, no login.",
             "button": "Try Home Decor Ideas now",
+        },
+        explore={
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Redesign the whole room in the same style.",
+                 "img/tools/interior-living-room-beige-sofa.jpg", "/features/interior-design"),
+                ("AI Cabinet Design",
+                 "Plan the cabinets and storage for this room.",
+                 "img/tools/interior-kitchen-oak-niches.jpg", "/features/tools/cabinet-design"),
+                ("AI Room Cleaner",
+                 "Empty the room first, then plan on a clean slate.",
+                 "img/tools/interior-bedroom-neutral-cushions.jpg", "/features/declutter-empty-room"),
+            ],
         },
     ),
     "/features/tools/window-design": _short_page(
@@ -831,13 +1694,12 @@ WORKBENCH.update({
             "room. Keep the existing openings, match the trim to the room, "
             "and check the light at different times of day."
         ),
-        hero_image="img/tools/interior-empty-living-room.jpg",
-        hero_alt="Bright empty room with a large black-framed window over water",
-        hero_caption="An empty room with a large window — free-to-use photo. Your own room photo is what the tool works from.",
+        hero_image="img/tools/interior-sunroom-large-windows.jpg",
+        hero_alt="Bright empty sunroom with large windows on two walls and a ceiling fan",
         panel_title="Design your windows",
         upload={
             "label": "Upload a room photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         groups=[
             {"id": "design-style", "label": "Design style", "options": list(STYLES), "default": "Modern"},
@@ -870,7 +1732,7 @@ WORKBENCH.update({
                 ("The opening stays put",
                  "Windows are structural. The tool works inside the opening you have, instead of inventing a new one."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Compare, don't guess",
                  "The example before-and-after pair shows the same room empty and furnished, so a change is easy to judge."),
                 ("Light first, fabric second",
@@ -900,14 +1762,28 @@ WORKBENCH.update({
             ("Will the treatment block my light?",
              "The concept shows the treatment in place, but check the real fabric against your window: hold a sample up at the times of day you use the room."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         cta={
             "title": "Ready to rethink your windows?",
             "body": "Upload a photo, pick a treatment, and see the light — free, no login.",
             "button": "Try Window Design now",
+        },
+        explore={
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Redesign the whole room in the same style.",
+                 "img/tools/interior-living-room-furniture.jpg", "/features/interior-design"),
+                ("AI Cabinet Design",
+                 "Plan the cabinets and storage for this room.",
+                 "img/tools/interior-kitchen-blush-island.jpg", "/features/tools/cabinet-design"),
+                ("AI Room Cleaner",
+                 "Empty the room first, then plan on a clean slate.",
+                 "img/tools/interior-bedroom-comfort-bed.jpg", "/features/declutter-empty-room"),
+            ],
         },
     ),
     "/features/tools/flooring-design": _short_page(
@@ -919,11 +1795,10 @@ WORKBENCH.update({
         ),
         hero_image="img/tools/interior-empty-room-hardwood.jpg",
         hero_alt="Bright empty room with polished hardwood floors, light tan walls and a large window",
-        hero_caption="An empty room with a hardwood floor — free-to-use photo. Your own room photo is what the tool works from.",
         panel_title="Design your floor",
         upload={
             "label": "Upload a room photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         groups=[
             {"id": "design-style", "label": "Design style", "options": list(STYLES), "default": "Modern"},
@@ -956,7 +1831,7 @@ WORKBENCH.update({
                 ("Decide before you order",
                  "Flooring is bought by the square metre and laid for years. Compare the finish in your room first."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Compare, don't guess",
                  "The example before-and-after pair shows the same room empty and furnished, so a change is easy to judge."),
                 ("Check it against a real sample",
@@ -986,14 +1861,28 @@ WORKBENCH.update({
             ("Can I compare two finishes?",
              "Yes. Generate one finish, then pick another in the panel and generate again on the same photo — the room stays the same, only the finish changes."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         cta={
             "title": "Ready to see a new floor in your room?",
             "body": "Upload a photo, pick a finish, and compare it — free, no login.",
             "button": "Try Flooring Design now",
+        },
+        explore={
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Redesign the whole room in the same style.",
+                 "img/tools/interior-living-room-brown-couch.jpg", "/features/interior-design"),
+                ("AI Cabinet Design",
+                 "Plan the cabinets and storage for this room.",
+                 "img/tools/interior-kitchen-plants-island.jpg", "/features/tools/cabinet-design"),
+                ("AI Room Cleaner",
+                 "Empty the room first, then plan on a clean slate.",
+                 "img/tools/interior-bedroom-minimalist-light.jpg", "/features/declutter-empty-room"),
+            ],
         },
     ),
     "/features/tools/ceiling-design": _short_page(
@@ -1005,11 +1894,10 @@ WORKBENCH.update({
         ),
         hero_image="img/tools/interior-wide-panoramic.jpg",
         hero_alt="Wide living room with chairs near a lamp and a wooden bookcase",
-        hero_caption="A wide living room example — free-to-use photo. Your own room photo is what the tool works from.",
         panel_title="Design your ceiling",
         upload={
             "label": "Upload a room photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         groups=[
             {"id": "design-style", "label": "Design style", "options": list(STYLES), "default": "Modern"},
@@ -1042,7 +1930,7 @@ WORKBENCH.update({
                 ("Light before fittings",
                  "Choose the lighting for tasks before accents, then sketch the ceiling around the fixtures — not the other way round."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Compare, don't guess",
                  "The example before-and-after pair shows the same room empty and furnished, so a change is easy to judge."),
                 ("Mind the services above",
@@ -1072,14 +1960,28 @@ WORKBENCH.update({
             ("How do I choose the lighting?",
              "Start with the tasks: reading, cooking, working. Place task light for those first, then ambient and accent light around them."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         cta={
             "title": "Ready to finish your ceiling?",
             "body": "Upload a photo, pick a finish, and see the lighting — free, no login.",
             "button": "Try Ceiling Design now",
+        },
+        explore={
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Redesign the whole room in the same style.",
+                 "img/tools/interior-living-room-white-couch.jpg", "/features/interior-design"),
+                ("AI Cabinet Design",
+                 "Plan the cabinets and storage for this room.",
+                 "img/tools/interior-kitchen-two-tone.jpg", "/features/tools/cabinet-design"),
+                ("AI Room Cleaner",
+                 "Empty the room first, then plan on a clean slate.",
+                 "img/tools/interior-bedroom-grey-walls.jpg", "/features/declutter-empty-room"),
+            ],
         },
     ),
     "/features/tools/wall-design": _short_page(
@@ -1091,11 +1993,10 @@ WORKBENCH.update({
         ),
         hero_image="img/tools/interior-furnished-living-room.jpg",
         hero_alt="Furnished loft living room with an emerald sofa against a brick wall",
-        hero_caption="A loft living room with a brick wall — free-to-use photo. Your own room photo is what the tool works from.",
         panel_title="Design your walls",
         upload={
             "label": "Upload a room photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         groups=[
             {"id": "design-style", "label": "Design style", "options": list(STYLES), "default": "Modern"},
@@ -1128,7 +2029,7 @@ WORKBENCH.update({
                 ("Start with the strong material",
                  "If the room already has patterned tile or exposed brick, start the palette with that material and build around it."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Compare, don't guess",
                  "The example before-and-after pair shows the same room empty and furnished, so a change is easy to judge."),
                 ("Check swatches in the room",
@@ -1158,34 +2059,49 @@ WORKBENCH.update({
             ("What photo works best?",
              "A straight-on photo of the wall in daylight, with the floor visible at the bottom. Avoid wide-angle distortion and photos taken at an angle."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         cta={
             "title": "Ready to rethink your walls?",
             "body": "Upload a photo, pick a finish, and see the wall — free, no login.",
             "button": "Try Wall Design now",
         },
+        explore={
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Redesign the whole room in the same style.",
+                 "img/tools/interior-living-room-leather.jpg", "/features/interior-design"),
+                ("AI Cabinet Design",
+                 "Plan the cabinets and storage for this room.",
+                 "img/tools/interior-kitchen-black-gloss.jpg", "/features/tools/cabinet-design"),
+                ("AI Room Cleaner",
+                 "Empty the room first, then plan on a clean slate.",
+                 "img/tools/interior-bathroom-minimalist-light.jpg", "/features/declutter-empty-room"),
+            ],
+        },
     ),
 })
 
 WORKBENCH.update({
     "/features/declutter-empty-room": {
-        "hero_title": "AI room cleaner: clear your room of all furniture",
+        # Own headline (not the competitor's "Clear Your Room of All
+        # Furniture"): same promise, our own words.
+        "hero_title": "See your room empty, before you redesign it",
         "hero_lead": (
             "Remove the sofa, the rug, the clutter — and see the room itself. "
             "An empty room is the honest starting point for any redesign."
         ),
-        "hero_image": INTERIOR_BEFORE,
-        "hero_alt": "The site's own empty living room with oak floor and a white wall",
-        "hero_caption": "The goal: a clean, empty room with the floor and walls intact — this is the site's own empty room.",
+        "hero_image": USER_CLEANER_LIVING_EMPTY,
+        "hero_alt": "The same living room empty after the furniture was removed",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Clean your room",
         "tabs": None,
         "upload": {
             "label": "Upload a room photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         "groups": [
             {"id": "room-type", "label": "Room type",
@@ -1193,48 +2109,43 @@ WORKBENCH.update({
              "default": "Living Room"},
         ],
         "selects": [
-            {"id": "model", "label": "Model", "options": ["Basic", "Advanced"]},
-            {"id": "count", "label": "Number of images", "options": ["1", "2", "3", "4"]},
+            # Model sits at the panel bottom, above Generate — the tool has
+            # one model only, Basic, free. No higher tier exists on this site.
+            {"id": "model", "label": "Model", "options": ["Basic"]},
         ],
         "modal": None,
         "example_images": [
-            (INTERIOR_AFTER, "The site's own furnished living room", "Furnished living room (site's own)"),
-            ("img/tools/interior-furnished-living-room.jpg", "Furnished loft living room", "Furnished loft"),
-            ("img/tools/interior-modern-bedroom.jpg", "Modern bedroom", "Bedroom"),
-            ("img/tools/interior-modern-kitchen.jpg", "Modern kitchen", "Kitchen"),
+            # Main pair first, then the sage pair — both are the pairs a
+            # visitor sees in the sliders below.
+            (USER_CLEANER_LIVING_FURNISHED, "Living room furnished with a beige sofa, coffee table and rug", "Furnished living room"),
+            (USER_CLEANER_LIVING_EMPTY, "The same living room empty, dark wood floor kept", "The same living room empty"),
+            (USER_CLEANER_SAGE_FURNISHED, "Sage-green room furnished with grey sofas and a round coffee table", "Furnished sage-green room"),
+            (USER_CLEANER_SAGE_EMPTY, "The same sage-green room empty, light wood floor kept", "The same sage-green room empty"),
         ],
         "prompt_template": (
             "Remove the freestanding furniture and restore the floor and "
-            "walls behind it in this {room}. Keep the installed fixtures, "
+            "walls behind it in this {room-type}. Keep the installed fixtures, "
             "doors and windows."
         ),
         "photo_preset": ("interiors", "Furniture removal"),
         "slider": {
-            # The interior pair REVERSED: furnished -> empty. Same room,
-            # same viewpoint — a true pair, used the other way round.
-            "before": INTERIOR_AFTER,
-            "after": INTERIOR_BEFORE,
-            "before_alt": "Furnished living room with sage sofa before cleaning",
-            "after_alt": "The same living room empty, oak floor and white wall kept",
-            "title": "Before and after — furnished, then empty",
-            "lead": (
-                "Drag the handle to compare. This is the site's own "
-                "before-and-after pair used in reverse: the furnished room "
-                "and the empty room are the same living room from the same "
-                "viewpoint — same oak floor, same white wall, same window. "
-                "Dragging shows the furniture leaving and the room itself "
-                "staying put."
-            ),
-            "note": (
-                "True same-room pair from the site's own files "
-                "(interior-design-after-1200.webp to "
-                "interior-design-before-1200.webp), reversed for cleaning. "
-                "No true same-room pair exists in the repo for any other "
-                "room, so the other example photos on this page are labelled "
-                "as separate examples."
-            ),
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider:
+            # the SAME living room photographed twice — furnished, then
+            # empty. Direction is REVERSED from the interior/cabinet
+            # pages: this tool removes furniture, so Before is the
+            # furnished room and After is the empty one. This is the
+            # pair in the owner's target screenshot, so it is the
+            # centrepiece in the preview box.
+            "before": USER_CLEANER_LIVING_FURNISHED,
+            "after": USER_CLEANER_LIVING_EMPTY,
+            "before_alt": "Living room furnished with a beige sofa, coffee table, rug and curtains",
+            "after_alt": "The same living room empty, dark wood floor, window and doorway kept",
             "wood_tint": False,
         },
+        # More true pairs below the workbench, rendered by the template's
+        # extra_sliders section. Append to USER_CLEANER_EXTRA_SLIDERS
+        # to add another pair — no template change needed.
+        "extra_sliders": USER_CLEANER_EXTRA_SLIDERS,
         "media": None,
         "capabilities": {
             "title": "What the room cleaner does",
@@ -1257,7 +2168,7 @@ WORKBENCH.update({
                 ("Faster redesigns",
                  "Every other tool on this site works better from an empty photo — interior design, cabinets and virtual tours included."),
                 ("Your photo is only used for your design",
-                 "Your photo is sent to the image service only when you press Generate, to make your concept."),
+                 "Your photo is only used to make your design."),
                 ("Compare, don't guess",
                  "The before-and-after slider puts the furnished room next to the empty one, so you can check what was kept."),
                 ("Part of the whole house",
@@ -1280,13 +2191,13 @@ WORKBENCH.update({
             "cards": [
                 ("AI Interior Design",
                  "Furnish the empty room again, in a style you choose.",
-                 "img/tools/interior-furnished-living-room.jpg", "/features/interior-design"),
+                 "img/tools/interior-living-room-fireplace.jpg", "/features/interior-design"),
                 ("AI Cabinet Design",
                  "Plan cabinets and storage on the clean, empty wall.",
-                 "img/tools/interior-modern-kitchen.jpg", "/features/tools/cabinet-design"),
+                 "img/tools/interior-kitchen-contemporary.jpg", "/features/tools/cabinet-design"),
                 ("AI Virtual Tour",
                  "Turn the empty room into a short walkthrough video.",
-                 "img/tools/interior-wide-panoramic.jpg", "/features/image-to-video"),
+                 "img/collections/village-house-design.webp", "/features/image-to-video"),
             ],
         },
         "faq": [
@@ -1297,11 +2208,11 @@ WORKBENCH.update({
             ("Will the floor under the sofa look real?",
              "It is rebuilt as a visual guess from the visible floor around it. It usually looks right in a photo, but check it against the real room before relying on the colour or condition."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What do I do with the empty room?",
              "Use it as the starting photo for the interior designer, the cabinet tool or the virtual tour — all three work better from an empty room."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example room and the worked before-and-after pair on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         "cta": {
             "title": "Ready to see your room empty?",
@@ -1311,21 +2222,22 @@ WORKBENCH.update({
         "studio_link": None,
     },
     "/features/tools/cabinet-design": {
-        "hero_title": "Visualise custom cabinet designs in your space",
+        # Own headline (not the competitor's "Visualize Custom Cabinet
+        # Designs in Your Space"): same promise, our own words.
+        "hero_title": "See new cabinets in your room before you buy",
         "hero_lead": (
-            "Upload a photo of your kitchen, bathroom or bedroom, choose the "
-            "cabinet type, colour and finish, and compare the look before "
-            "you order anything."
+            "Upload a photo of your kitchen, bathroom, walk-in closet or "
+            "built-in storage, choose the cabinet type, colour and finish, "
+            "and compare the look before you order anything."
         ),
-        "hero_image": "img/tools/interior-modern-kitchen.jpg",
-        "hero_alt": "Modern kitchen with beige gloss cabinets and a white worktop",
-        "hero_caption": "The one kitchen used across this page — beige gloss cabinets, white worktop. Every cabinet image below is this same kitchen.",
+        "hero_image": USER_CABINET_VANITY_WHITE2,
+        "hero_alt": "The same bathroom vanity in white with a marble top",
         "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
         "panel_title": "Design your cabinets",
         "tabs": None,
         "upload": {
             "label": "Upload a cabinet or room photo",
-            "hint": "JPG, PNG or WebP. It is sent to the image service only when you press Generate, to make your concept.",
+            "hint": "JPG, PNG or WebP.",
         },
         "groups": [
             {"id": "cabinet-type", "label": "Cabinet type",
@@ -1345,48 +2257,41 @@ WORKBENCH.update({
             {"id": "ratio", "label": "Image ratio",
              "options": ["16:9", "4:3", "1:1", "3:4", "9:16", "3:2", "Auto"]},
             {"id": "count", "label": "Number of images", "options": ["1", "2", "3", "4"]},
+            # Model sits at the panel bottom, above Generate — the tool has
+            # one model only, Basic, free. No higher tier exists on this site.
+            {"id": "model", "label": "Model", "options": ["Basic"]},
         ],
         "modal": None,
         "example_images": [
-            ("img/tools/interior-modern-kitchen.jpg", "Modern kitchen with cabinets", "Kitchen"),
-            ("img/tools/interior-modern-bathroom.jpg", "Modern bathroom with vanity", "Bathroom vanity"),
-            ("img/tools/cabinet-walk-in-closet.jpg", "Walk-in closet with open shelving", "Walk-in closet"),
-            ("img/tools/interior-modern-bedroom.jpg", "Modern bedroom", "Bedroom"),
+            # Main pair first, then the finish-change pair — both are the
+            # pairs a visitor sees in the sliders below.
+            (USER_CABINET_VANITY_OAK, "Bathroom vanity in oak with a beige countertop", "Oak vanity"),
+            (USER_CABINET_VANITY_WHITE2, "The same vanity in white with a marble top", "White vanity"),
+            (USER_CABINET_VANITY_WHITE, "Bathroom vanity in white with a marble top and gold handles", "White vanity, gold handles"),
+            (USER_CABINET_VANITY_WOOD, "The same vanity in natural wood with silver knobs", "Wood vanity"),
         ],
         "prompt_template": (
-            "Design cabinets for this room in {style} style. Keep the "
+            "Design cabinets for this room in {cabinet-style} style. Keep the "
             "existing walls, openings and room dimensions. Plan the storage "
             "— drawers, hanging space and shelves — not only the fronts."
         ),
         "photo_preset": ("interiors", "Furniture generator"),
         "slider": {
-            # Dec 23 decision: NO true same-room cabinet before/after pair
-            # exists in the site's files, so both sides are the SAME kitchen
-            # photo and the after side carries a labelled finish-preview
-            # tint (wood_tint). The old mismatched pair (an empty room next
-            # to a different kitchen) was removed, not reused.
-            "before": "img/tools/interior-modern-kitchen.jpg",
-            "after": "img/tools/interior-modern-kitchen.jpg",
-            "before_alt": "The kitchen as photographed, beige gloss cabinets",
-            "after_alt": "The same kitchen with a natural wood finish preview tint",
-            "title": "One kitchen, two cabinet finishes",
-            "lead": (
-                "Drag the handle to compare. Both sides are the SAME kitchen "
-                "photo — the kitchen from the hero above. The left side is "
-                "the kitchen as photographed; the right side is a finish "
-                "preview tint (natural wood) applied to the same photo, so "
-                "you can judge the colour change without the room changing "
-                "underneath it. This is a preview tint, not a generated "
-                "redesign: no true same-room cabinet before/after pair "
-                "exists in the site's files. Upload your photo to see your "
-                "own cabinets."
-            ),
-            "note": (
-                "Same photo on both sides, so the walls, floor, window and "
-                "camera never change — only the finish tint."
-            ),
-            "wood_tint": True,
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider: the
+            # SAME bathroom vanity photographed twice — oak with a beige
+            # top, then white with marble. This is the pair in the owner's
+            # target screenshot (oak before, white after), so it is the
+            # centrepiece in the preview box. The white-to-wood vanity
+            # pair (1+2) moved to the first extra slider below.
+            "before": USER_CABINET_VANITY_OAK,
+            "after": USER_CABINET_VANITY_WHITE2,
+            "before_alt": "Bathroom vanity in oak with a beige countertop and triple mirror",
+            "after_alt": "The same vanity in white with a marble top",
         },
+        # More true pairs below the workbench, rendered by the template's
+        # extra_sliders section. Append to USER_CABINET_EXTRA_SLIDERS
+        # to add another pair — no template change needed.
+        "extra_sliders": USER_CABINET_EXTRA_SLIDERS,
         "media": None,
         "capabilities": {
             "title": "What the cabinet tool does",
@@ -1411,7 +2316,7 @@ WORKBENCH.update({
                 ("Keep the services in mind",
                  "Sinks, hobs and sockets decide where cabinets can go. The tool shows the look; your plumber and electrician confirm the layout."),
                 ("Compare, don't guess",
-                 "The finish slider uses one kitchen photo on both sides, so the colour change is obvious and the room never jumps."),
+                 "The sliders on this page compare the same room twice, so the finish change is obvious and the room never jumps."),
                 ("Part of the whole house",
                  "When the cabinets work, open the same brief in the AI House Designer and see them in the floor plan and 3D model."),
             ],
@@ -1427,32 +2332,49 @@ WORKBENCH.update({
                  "Press Generate to see the worked example, then take the measurements to your carpenter or showroom."),
             ],
         },
-        # Six cabinet idea cards (the demo-repo idea grid). Each card is a
-        # separate example room, not the same kitchen — only the kitchen card
-        # is the same kitchen as the hero and the finish slider above.
-        # Note for parent: this explore section intentionally has 6 cards,
-        # not the usual 3 (task requirement for the cabinet flagship).
+        # Cabinet idea cards (owner-supplied photos, 24 Dec 2026 — three
+        # batches, 22 images). The list is data-driven: append a card
+        # here to add another idea — no template change needed. The
+        # wood-vanity card reuses the first extra slider's after image on
+        # purpose: it shows the finished design from that finish-change
+        # pair. Every other card uses a file that appears nowhere else
+        # on the site.
         "explore": {
             "title": "Cabinet ideas to start from",
             "cards": [
                 ("Modern kitchen cabinets",
                  "Flat fronts, slim handles and a light worktop.",
-                 "img/tools/interior-modern-kitchen.jpg", "/use/ai-kitchen-design"),
+                 USER_CABINET_KITCHEN_MODERN, "/use/ai-kitchen-design"),
                 ("Bathroom vanity cabinet ideas",
                  "One basin or two, with drawers that actually close.",
-                 "img/tools/interior-modern-bathroom.jpg", "/use/ai-bathroom-design"),
+                 USER_CABINET_VANITY_WOOD, "/use/ai-bathroom-design"),
                 ("Walk-in closet storage ideas",
                  "Open shelves, hanging rails and drawers in one run.",
-                 "img/tools/cabinet-walk-in-closet.jpg", "/use/ai-closet-design"),
-                ("Built-in wardrobe ideas",
-                 "Floor-to-ceiling storage that fits the wall, not the other way round.",
-                 "img/tools/interior-modern-bedroom.jpg", "/use/ai-bedroom-design"),
+                 USER_CABINET_CLOSET_WALKIN, "/use/ai-closet-design"),
+                ("Farmhouse kitchen cabinet ideas",
+                 "White and natural wood, a farmhouse sink and a brass tap.",
+                 USER_CABINET_KITCHEN_FARMHOUSE, "/use/ai-kitchen-design"),
                 ("Built-in storage solutions",
-                 "TV units and sideboards that hide the clutter.",
-                 "img/tools/interior-furnished-living-room-sofa-chairs.jpg", "/features/tools/furniture-generator"),
+                 "Shelving and cabinets built around the fireplace wall.",
+                 USER_CABINET_BUILTIN_FIREPLACE, "/features/tools/furniture-generator"),
                 ("Custom storage ideas",
-                 "Bookshelves, display niches and window seats built to measure.",
-                 "img/tools/interior-wide-panoramic.jpg", "/features/interior-design"),
+                 "Dark wood cabinets, deep drawers and a double sink.",
+                 USER_CABINET_KITCHEN_DARKWOOD, "/features/interior-design"),
+                ("Cream and oak kitchen cabinets",
+                 "Cream uppers, oak lowers and a wood worktop.",
+                 USER_CABINET_KITCHEN_CREAM_OAK, "/use/ai-kitchen-design"),
+                ("White kitchen with an island",
+                 "White cabinets, a marble island top and brass knobs.",
+                 USER_CABINET_KITCHEN_WHITE_ISLAND, "/use/ai-kitchen-design"),
+                ("White marble vanity ideas",
+                 "A marble top, gold tap and a black-framed mirror.",
+                 USER_CABINET_VANITY_GOLD, "/use/ai-bathroom-design"),
+                ("White walk-in closet with an island",
+                 "Floor-to-ceiling wardrobes around a centre island.",
+                 USER_CABINET_CLOSET_WHITE_ISLAND, "/use/ai-closet-design"),
+                ("Built-in bookshelves by the fire",
+                 "White built-ins around a lit fireplace, a different room from the pair above.",
+                 USER_CABINET_FIREPLACE_BUILTIN_LIT, "/features/tools/furniture-generator"),
             ],
         },
         "faq": [
@@ -1465,9 +2387,9 @@ WORKBENCH.update({
             ("What photo works best?",
              "A straight-on photo of the wall in daylight, with the floor visible at the bottom. Avoid wide-angle distortion and photos taken at an angle."),
             ("Do I need to sign up?",
-             "No. There is no account on this site, and your photo is sent to the image service only when you press Generate."),
+             "No. There is no account on this site, and your photo is only used to make your design."),
             ("What happens if image generation is unavailable?",
-             "The panel says so plainly and stays usable: you can still explore the illustrated example kitchen and the finish slider on this page, and try again later."),
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
         ],
         "cta": {
             "title": "Ready to see new cabinets in your room?",
@@ -1475,6 +2397,848 @@ WORKBENCH.update({
             "button": "Try Cabinet Design now",
         },
         "studio_link": None,
+    },
+    "/features/tools/furniture-replacement": {
+        # Own headline (not the competitor's): same promise, our own words.
+        "hero_title": "Swap the furniture, keep the room",
+        "hero_lead": (
+            "Upload a photo of your room, say which furniture to replace, "
+            "and see the same room with new furniture in its place — free, "
+            "no login."
+        ),
+        "hero_image": USER_FURNITURE_LIVING_NEW,
+        "hero_alt": "The same living room with new furniture — light grey leather sofa, wood coffee table and light wood TV unit",
+        "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
+        "panel_title": "Replace your furniture",
+        "tabs": None,
+        "upload": {
+            "label": "Upload a room photo",
+            "hint": "JPG, PNG or WebP.",
+        },
+        "groups": [
+            {"id": "room-type", "label": "Room type",
+             "options": ["Living Room", "Bedroom", "Kitchen", "Bathroom", "Office", "Dining Room"],
+             "default": "Living Room"},
+            {"id": "furniture-to-replace", "label": "Furniture to replace",
+             "options": ["Sofa", "Armchairs", "Bed", "Dining Table", "Coffee Table", "TV Unit", "Kitchen Cabinets", "All Furniture"],
+             "default": "Sofa"},
+            {"id": "replacement-style", "label": "Replacement style", "options": list(STYLES), "default": "Modern"},
+        ],
+        "selects": [
+            # Model sits at the panel bottom, above Generate — the tool has
+            # one model only, Basic, free. No higher tier exists on this site.
+            {"id": "model", "label": "Model", "options": ["Basic"]},
+        ],
+        "modal": None,
+        "example_images": [
+            # Main pair first, then the coffered pair — both are the
+            # pairs a visitor sees in the sliders below.
+            (USER_FURNITURE_LIVING_OLD, "Living room with old olive sofas, a round wooden coffee table and a dark wood TV unit", "Old living-room furniture"),
+            (USER_FURNITURE_LIVING_NEW, "The same living room with a new grey leather sofa, wood coffee table and light wood TV unit", "New living-room furniture"),
+            (USER_FURNITURE_COFFERED_OLD, "Coffered-ceiling room with a dark grey sofa and green leather chairs", "Old coffered-room furniture"),
+            (USER_FURNITURE_COFFERED_NEW, "The same room with a cream sofa and tan leather chairs", "New coffered-room furniture"),
+        ],
+        "prompt_template": (
+            "Replace the {furniture-to-replace} in this {room-type} with new "
+            "furniture in {replacement-style} style. Keep the existing walls, "
+            "windows, doors and room dimensions — change only the furniture."
+        ),
+        "photo_preset": ("interiors", "Furniture replacement"),
+        "slider": {
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider:
+            # the SAME living room photographed twice — old olive
+            # sofas, then new grey leather. Both sides are furnished:
+            # Before is the old furniture, After is the new set in the
+            # same position. This is the centrepiece in the preview box.
+            "before": USER_FURNITURE_LIVING_OLD,
+            "after": USER_FURNITURE_LIVING_NEW,
+            "before_alt": "Living room with old olive patterned sofas, a round wooden coffee table and a dark wood TV unit",
+            "after_alt": "The same living room with a new light grey leather sofa, wood coffee table and light wood TV unit",
+            "wood_tint": False,
+        },
+        # More true pairs below the workbench, rendered by the template's
+        # extra_sliders section. Append to USER_FURNITURE_EXTRA_SLIDERS
+        # to add another pair — no template change needed.
+        "extra_sliders": USER_FURNITURE_EXTRA_SLIDERS,
+        "media": None,
+        "capabilities": {
+            "title": "What the furniture tool does",
+            "items": [
+                ("Replaces furniture, not the room",
+                 "The walls, floor, windows and doors stay exactly where they are. Only the furniture you name changes, so the result is still recognisably your room."),
+                ("Compares old and new side by side",
+                 "The before-and-after slider puts the old furniture next to the new set, so you can judge the change before buying anything."),
+                ("Works for any room",
+                 "Living room, bedroom, kitchen, bathroom, office or dining room — pick the room type and the furniture to replace, and the same panel handles each one."),
+            ],
+        },
+        "why": {
+            "title": "Why replace furniture here",
+            "items": [
+                ("Free, no account",
+                 "Try new furniture without signing up or paying. The panel above works on the example photos right now."),
+                ("See it before you buy it",
+                 "A new sofa or bed is a big purchase. Seeing it in your own room first beats guessing from a showroom photo."),
+                ("Keep the layout that works",
+                 "The new furniture goes in the same position as the old, so door routes and walking space stay as they are."),
+                ("Every room, one panel",
+                 "Sofa, bed, dining table, TV unit or kitchen cabinets — the same panel swaps each one, so you can compare styles across rooms."),
+                ("Compare, don't guess",
+                 "The before-and-after slider puts the old furniture next to the new set, so a bad swap is obvious before you commit."),
+                ("Part of the whole house",
+                 "When the room works, open the same brief in the AI House Designer and see it in the floor plan and 3D model."),
+            ],
+        },
+        "steps": {
+            "title": "How it works",
+            "items": [
+                ("Upload your room photo",
+                 "Take it from a corner, in daylight, with the whole room in frame. Or choose an example image to try the panel."),
+                ("Pick what to replace",
+                 "Choose the room type, the furniture to replace and the style for the new set."),
+                ("Generate and download",
+                 "Press Generate to see the concept for your photo, then take the brief to the designer or download the concept."),
+            ],
+        },
+        "explore": {
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Restyle the whole room, not just the furniture.",
+                 "img/tools/interior-living-room-fireplace.jpg", "/features/interior-design"),
+                ("AI Cabinet Design",
+                 "Plan cabinets and storage to match the new furniture.",
+                 "img/tools/interior-kitchen-contemporary.jpg", "/features/tools/cabinet-design"),
+                ("AI Room Cleaner",
+                 "Clear the furniture out of a room photo and see the empty space first.",
+                 "img/tools/interior-living-room-grey-sofa.jpg", "/features/declutter-empty-room"),
+                ("AI Virtual Tour",
+                 "Turn the refurnished room into a short walkthrough video.",
+                 "img/collections/village-house-design.webp", "/features/image-to-video"),
+            ],
+        },
+        "faq": [
+            ("Is the AI furniture replacement tool free?",
+             "Yes. The panel on this page is free to try on the example photos, and there is no login."),
+            ("What furniture can it replace?",
+             "Sofas, armchairs, beds, dining tables, coffee tables, TV units and kitchen cabinets — pick the piece in the panel, or choose All Furniture to swap the whole set."),
+            ("Will the new furniture fit my room?",
+             "The concept puts the new furniture in the same position as the old, but it does not measure your room. Check the real width, depth and doorway clearances before ordering."),
+            ("Do I need to sign up?",
+             "No. There is no account on this site, and your photo is only used to make your design."),
+            ("What photo works best?",
+             "A straight-on photo of the room in daylight, with the furniture to replace fully in frame. Avoid wide-angle distortion and photos taken at an angle."),
+            ("What happens if image generation is unavailable?",
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
+        ],
+        "cta": {
+            "title": "Ready to see new furniture in your room?",
+            "body": "Upload a photo and swap the furniture — free, no login.",
+            "button": "Try Furniture Replacement now",
+        },
+        "studio_link": None,
+    },
+    "/features/tools/furniture-generator": {
+        # Own headline (not the competitor's): same promise, our own words.
+        "hero_title": "Generate furniture made for your room",
+        "hero_lead": (
+            "Upload a photo of an empty room, pick a piece and a style, "
+            "and see the room furnished with a concept made for that "
+            "space — free, no login."
+        ),
+        "hero_image": USER_GENERATOR_ROOM_FURNISHED,
+        "hero_alt": "The same living room furnished with burnt-orange sofas, a round wood coffee table and a bookshelf",
+        "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
+        "panel_title": "Generate your furniture",
+        "tabs": None,
+        "upload": {
+            "label": "Upload a room photo",
+            "hint": "JPG, PNG or WebP.",
+        },
+        "groups": [
+            {"id": "room-type", "label": "Room type",
+             "options": ["Living Room", "Bedroom", "Kitchen", "Bathroom", "Office", "Dining Room"],
+             "default": "Living Room"},
+            {"id": "piece", "label": "Piece to generate",
+             "options": ["Sofa", "Armchair", "Dining Set", "Bed", "Coffee Table", "Media Console", "Office Chair", "Full Room Set"],
+             "default": "Sofa"},
+            {"id": "furniture-style", "label": "Furniture style", "options": list(STYLES), "default": "Modern"},
+        ],
+        "selects": [
+            # Model sits at the panel bottom, above Generate — the tool has
+            # one model only, Basic, free. No higher tier exists on this site.
+            {"id": "model", "label": "Model", "options": ["Basic"]},
+        ],
+        "modal": None,
+        "example_images": [
+            # The one true pair on this page: the empty room, then the
+            # same room furnished. The modal offers the pair first.
+            (USER_GENERATOR_ROOM_EMPTY, "Empty living room with a gold ring chandelier, beige curtains and a TV", "Empty living room"),
+            (USER_GENERATOR_ROOM_FURNISHED, "The same living room furnished with burnt-orange sofas and a round wood coffee table", "Furnished living room"),
+        ],
+        "prompt_template": (
+            "Generate a new {piece} in {furniture-style} style for this "
+            "{room-type}. Keep the existing walls, windows, doors and room "
+            "dimensions — furnish the empty room to fit the space."
+        ),
+        "photo_preset": ("interiors", "Furniture generator"),
+        "slider": {
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider:
+            # the SAME living room photographed twice — empty, then
+            # furnished with burnt-orange sofas. Direction is
+            # empty -> furnished: this tool GENERATES furniture into
+            # an empty room. This is the centrepiece in the preview box.
+            "before": USER_GENERATOR_ROOM_EMPTY,
+            "after": USER_GENERATOR_ROOM_FURNISHED,
+            "before_alt": "Empty living room with a gold ring chandelier, beige curtains, a big window and a TV",
+            "after_alt": "The same living room furnished with burnt-orange sofas, a round wood coffee table, art and a bookshelf",
+            "wood_tint": False,
+        },
+        # No extra_sliders: exactly one true pair exists for this
+        # section. The 14 single concept images are NOT pairs — they
+        # go in the "styles" gallery below, never in a slider.
+        "media": None,
+        "capabilities": {
+            "title": "What the furniture generator does",
+            "items": [
+                ("Generates furniture, not a filter",
+                 "The tool designs a new piece for your room — shape, material and size — instead of recolouring a photo you already have."),
+                ("Furnishes an empty room",
+                 "Start from the bare room and see it with a sofa, chairs and a table in place, so the layout is decided before anything is bought."),
+                ("Keeps the room itself",
+                 "The walls, floor, windows and doors stay exactly where they are. Only the furniture is new, so the result is still recognisably your room."),
+            ],
+        },
+        "why": {
+            "title": "Why generate furniture here",
+            "items": [
+                ("Free, no account",
+                 "Try a piece without signing up or paying. The panel above works on the example photos right now."),
+                ("See it before you buy it",
+                 "A new sofa or dining set is a big purchase. Seeing it in your own room first beats guessing from a showroom photo."),
+                ("Made for your room, not a catalogue",
+                 "The concept is generated for the room you upload — its size, light and openings — instead of pasted from a catalogue shot."),
+                ("Every room, one panel",
+                 "Sofa, bed, dining set, media console or a full room set — the same panel generates each one, so you can compare styles across rooms."),
+                ("Compare, don't guess",
+                 "The before-and-after slider puts the empty room next to the furnished concept, so a bad fit is obvious before you commit."),
+                ("Part of the whole house",
+                 "When the room works, open the same brief in the AI House Designer and see it in the floor plan and 3D model."),
+            ],
+        },
+        "steps": {
+            "title": "How it works",
+            "items": [
+                ("Upload your room photo",
+                 "Take it from a corner, in daylight, with the whole room in frame. Or choose an example image to try the panel."),
+                ("Pick a piece and a style",
+                 "Choose the furniture to generate and the style for it — the panel keeps the room's walls, windows and doors as they are."),
+                ("Generate and download",
+                 "Press Generate to see the concept for your photo, then take the brief to the designer or download the concept."),
+            ],
+        },
+        # Furniture concepts gallery — a plain data list
+        # (USER_GENERATOR_CONCEPTS), so later owner images slot in by
+        # appending a tuple. No count is promised in the copy: the
+        # gallery grows as the owner sends more images.
+        "styles": {
+            "title": "Furniture concepts to try",
+            "tiles": list(USER_GENERATOR_CONCEPTS),
+        },
+        "explore": {
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Restyle the whole room, not just the furniture.",
+                 "img/tools/interior-living-room-fireplace.jpg", "/features/interior-design"),
+                ("AI Cabinet Design",
+                 "Plan cabinets and storage to match the new furniture.",
+                 "img/tools/interior-kitchen-contemporary.jpg", "/features/tools/cabinet-design"),
+                ("AI Room Cleaner",
+                 "Clear the furniture out of a room photo and see the empty space first.",
+                 "img/tools/interior-living-room-grey-sofa.jpg", "/features/declutter-empty-room"),
+                ("AI Furniture Replacement",
+                 "Swap the furniture you already have for a new set.",
+                 "img/tools/interior-kitchen-navy-lower.jpg", "/features/tools/furniture-replacement"),
+            ],
+        },
+        "faq": [
+            ("Is the AI furniture generator free?",
+             "Yes. The panel on this page is free to try on the example photos, and there is no login."),
+            ("What furniture can it generate?",
+             "Sofas, armchairs, dining sets, beds, coffee tables, media consoles and office chairs — pick the piece in the panel, or choose Full Room Set to furnish the whole room at once."),
+            ("Does it work on a furnished room too?",
+             "It works best on an empty room, where the layout is a blank slate. To change furniture that is already there, use AI Furniture Replacement instead."),
+            ("Will the generated furniture fit my room?",
+             "The concept is drawn for the room in your photo, but it does not measure it. Check the real width, depth and doorway clearances before ordering."),
+            ("Do I need to sign up?",
+             "No. There is no account on this site, and your photo is only used to make your design."),
+            ("What photo works best?",
+             "A straight-on photo of the empty room in daylight, with the floor and the far wall fully in frame. Avoid wide-angle distortion and photos taken at an angle."),
+            ("What happens if image generation is unavailable?",
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
+        ],
+        "cta": {
+            "title": "Ready to furnish your empty room?",
+            "body": "Upload a photo, pick a piece and a style, and see the concept — free, no login.",
+            "button": "Try Furniture Generator now",
+        },
+        # The studio flagship for this tool lives at
+        # /ai-furniture-generator; the panel links out to it.
+        "studio_link": "/ai-furniture-generator",
+    },
+    "/features/tools/furniture-visualizer": {
+        # Own headline (not the competitor's): same promise, our own words.
+        "hero_title": "See furniture in your room before you buy it",
+        "hero_lead": (
+            "Upload a photo of your room, pick the furniture to stage and "
+            "a style, and see the pieces placed in your own space — free, "
+            "no login."
+        ),
+        "hero_image": USER_VISUALIZER_ROOM_FURNISHED,
+        "hero_alt": "The same living room furnished with a green sofa, an oval wood coffee table and a tan leather chair",
+        "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
+        "panel_title": "Visualize your furniture",
+        "tabs": None,
+        # Tool switcher (target screenshot): a dropdown at the top of the
+        # panel listing the site's furniture/interior tools; picking one
+        # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
+        "tool_switcher": [
+            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
+            ("AI Furniture Generator", "/features/tools/furniture-generator"),
+            ("AI Interior Design", "/features/interior-design"),
+            ("AI Cabinet Design", "/features/tools/cabinet-design"),
+            ("AI Room Cleaner", "/features/declutter-empty-room"),
+            ("AI Furniture Replacement", "/features/tools/furniture-replacement"),
+        ],
+        "upload": {
+            "label": "Upload a room photo",
+            "hint": "JPG, PNG or WebP.",
+        },
+        # Second upload box (target screenshot): "Upload furniture images"
+        # — up to 6 furniture images. The 4 singles below are the example
+        # furniture images shown in that box; the file input is a real
+        # multiple-image input attached to the same form.
+        "furniture_upload": {
+            "label": "Upload furniture images",
+            "hint": "Upload up to 6 furniture images.",
+            "examples": list(USER_VISUALIZER_EXAMPLES),
+        },
+        "groups": [
+            # Mode toggle (target screenshot): Creative / Precise. First
+            # group so it sits near the top of the panel. It feeds the
+            # prompt as ({mode}) — the group id resolves directly in
+            # both the server render and tools-v1.js.
+            {"id": "mode", "label": "", "options": ["Creative Mode", "Precise Mode"], "default": "Creative Mode"},
+            {"id": "room-type", "label": "Room type",
+             "options": ["Living Room", "Bedroom", "Kitchen", "Bathroom", "Office", "Dining Room"],
+             "default": "Living Room"},
+            {"id": "piece", "label": "Furniture to stage",
+             "options": ["Sofa", "Armchair", "Coffee Table", "Dining Set", "Bed", "Media Console", "Office Chair", "Full Room Set"],
+             "default": "Sofa"},
+            {"id": "furniture-style", "label": "Furniture style", "options": list(STYLES), "default": "Modern"},
+        ],
+        "selects": [
+            # Model sits at the panel bottom, above Generate — the tool has
+            # one model only, Basic, free. No higher tier exists on this site.
+            {"id": "model", "label": "Model", "options": ["Basic"]},
+        ],
+        "modal": None,
+        "example_images": [
+            # The one true pair on this page: the empty room, then the
+            # same room furnished. The modal offers the pair first.
+            (USER_VISUALIZER_ROOM_EMPTY, "Empty living room with a big black-frame window, a plant and a rug", "Empty living room"),
+            (USER_VISUALIZER_ROOM_FURNISHED, "The same living room furnished with a green sofa, an oval wood coffee table and a tan leather chair", "Furnished living room"),
+        ],
+        "prompt_template": (
+            "Stage this {room-type} with a new {piece} in {furniture-style} style ({mode}). "
+            "Keep the existing walls, windows, doors and room dimensions — "
+            "place the furniture to fit the space."
+        ),
+        "photo_preset": ("interiors", "Furniture visualizer"),
+        "slider": {
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider:
+            # the SAME living room photographed twice — empty, then
+            # furnished with a green sofa, an oval wood coffee table and
+            # a tan leather chair. Direction is empty -> furnished:
+            # this tool VISUALIZES furniture in an empty room. This is
+            # the centrepiece in the preview box.
+            "before": USER_VISUALIZER_ROOM_EMPTY,
+            "after": USER_VISUALIZER_ROOM_FURNISHED,
+            "before_alt": "Empty living room with white walls, a big black-frame window, a plant and a rug",
+            "after_alt": "The same living room furnished with a green sofa, an oval wood coffee table and a tan leather chair",
+            "wood_tint": False,
+        },
+        # No extra_sliders: exactly one true pair exists for this
+        # section. The 4 single room visuals are NOT pairs — they go
+        # in the "styles" gallery below, never in a slider.
+        # Result pill (target screenshot): "AI-Generated Result" above
+        # the preview slider. Gold, as in the screenshot — the one
+        # accent the target keeps; the Generate button stays green.
+        "result_pill": "AI-Generated Result",
+        "media": None,
+        "capabilities": {
+            "title": "What the furniture visualizer does",
+            "items": [
+                ("Places furniture in your room",
+                 "The tool stages the pieces you pick inside your own photo, so you see the sofa or chair where it would actually stand."),
+                ("Try a piece before you buy it",
+                 "A new sofa or chair is a big purchase. Seeing it in your room first beats guessing from a showroom photo."),
+                ("Keeps the room itself",
+                 "The walls, floor, windows and doors stay exactly where they are. Only the furniture is staged, so the result is still recognisably your room."),
+            ],
+        },
+        "why": {
+            "title": "Why visualize furniture here",
+            "items": [
+                ("Free, no account",
+                 "Try a piece without signing up or paying. The panel above works on the example photos right now."),
+                ("See it before you buy it",
+                 "A new sofa or dining set is a big purchase. Seeing it in your own room first beats guessing from a showroom photo."),
+                ("Made for your room, not a catalogue",
+                 "The staging is drawn for the room you upload — its size, light and openings — instead of pasted from a catalogue shot."),
+                ("Every room, one panel",
+                 "Sofa, chair, coffee table, bed or a full room set — the same panel stages each one, so you can compare pieces across rooms."),
+                ("Compare, don't guess",
+                 "The before-and-after slider puts the empty room next to the staged concept, so a bad fit is obvious before you commit."),
+                ("Part of the whole house",
+                 "When the room works, open the same brief in the AI House Designer and see it in the floor plan and 3D model."),
+            ],
+        },
+        "steps": {
+            "title": "How it works",
+            "items": [
+                ("Upload your room photo",
+                 "Take it from a corner, in daylight, with the whole room in frame. Or choose an example image to try the panel."),
+                ("Pick the furniture and a style",
+                 "Choose the piece to stage and the style for it — the panel keeps the room's walls, windows and doors as they are."),
+                ("Generate and download",
+                 "Press Generate to see the concept for your photo, then take the brief to the designer or download the concept."),
+            ],
+        },
+        # Furniture looks gallery — a plain data list
+        # (USER_VISUALIZER_EXAMPLES), so later owner images slot in by
+        # appending a tuple. No count is promised in the copy: the
+        # gallery grows as the owner sends more images.
+        "styles": {
+            "title": "Furniture looks to try",
+            "tiles": list(USER_VISUALIZER_EXAMPLES),
+        },
+        "explore": {
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Restyle the whole room, not just the furniture.",
+                 "img/tools/interior-living-room-fireplace.jpg", "/features/interior-design"),
+                ("AI Furniture Generator",
+                 "Generate a new piece made for your room.",
+                 "img/tools/interior-kitchen-contemporary.jpg", "/features/tools/furniture-generator"),
+                ("AI Furniture Replacement",
+                 "Swap the furniture you already have for a new set.",
+                 "img/tools/interior-kitchen-navy-lower.jpg", "/features/tools/furniture-replacement"),
+                ("AI Room Cleaner",
+                 "Clear the furniture out of a room photo and see the empty space first.",
+                 "img/tools/interior-living-room-grey-sofa.jpg", "/features/declutter-empty-room"),
+            ],
+        },
+        "faq": [
+            ("Is the AI furniture visualizer free?",
+             "Yes. The panel on this page is free to try on the example photos, and there is no login."),
+            ("What furniture can it stage?",
+             "Sofas, armchairs, coffee tables, dining sets, beds, media consoles and office chairs — pick the piece in the panel, or choose Full Room Set to stage the whole room at once."),
+            ("Does it work on a furnished room too?",
+             "It works best on an empty room, where the layout is a blank slate. To change furniture that is already there, use AI Furniture Replacement instead."),
+            ("Will the staged furniture fit my room?",
+             "The concept is drawn for the room in your photo, but it does not measure it. Check the real width, depth and doorway clearances before ordering."),
+            ("Do I need to sign up?",
+             "No. There is no account on this site, and your photo is only used to make your design."),
+            ("What photo works best?",
+             "A straight-on photo of the empty room in daylight, with the floor and the far wall fully in frame. Avoid wide-angle distortion and photos taken at an angle."),
+            ("What happens if image generation is unavailable?",
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
+        ],
+        "cta": {
+            "title": "Ready to see furniture in your room?",
+            "body": "Upload a photo, pick a piece and a style, and see the concept — free, no login.",
+            "button": "Try Furniture Visualizer now",
+        },
+        # No studio flagship for this tool (no /ai-furniture-visualizer
+        # page exists), so no studio_link — unlike the generator page.
+    },
+    "/features/material-color-swap": {
+        # Own headline (not the competitor's): same promise, our own words.
+        "hero_title": "See your room in a new colour before you paint",
+        "hero_lead": (
+            "Upload a photo of your room, pick a paint colour and a finish, "
+            "and preview the new walls side by side with the original — free, "
+            "no login."
+        ),
+        "hero_image": USER_PAINT_LIVING_SAGE,
+        "hero_alt": "The same living room and kitchen with the main wall painted sage green",
+        "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
+        "panel_title": "Visualize your paint colour",
+        "tabs": None,
+        # Tool switcher (target screenshot): a dropdown at the top of the
+        # panel listing the site's paint/interior tools; picking one
+        # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
+        "tool_switcher": [
+            ("Paint Color Visualizer", "/features/material-color-swap"),
+            ("Wall Design", "/features/tools/wall-design"),
+            ("AI Interior Design", "/features/interior-design"),
+            ("AI Exterior Renovator", "/features/tools/exterior-renovator"),
+            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
+            ("AI Room Cleaner", "/features/declutter-empty-room"),
+        ],
+        "upload": {
+            "label": "Upload your room image",
+            "hint": "Click to upload or drag and drop. JPG, PNG or WebP.",
+        },
+        # Reference upload (target screenshot): "Upload a reference image
+        # — Use a color palette you like". A real single-image input on
+        # the same form; the backend takes images only, so the hint does
+        # not promise PDFs or a size limit the form cannot keep.
+        "reference_upload": {
+            "label": "Upload a reference image",
+            "hint": "Use a color palette you like.",
+        },
+        "groups": [
+            # Select Area (target screenshot): Custom / All / Wall /
+            # Ceiling / Floor. Renders as a pill row via wb_group.
+            {"id": "area", "label": "Select Area",
+             "options": ["Custom", "All", "Wall", "Ceiling", "Floor"], "default": "All"},
+            # Color Style (target screenshot): six image tiles. The
+            # options carry an "image" so the template renders tiles
+            # instead of text pills (see wb_group in site_section.html).
+            # Default Fresh Nature matches the main slider's sage After.
+            {"id": "color-style", "label": "Color Style",
+             "options": list(USER_PAINT_COLOR_STYLES), "default": "Fresh Nature", "tiles": True},
+            {"id": "room-type", "label": "Room type",
+             "options": ["Living Room", "Bedroom", "Kitchen", "Bathroom", "Dining Room"],
+             "default": "Living Room"},
+            {"id": "finish", "label": "Finish",
+             "options": ["Matte", "Eggshell", "Satin", "Gloss"], "default": "Matte"},
+        ],
+        "selects": [
+            # Model sits at the panel bottom, above Generate — the tool has
+            # one model only, Basic, free. No higher tier exists on this site.
+            {"id": "model", "label": "Model", "options": ["Basic"]},
+        ],
+        "modal": None,
+        "example_images": [
+            # The one true pair on this page: the white-wall room, then
+            # the same room with the wall sage green. The modal offers
+            # the pair first.
+            (USER_PAINT_LIVING_WHITE, "Living room and kitchen with white walls, a cream sectional and a wood kitchen", "White-wall living room and kitchen"),
+            (USER_PAINT_LIVING_SAGE, "The same living room and kitchen with the main wall painted sage green", "Sage green living room and kitchen"),
+        ],
+        "prompt_template": (
+            "Repaint the walls of this {room-type} in {color-style} style "
+            "({area}, {finish} finish). Keep the existing furniture, windows, "
+            "doors, floor and room dimensions — change only the wall colour."
+        ),
+        "photo_preset": ("interiors", "Interior paint"),
+        "slider": {
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider:
+            # the SAME living room + kitchen photographed twice — white
+            # walls, then the main wall sage green. Direction is
+            # white -> coloured: this tool APPLIES paint to white walls
+            # (the reverse of the cleaner page). This is the centrepiece
+            # in the preview box, and it is the exact pair in the
+            # target screenshot's main before/after.
+            "before": USER_PAINT_LIVING_WHITE,
+            "after": USER_PAINT_LIVING_SAGE,
+            "before_alt": "Living room and kitchen with white walls, a cream sectional and a wood kitchen",
+            "after_alt": "The same living room and kitchen with the main wall painted sage green",
+            "wood_tint": False,
+        },
+        # Second slider: the vaulted room, white -> pale blue, with the
+        # other four colour variants as a picker strip under it (see
+        # USER_PAINT_EXTRA_SLIDERS). The shared before (7) appears in
+        # exactly one slider; the variants are strip thumbs, never
+        # sliders of their own.
+        "extra_sliders": list(USER_PAINT_EXTRA_SLIDERS),
+        # Result pill (target screenshot): "AI-Generated Result" above
+        # the preview slider. Gold, as in the screenshot — the one
+        # accent the target keeps; the Generate button stays green.
+        "result_pill": "AI-Generated Result",
+        "media": None,
+        "capabilities": {
+            "title": "What the paint color visualizer does",
+            "items": [
+                ("Preview paint on your own walls",
+                 "Upload a photo and see the colour on your walls, not on a swatch card — the room, the light and the furniture stay as they are."),
+                ("Compare colours on the same room",
+                 "Try sage, blue, beige or a bold red on the same photo and compare them side by side before buying a tin."),
+                ("Pick the surface, not just the colour",
+                 "Paint all walls, one wall, the ceiling or the floor — the tool only changes the surfaces you name."),
+            ],
+        },
+        "why": {
+            "title": "Why preview paint here",
+            "items": [
+                ("Free, no account",
+                 "Try a colour without signing up or paying. The panel above works on the example photos right now."),
+                ("Your light, not a showroom",
+                 "A colour looks different in your room's light than on a swatch. Preview it where it will actually live."),
+                ("One room, five colours",
+                 "The vaulted room below shows five colour directions on the same walls — pick a thumbnail to compare them."),
+                ("Keep the furniture",
+                 "The sofa, the floor and the windows stay. Only the wall colour changes, so the result is still recognisably your room."),
+                ("Check before you buy",
+                 "A tin of paint is a commitment. Seeing the colour on your own wall first beats repainting it later."),
+                ("Part of the whole house",
+                 "When the colour works, open the same brief in the AI House Designer and see it in the floor plan and 3D model."),
+            ],
+        },
+        "steps": {
+            "title": "How it works",
+            "items": [
+                ("Upload your room photo",
+                 "Take it from a corner, in daylight, with the wall you want to paint fully in frame. Or choose an example image to try the panel."),
+                ("Pick a colour style and a finish",
+                 "Choose a colour story, the surfaces to paint and the finish — the panel keeps the furniture, windows and doors as they are."),
+                ("Generate and compare",
+                 "Press Generate to see the concept for your photo, then compare it with the white walls before you buy the paint."),
+            ],
+        },
+        # Colour-example gallery — a plain data list
+        # (USER_PAINT_EXAMPLES), so later owner images slot in by
+        # appending a tuple. No count is promised in the copy: the
+        # gallery grows as the owner sends more images.
+        "styles": {
+            "title": "More colour ideas to try",
+            "tiles": list(USER_PAINT_EXAMPLES),
+        },
+        "explore": {
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Restyle the whole room, not just the walls.",
+                 "img/tools/interior-living-room-fireplace.jpg", "/features/interior-design"),
+                ("AI Furniture Visualizer",
+                 "See new furniture in your freshly painted room.",
+                 "img/tools/interior-kitchen-contemporary.jpg", "/features/tools/furniture-visualizer"),
+                ("Wall Design",
+                 "Try panelling, wallpaper and feature walls.",
+                 "img/tools/interior-bedroom-grey-walls.jpg", "/features/tools/wall-design"),
+                ("AI Exterior Renovator",
+                 "Take the colour outside — repaint the house exterior too.",
+                 "img/tools/exterior-modern-house-facade.jpg", "/features/tools/exterior-renovator"),
+            ],
+        },
+        "faq": [
+            ("Is the paint color visualizer free?",
+             "Yes. The panel on this page is free to try on the example photos, and there is no login."),
+            ("Which rooms can I repaint?",
+             "Living rooms, bedrooms, kitchens, bathrooms and dining rooms — pick the room type in the panel, or upload any room photo."),
+            ("Does it change my furniture too?",
+             "No. Only the surfaces you select change colour. The furniture, floor and windows stay as they are — except the Bold Contrast variant, which also restyles the room."),
+            ("How accurate is the colour?",
+             "It is a preview, not a paint match. The concept shows the direction of the colour in your light, but always check a real paint sample against the wall before buying."),
+            ("Can I paint just one wall?",
+             "Yes. Choose Wall in Select Area, or Custom to describe exactly which wall to paint."),
+            ("Do I need to sign up?",
+             "No. There is no account on this site, and your photo is only used to make your design."),
+            ("What happens if image generation is unavailable?",
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
+        ],
+        "cta": {
+            "title": "Ready to see your room in a new colour?",
+            "body": "Upload a photo, pick a colour story and a finish, and preview the new walls — free, no login.",
+            "button": "Try Paint Color Visualizer now",
+        },
+        # No studio flagship for this tool (no /ai-paint-color-visualizer
+        # page exists), so no studio_link — unlike the generator page.
+        # The /features/paint-color-visualizer alias 301s here already.
+    },
+})
+
+
+WORKBENCH.update({
+    "/features/tools/living-room-design": {
+        # Owner-supplied photos (24 Dec 2026), 15 images, one true
+        # pair. Target: the competitor's Living Room Design workbench
+        # screenshot (ba0c05a8...): left panel with tool dropdown,
+        # upload box, floor-plan link and a 3x3 Living Room Style tile
+        # grid; right Preview/History tabs, gold result pill, big
+        # before/after slider. Matched in green/white/black — the
+        # competitor's red Generate stays green here.
+        # Own headline (not the competitor's): same promise, our own words.
+        "hero_title": "See your living room restyled before you change a thing",
+        "hero_lead": (
+            "Upload a photo of your living room, pick a style, and preview "
+            "the new layout with furniture and colours to match — free, "
+            "no login."
+        ),
+        "hero_image": USER_LIVING_RENOVATED,
+        "hero_alt": "The same living room renovated — white walls, wood floor, beige sofa and a gallery wall",
+        "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
+        "panel_title": "Design your living room",
+        "tabs": None,
+        # Tool switcher (target screenshot): a dropdown at the top of the
+        # panel listing the site's living-room/interior tools; picking one
+        # navigates to that tool's page (tools-v1.js [data-tool-switcher]).
+        "tool_switcher": [
+            ("Living Room Design", "/features/tools/living-room-design"),
+            ("AI Interior Design", "/features/interior-design"),
+            ("AI Furniture Visualizer", "/features/tools/furniture-visualizer"),
+            ("Paint Color Visualizer", "/features/material-color-swap"),
+            ("AI Room Cleaner", "/features/declutter-empty-room"),
+            ("AI Furniture Generator", "/features/tools/furniture-generator"),
+        ],
+        "upload": {
+            "label": "Upload your room image",
+            # The screenshot promises "Images and PDF • Max 50MB", but
+            # the form only accepts JPG/PNG/WebP images, so the hint
+            # keeps the honest wording used on the other owner pages.
+            "hint": "Click to upload or drag and drop. JPG, PNG or WebP.",
+        },
+        # Floor-plan link (target screenshot): "Have a floor plan? Try
+        # Floor Plan Rendering" under the upload box. It points at the
+        # site's real floor plan generator — the template renders it
+        # only when a page sets workbench.floor_plan_link.
+        "floor_plan_link": {"href": "/floor-plan-generator", "label": "Try Floor Plan Rendering"},
+        "groups": [
+            # Living Room Style (target screenshot): the 3x3 grid of
+            # nine style tiles, each an owner image. The options carry
+            # an "image" so the template renders tiles instead of text
+            # pills (see wb_group in site_section.html). Default Modern
+            # matches the main slider's renovated result, so the panel,
+            # the prompt and the slider agree on first render.
+            {"id": "living-room-style", "label": "Living Room Style",
+             "options": list(USER_LIVING_STYLE_TILES), "default": "Modern", "tiles": True},
+        ],
+        "selects": [
+            # Model sits at the panel bottom, above Generate — the tool has
+            # one model only, Basic, free. No higher tier exists on this site.
+            # The screenshot's "Fast & efficient" model note has no slot in
+            # the shared select markup, so it is not rendered.
+            {"id": "model", "label": "Model", "options": ["Basic"]},
+        ],
+        "modal": None,
+        "example_images": [
+            # The one true pair on this page: the SAME living room
+            # photographed twice — empty old room, then renovated. The
+            # modal offers the pair first.
+            (USER_LIVING_EMPTY_OLD, "Empty old living room with striped wallpaper, brown carpet and a bare bulb", "Empty old living room"),
+            (USER_LIVING_RENOVATED, "The same living room renovated — white walls, wood floor, beige sofa and a gallery wall", "Renovated living room"),
+        ],
+        "prompt_template": (
+            "Design this living room in {living-room-style} style. Keep "
+            "the existing windows, doors, floor and room dimensions — "
+            "restyle the furniture, colours and lighting to match the style."
+        ),
+        "photo_preset": ("interiors", "Living room design"),
+        "slider": {
+            # Owner-supplied true pair (24 Dec 2026), the MAIN slider:
+            # the SAME living room photographed twice — empty old room
+            # (striped wallpaper, brown carpet), then renovated
+            # (white walls, wood floor, beige sofa, gallery wall).
+            # Direction is empty -> renovated: this tool restyles a
+            # living room. This is the centrepiece in the preview box,
+            # and it is the exact pair in the target screenshot's main
+            # before/after.
+            "before": USER_LIVING_EMPTY_OLD,
+            "after": USER_LIVING_RENOVATED,
+            "before_alt": "Empty old living room with striped wallpaper, brown carpet and a bare bulb",
+            "after_alt": "The same living room renovated — white walls, wood floor, beige sofa and a gallery wall",
+            "wood_tint": False,
+        },
+        # Result pill (target screenshot): "AI-Generated Result" above
+        # the preview slider. Gold, as in the screenshot — the one
+        # accent the target keeps; the Generate button stays green.
+        "result_pill": "AI-Generated Result",
+        "media": None,
+        "capabilities": {
+            "title": "What the living room designer does",
+            "items": [
+                ("Restyle the whole room at once",
+                 "Pick a style and see the furniture, colours and lighting change together — not one swatch at a time, but the room as it would actually look."),
+                ("Compare empty and renovated on the same photo",
+                 "The same viewpoint shows the difference honestly, before and after, so you can judge the style against your own room."),
+                ("Nine styles on the same room",
+                 "Modern, Scandinavian, Minimalist, Industrial, Bohemian, Luxury, New Chinese, European or Mediterranean — try each on your photo and compare."),
+            ],
+        },
+        "why": {
+            "title": "Why restyle your living room here",
+            "items": [
+                ("Free, no account",
+                 "Try a style without signing up or paying. The panel above works on the example photos right now."),
+                ("Your room, not a showroom",
+                 "A style looks different in your room's light and proportions than in a catalogue. Preview it where it will actually live."),
+                ("Keep the room shell",
+                 "The windows, doors and floor stay. Only the furniture, colours and lighting change, so the result is still recognisably your room."),
+                ("Compare styles honestly",
+                 "The same photo in nine styles — the layout and light stay put, so the style is the only thing that changes."),
+                ("Check before you buy",
+                 "A sofa is a commitment. Seeing the style on your own room first beats ordering furniture that does not fit the space."),
+                ("Part of the whole house",
+                 "When a style works, open the same brief in the AI House Designer and see it in the floor plan and 3D model."),
+            ],
+        },
+        "steps": {
+            "title": "How it works",
+            "items": [
+                ("Upload your living room photo",
+                 "Take it from a corner, in daylight, with the whole room in frame. Or choose an example image to try the panel."),
+                ("Pick a living room style",
+                 "Choose one of the nine styles in the panel — Modern, Scandinavian, Minimalist, Industrial, Bohemian, Luxury, New Chinese, European or Mediterranean."),
+                ("Generate and compare",
+                 "Press Generate to see the concept for your photo, then drag the slider to compare it with the room as it is now."),
+            ],
+        },
+        # Example living rooms — a plain data list
+        # (USER_LIVING_EXAMPLES), so later owner images slot in by
+        # appending a tuple. No count is promised in the copy: the
+        # gallery grows as the owner sends more images. The blue-sofa
+        # luxury room is NOT in this gallery: it is already the Luxury
+        # style tile in the panel, and no room appears twice on the page.
+        "styles": {
+            "title": "More living rooms to try",
+            "tiles": list(USER_LIVING_EXAMPLES),
+        },
+        "explore": {
+            "title": "Explore more AI tools for every room",
+            "cards": [
+                ("AI Interior Design",
+                 "Restyle any room, not just the living room.",
+                 "img/tools/interior-living-room-fireplace.jpg", "/features/interior-design"),
+                ("AI Furniture Visualizer",
+                 "See new furniture in your freshly styled living room.",
+                 "img/tools/interior-kitchen-contemporary.jpg", "/features/tools/furniture-visualizer"),
+                ("Paint Color Visualizer",
+                 "Try a new wall colour in the same room.",
+                 "img/tools/interior-bedroom-grey-walls.jpg", "/features/material-color-swap"),
+                ("AI Room Cleaner",
+                 "Start from an empty room before you restyle it.",
+                 "img/tools/interior-empty-living-room.jpg", "/features/declutter-empty-room"),
+            ],
+        },
+        "faq": [
+            ("Is the living room designer free?",
+             "Yes. The panel on this page is free to try on the example photos, and there is no login."),
+            ("Which styles can I try?",
+             "Nine: Modern, Scandinavian, Minimalist, Industrial, Bohemian, Luxury, New Chinese, European and Mediterranean — pick one in the panel."),
+            ("Does it change my windows and doors?",
+             "No. The room shell stays — windows, doors and floor are kept, and only the furniture, colours and lighting are restyled."),
+            ("Can I use my own photo?",
+             "Yes. Upload a photo of your living room, or pick one of the example photos on the page to try the panel first."),
+            ("Do I need a floor plan?",
+             "No. A photo is enough. If you have a floor plan, the link under the upload box opens the floor plan generator."),
+            ("What happens if image generation is unavailable?",
+             "The panel shows a short message and stays usable. Wait a moment and press Generate again, or try one of the example photos on the page first."),
+            ("Do I need to sign up?",
+             "No. There is no account on this site, and your photo is only used to make your design."),
+        ],
+        "cta": {
+            "title": "Ready to restyle your living room?",
+            "body": "Upload a photo, pick a style, and preview the new room — free, no login.",
+            "button": "Try Living Room Design now",
+        },
+        # No studio flagship for this tool (no /ai-living-room-design
+        # page exists), so no studio_link. The /use/ai-living-room-design
+        # thin preset 301s here via ALIASES_ADD below.
     },
 })
 
@@ -1489,6 +3253,26 @@ WORKBENCH.update({
 #   are deliberately omitted so the existing values are kept.
 # - /features/tools/cabinet-design: a NEW page (currently a 404), so the
 #   full Page fields are given.
+# - /features/tools/furniture-replacement: an EXISTING thin preset page
+#   (generated from the design-directory "Furniture replacement" label),
+#   so the full Page fields are given to replace the preset copy — the
+#   workbench entry above renders the tool panel and sliders at render
+#   time. Adding it here also puts it on /ai-studio and the sitemap.
+# - /features/tools/furniture-generator: the same again — an EXISTING
+#   thin preset page (generated from the design-directory "Furniture
+#   generator" label). Full Page fields replace the preset copy; the
+#   workbench entry above renders the tool panel, the empty->furnished
+#   slider and the concepts gallery at render time.
+# - /features/tools/furniture-visualizer: the same again — an EXISTING
+#   thin preset page (generated from the design-directory "Furniture
+#   visualizer" label). Full Page fields replace the preset copy; the
+#   workbench entry above renders the tool panel, the empty->furnished
+#   slider and the looks gallery at render time.
+# - /features/material-color-swap: the same again — an EXISTING thin
+#   preset page (generated from the design-directory "Interior paint"
+#   task). Full Page fields replace the preset copy; the workbench
+#   entry above renders the tool panel, the white->sage slider, the
+#   vaulted-room slider and the colour gallery at render time.
 # Every other workbench page keeps its existing PAGES entry as-is.
 # ---------------------------------------------------------------------------
 PAGE_ADDITIONS = {
@@ -1526,14 +3310,188 @@ PAGE_ADDITIONS = {
         "related": ("/features/interior-design", "/features/declutter-empty-room", "/use/ai-kitchen-design"),
         "kind": "feature",
     },
+    "/features/tools/furniture-replacement": {
+        "title": "AI Furniture Replacement",
+        "summary": (
+            "Swap the furniture, keep the room. Replace a sofa, bed, dining "
+            "table or kitchen cabinets in your own photo and compare old "
+            "and new side by side — free, no login."
+        ),
+        "sections": (
+            ("Measure the furniture first",
+             "Record the width and depth of the piece you want to replace, plus the doorways it must come through. A concept cannot measure your room — check every idea against those numbers before ordering."),
+            ("Replace the piece, not the room",
+             "Decide which furniture changes before the style: the sofa, the bed, the cabinets. The walls, windows and doors stay — only the named pieces change."),
+            ("Compare old and new on the same photo",
+             "The same viewpoint shows the difference honestly. Check the scale against the real room before buying — a concept can make furniture look bigger or smaller than it is."),
+        ),
+        "action": (
+            "Open the photo studio",
+            "/design-studio/?group=interiors&preset=Furniture+replacement#photo-studio",
+        ),
+        "image": "tools/interior-living-room-grey-sofa.jpg",
+        "alt": "Furnished living room with a grey sofa and a coffee table",
+        "related": ("/features/interior-design", "/features/tools/cabinet-design", "/features/declutter-empty-room"),
+        "kind": "feature",
+    },
+    "/features/tools/furniture-generator": {
+        # An EXISTING thin preset page (generated from the
+        # design-directory "Furniture generator" label), so the full
+        # Page fields are given to replace the preset copy — the
+        # workbench entry above renders the tool panel and sliders at
+        # render time. Adding it here also keeps it on /ai-studio and
+        # the sitemap with the new title and summary. The listing
+        # image stays a stock photo on purpose (same reason as the
+        # cabinet and furniture pages): pointing it at an owner file
+        # would put that file on listing pages too.
+        "title": "AI Furniture Generator",
+        "summary": (
+            "Generate furniture made for your room. Furnish an empty "
+            "room with a new sofa, bed or dining set and compare empty "
+            "and furnished side by side — free, no login."
+        ),
+        "sections": (
+            ("Measure the room first",
+             "Record the width and depth of the empty room, plus the doorways furniture must come through. A concept cannot measure your room — check every idea against those numbers before ordering."),
+            ("Generate the piece, not the room",
+             "Decide which furniture to generate before the style: the sofa, the bed, the dining set. The walls, windows and doors stay — only new furniture is added."),
+            ("Compare empty and furnished on the same photo",
+             "The same viewpoint shows the difference honestly. Check the scale against the real room before buying — a concept can make furniture look bigger or smaller than it is."),
+        ),
+        "action": (
+            "Open the photo studio",
+            "/design-studio/?group=interiors&preset=Furniture+generator#photo-studio",
+        ),
+        "image": "real-photos/isometric-3d-interior-kitchen-living-room.jpg",
+        "alt": "Kitchen and living-room furniture arranged in an isometric concept",
+        "related": ("/features/interior-design", "/features/tools/furniture-replacement", "/features/declutter-empty-room"),
+        "kind": "feature",
+    },
+    "/features/tools/furniture-visualizer": {
+        # An EXISTING thin preset page (generated from the
+        # design-directory "Furniture visualizer" label), so the full
+        # Page fields are given to replace the preset copy — the
+        # workbench entry above renders the tool panel and sliders at
+        # render time. Adding it here also keeps it on /ai-studio and
+        # the sitemap with the new title and summary. The listing
+        # image stays a stock photo on purpose (same reason as the
+        # cabinet, furniture and generator pages): pointing it at an
+        # owner file would put that file on listing pages too.
+        "title": "AI Furniture Visualizer",
+        "summary": (
+            "See furniture in your room before you buy it. Stage a sofa, "
+            "chair or dining set in your own photo and compare empty and "
+            "staged side by side — free, no login."
+        ),
+        "sections": (
+            ("Measure the room first",
+             "Record the width and depth of the empty room, plus the doorways furniture must come through. A concept cannot measure your room — check every idea against those numbers before ordering."),
+            ("Stage the piece, not the room",
+             "Decide which furniture to stage before the style: the sofa, the chair, the coffee table. The walls, windows and doors stay — only new furniture is placed."),
+            ("Compare empty and staged on the same photo",
+             "The same viewpoint shows the difference honestly. Check the scale against the real room before buying — a concept can make furniture look bigger or smaller than it is."),
+        ),
+        "action": (
+            "Open the photo studio",
+            "/design-studio/?group=interiors&preset=Furniture+visualizer#photo-studio",
+        ),
+        "image": "tools/interior-living-room-fireplace.jpg",
+        "alt": "Furnished living room with a sofa and a fireplace",
+        "related": ("/features/interior-design", "/features/tools/furniture-generator", "/features/tools/furniture-replacement"),
+        "kind": "feature",
+    },
+    "/features/material-color-swap": {
+        # An EXISTING thin preset page (generated from the
+        # design-directory "Interior paint" task), so the full Page
+        # fields are given to replace the preset copy — the workbench
+        # entry above renders the tool panel and sliders at render
+        # time. Adding it here also keeps it on /ai-studio and the
+        # sitemap with the new title and summary. The listing image
+        # stays a stock photo on purpose (same reason as the cabinet,
+        # furniture, generator and visualizer pages): pointing it at
+        # an owner file would put that file on listing pages too.
+        "title": "Paint Color Visualizer",
+        "summary": (
+            "Preview wall paint colours on your own room photo. Try sage, "
+            "blue, terracotta and more on the same walls and compare before "
+            "and after — free, no login."
+        ),
+        "sections": (
+            ("Test the colour in your light first",
+             "Record the room's daylight direction and the lamps you use at night before choosing a colour. A concept cannot measure your light — check every idea on the same photo, then check a real paint sample against the wall."),
+            ("Paint the walls, not the room",
+             "Decide which surfaces change before the colour: all walls, one wall, the ceiling or the floor. The furniture, windows and doors stay — only the named surfaces change."),
+            ("Compare white and coloured on the same photo",
+             "The same viewpoint shows the difference honestly. A colour looks different in your light than in a swatch book — compare it on your own photo, then check a real sample."),
+        ),
+        "action": (
+            "Open the photo studio",
+            "/design-studio/?group=interiors&preset=Interior+paint#photo-studio",
+        ),
+        "image": "tools/interior-living-room-neutral.jpg",
+        "alt": "Living room with neutral walls and a sofa",
+        "related": ("/features/interior-design", "/features/tools/furniture-visualizer", "/features/tools/wall-design"),
+        "kind": "feature",
+    },
+    "/features/tools/living-room-design": {
+        # An EXISTING thin preset page (generated from the
+        # design-directory "Living room design" label), so the full Page
+        # fields are given to replace the preset copy — the workbench
+        # entry above renders the tool panel and sliders at render
+        # time. Adding it here also puts it on /ai-studio and the
+        # sitemap with the new title and summary. The listing image
+        # stays a stock photo on purpose (same reason as the cabinet,
+        # furniture, generator, visualizer and paint pages): pointing
+        # it at an owner file would put that file on listing pages too.
+        "title": "Living Room Design",
+        "summary": (
+            "Restyle your living room in nine styles — Modern, "
+            "Scandinavian, Minimalist, Industrial, Bohemian, Luxury, New "
+            "Chinese, European or Mediterranean — and compare empty and "
+            "renovated on the same photo, free, no login."
+        ),
+        "sections": (
+            ("Measure the room first",
+             "Record the width and depth of the living room, plus the doorways furniture must come through and the window positions. A concept cannot measure your room — check every idea against those numbers before ordering."),
+            ("Pick the style, then the furniture",
+             "Decide the style before the sofa: the style sets the colours, materials and lighting, and the furniture follows it. Comparing nine styles on the same photo shows which one actually fits your room."),
+            ("Compare empty and renovated on the same photo",
+             "The same viewpoint shows the difference honestly. Check the scale against the real room before buying — a concept can make furniture look bigger or smaller than it is."),
+        ),
+        "action": (
+            "Open the photo studio",
+            "/design-studio/?group=interiors&preset=Living+room+design#photo-studio",
+        ),
+        "image": "tools/interior-living-room-fireplace.jpg",
+        "alt": "Warm wood-panelled living room with a white fireplace, sofas and a coffee table",
+        "related": ("/features/interior-design", "/features/tools/furniture-visualizer", "/features/declutter-empty-room"),
+        "kind": "feature",
+    },
 }
 
 
 # /features/tools/furniture-removal is a pure duplicate of the Declutter &
 # Empty Room page (same PHOTO_TASKS preset, "Furniture removal"): 301 it to
 # the canonical page rather than building a second page.
+# /features/tools/kitchen-design is the same kind of duplicate of the
+# Kitchen Design workbench at /use/ai-kitchen-design (same PHOTO_TASKS
+# preset, "Kitchen design", owner photos, 24 Dec 2026): 301 it there.
+# /use/ai-living-room-design is the same again: a thin preset page for
+# the same "Living room design" preset as the workbench at
+# /features/tools/living-room-design (owner photos, 24 Dec 2026).
+# 301 it to the workbench rather than keeping two different thin pages.
+# /features/tools/bedroom-design is the same kind of duplicate of the
+# Bedroom Design workbench at /use/ai-bedroom-design (same PHOTO_TASKS
+# preset, "Bedroom design", owner photos, 24 Dec 2026): 301 it there.
+# /features/tools/bathroom-design is the same kind of duplicate of the
+# Bathroom Design workbench at /use/ai-bathroom-design (same PHOTO_TASKS
+# preset, "Bathroom design", owner photos, 24 Dec 2026): 301 it there.
 ALIASES_ADD = {
     "/features/tools/furniture-removal": "/features/declutter-empty-room",
+    "/features/tools/kitchen-design": "/use/ai-kitchen-design",
+    "/use/ai-living-room-design": "/features/tools/living-room-design",
+    "/features/tools/bedroom-design": "/use/ai-bedroom-design",
+    "/features/tools/bathroom-design": "/use/ai-bathroom-design",
 }
 
 

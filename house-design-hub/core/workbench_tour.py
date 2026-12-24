@@ -27,14 +27,9 @@ WORKBENCH = {
             "after — and turn them into a short video. Pick a transition or a "
             "camera motion, play the preview, then record and download it."
         ),
-        "hero_image": INTERIOR_AFTER,
+        "hero_image": "img/tools/interior-living-room-tour.jpg",
         "hero_alt": (
-            "The same living room as the slider below, furnished in Japandi "
-            "with a sage sofa and oak furniture"
-        ),
-        "hero_caption": (
-            "The site's own example room — the last frame of a tour that "
-            "starts from the empty room."
+            "Furnished living room with a blue velvet sofa, palm plant and round coffee table"
         ),
         "badges": ["Free to try", "No signup", "HD export"],
         "panel_title": "Make a room video",
@@ -111,25 +106,7 @@ WORKBENCH = {
             {"label": "Play preview", "target": "[data-room-preview]", "primary": True},
             {"label": "Record and download", "target": "[data-room-download]", "primary": False},
         ],
-        "slider": {
-            "before": INTERIOR_BEFORE,
-            "after": INTERIOR_AFTER,
-            "before_alt": "Empty living room with oak floor and a white wall, before furnishing",
-            "after_alt": "The same living room furnished in Japandi with a sage sofa and oak furniture",
-            "title": "First frame and last frame",
-            "lead": (
-                "Drag the handle to compare. A tour starts on the empty room "
-                "and ends on the furnished one — same room, same viewpoint. "
-                "The video between them is the transition you pick above."
-            ),
-            "note": (
-                "True same-room pair from the site's own files "
-                "(interior-design-before-1200.webp to "
-                "interior-design-after-1200.webp). Your own tour uses your "
-                "photos, in the editor below."
-            ),
-            "wood_tint": False,
-        },
+        "slider": None,
         "media": {"kind": "tour-editor"},
         "capabilities": {
             "title": "Create stunning AI virtual tours in seconds",
@@ -175,13 +152,13 @@ WORKBENCH = {
             "cards": [
                 ("AI Interior Design",
                  "Furnish an empty room photo and see how it could look.",
-                 "img/tools/interior-furnished-living-room.jpg", "/features/interior-design"),
+                 "img/tools/interior-living-room-glass-table.jpg", "/features/interior-design"),
                 ("AI Room Cleaner",
                  "Clear the furniture out of a room photo and see the empty space first.",
-                 "img/tools/interior-furnished-living-room-sofa-chairs.jpg", "/features/declutter-empty-room"),
+                 "img/tools/interior-bathroom-remodel.jpg", "/features/declutter-empty-room"),
                 ("AI Virtual Staging",
                  "Stage a vacant room for a listing, with the original photo kept alongside.",
-                 "img/tools/interior-empty-living-room.jpg", "/features/virtual-staging"),
+                 "img/tools/interior-bathroom-wood-panels.jpg", "/features/virtual-staging"),
             ],
         },
         "faq": [

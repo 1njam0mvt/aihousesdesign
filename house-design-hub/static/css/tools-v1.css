@@ -80,12 +80,9 @@
 .ba-handle::after { content: "◂ ▸"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
   background: #fff; color: var(--hd-green-dark); font-size: .8rem; padding: .45rem .55rem;
   border-radius: 999px; box-shadow: 0 1px 6px rgba(0,0,0,.3); white-space: nowrap; }
-.ba-tag { position: absolute; top: .6rem; z-index: 2; background: rgba(0,0,0,.65); color: #fff;
+.ba-tag { position: absolute; bottom: .6rem; z-index: 2; background: rgba(0,0,0,.65); color: #fff;
   font-size: .8rem; padding: .25rem .6rem; border-radius: 999px; line-height: 1.4; }
 .ba-tag.before { left: .6rem; } .ba-tag.after { right: .6rem; }
-.ba-range { width: 100%; margin-top: .6rem; accent-color: var(--hd-green-2); }
-.ba-note { font-size: .88rem; color: var(--hd-muted); margin-top: .45rem; }
-
 .tool-section { margin: 0 0 2.25rem; }
 .tool-section > h2 { font-size: 1.5rem; margin-bottom: .4rem; color: var(--hd-ink); }
 .tool-section > .section-lead { color: var(--hd-muted); max-width: 46rem; }
@@ -108,6 +105,15 @@
 .explore-card h3 { margin: 0 0 .3rem; font-size: 1.02rem; color: var(--hd-ink); }
 .explore-card p { margin: 0 0 .6rem; color: var(--hd-muted); font-size: .93rem; }
 .explore-card a { font-weight: 600; color: var(--hd-green); }
+/* v3: section figures (capabilities / how-it-works) and the styles grid. */
+.wb-section-figure { margin: 1rem 0 0; }
+.wb-section-figure img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--hd-line); }
+.wb-section-figure figcaption { margin-top: .5rem; color: var(--hd-muted); font-size: .93rem; }
+.style-grid { display: grid; gap: .9rem; margin-top: 1rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 700px) { .style-grid { grid-template-columns: repeat(3, 1fr); } }
+.style-card { margin: 0; border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
+.style-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.style-card figcaption { padding: .6rem .85rem; font-weight: 600; font-size: .95rem; color: var(--hd-ink); }
 .tool-page .faq-item { border: 1px solid var(--hd-line); border-radius: 12px; background: #fff; padding: .85rem 1rem; margin-bottom: .6rem; }
 .tool-page .faq-item summary { font-weight: 600; cursor: pointer; color: var(--hd-ink); }
 .tool-page .faq-item p { color: var(--hd-muted); margin: .5rem 0 0; }
@@ -123,7 +129,6 @@
 .idea-card h3 { margin: 0 0 .3rem; font-size: 1.02rem; color: var(--hd-ink); }
 .idea-card p { margin: 0; color: var(--hd-muted); font-size: .93rem; }
 
-/* Modal (Choose a room type / Choose an image) */
 .tool-modal { border: none; border-radius: 16px; padding: 1.25rem; max-width: 640px; width: calc(100vw - 2rem); }
 .tool-modal::backdrop { background: rgba(0,0,0,.55); }
 .tool-modal h2 { margin-top: 0; color: var(--hd-ink); }
@@ -133,3 +138,126 @@
 .modal-grid button:hover, .modal-grid button[aria-pressed="true"] { border-color: var(--hd-green); background: var(--hd-warm); }
 .modal-grid img { width: 100%; height: 90px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: .35rem; }
 .modal-close { margin-top: .5rem; }
+
+/* ---- v2 (Dec 2026 fix round) — full-width workbench layout ----
+   The feature-page article was a 760px column with a ~570px blank band
+   on the right of every section. Workbench pages now use the competitor
+   workbench grid: compact title row, then a narrow left control panel
+   plus a large filled preview box on the right, both spanning the full
+   page width. Sections below the workbench are full width too.
+   Colours stay the site's own: white, ink #1A1A1A, green #235d42 /
+   #2D8A5E. The visible range track under the slider is gone — the
+   divider is driven by dragging the on-image circular handle (or
+   arrow keys); see tools-v1.js. */
+.tool-doc { max-width: none; }
+.tool-doc h1 { margin-top: .25rem; }
+.wb-head { margin: .25rem 0 1.25rem; text-align: center; }
+.wb-head h1 { margin: 0 0 .4rem; }
+.wb-head .lead { max-width: none; }
+.wb-head .badge-row { justify-content: center; }
+.wb-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .wb-grid { grid-template-columns: 320px minmax(0, 1fr); } }
+.wb-controls { display: flex; flex-direction: column; min-width: 0; }
+.wb-controls > h2 { margin-top: 0; }
+.wb-controls form, .wb-controls .wb-noform { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.wb-submit { margin-top: auto; padding-top: 1rem; }
+.wb-submit p { margin-bottom: .6rem; }
+.wb-submit p:last-child { margin-bottom: 0; }
+.wb-preview-col { display: flex; flex-direction: column; min-width: 0; }
+.wb-preview-tabs { display: flex; gap: .4rem; justify-content: center; margin-bottom: .75rem; }
+.wb-preview-tab { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink);
+  border-radius: 999px; padding: .4rem 1.1rem; font-weight: 600; cursor: pointer; font-size: .92rem; }
+.wb-preview-tab[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+.wb-preview-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.wb-preview-main .ba-slider, .wb-preview-main .preview-box { flex: 1; min-height: 420px; }
+.wb-preview-main .ba-slider img { height: 100%; }
+.wb-preview-main .preview-box { display: flex; flex-direction: column; padding: .75rem; }
+.wb-preview-main .preview-box img { flex: 1; min-height: 0; object-fit: cover; aspect-ratio: auto; }
+.wb-preview-col [data-result-preview]:not([hidden]) { display: flex; flex-direction: column; flex: 1; min-height: 420px; }
+.wb-preview-col [data-result-preview] img { flex: 1; min-height: 0; object-fit: cover; aspect-ratio: auto; }
+.wb-preview-col #photoResult { margin-top: .75rem; border-radius: 12px; }
+.wb-studio-link { margin: .9rem 0 0; }
+.wb-studio-link .btn { width: 100%; text-align: center; }
+/* Before/after slider built from <picture> elements (the comparison
+   figure on non-workbench pages): same drag handle, same wipe. */
+.ba-slider picture { display: block; }
+.ba-slider picture img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
+.ba-slider picture.ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
+  transition: clip-path .5s cubic-bezier(.22, .61, .36, 1); will-change: clip-path; }
+.ba-slider.dragging picture.ba-after { transition: none; }
+.ba-slider:focus-visible { outline: 3px solid var(--hd-green-2); outline-offset: 2px; }
+
+/* Furniture Visualizer panel pieces (Dec 2026, target screenshot):
+   tool switcher dropdown, second furniture-images upload box, and the
+   "AI-Generated Result" pill above the preview slider. All three are
+   rendered only when the page's workbench entry sets them. */
+.wb-result-pill { text-align: center; margin: 0 0 .7rem; }
+.wb-result-pill span { background: #D9A441; color: #1A1A1A; border-radius: 999px;
+  padding: .3rem .85rem; font-size: .85rem; font-weight: 700; }
+.wb-furniture-upload { border: 2px dashed var(--hd-line); border-radius: 12px; padding: .9rem; }
+.wb-furniture-upload > span { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
+.wb-furniture-upload .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
+.wb-furniture-upload .wb-dropzone { display: block; border: 1px dashed var(--hd-line);
+  border-radius: 10px; padding: .8rem; text-align: center; font-weight: 600;
+  color: var(--hd-ink); cursor: pointer; margin-top: .5rem; }
+.wb-furniture-upload .wb-dropzone input[type="file"] { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
+.wb-furniture-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .6rem; }
+.wb-furniture-thumbs figure { margin: 0; }
+.wb-furniture-thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+.wb-furniture-thumbs figcaption { font-size: .78rem; color: var(--hd-muted); margin-top: .25rem; }
+/* Living Room Design (Dec 2026): the "Have a floor plan?" link under
+   the upload box, from the target screenshot. Green link, site theme. */
+.wb-floor-plan-link { font-size: .9rem; color: var(--hd-muted); margin: .2rem 0 .6rem; }
+.wb-floor-plan-link a { color: var(--hd-green); font-weight: 600; }
+/* Paint Color Visualizer (Dec 2026): Colour Style image tiles in the
+   panel, the vaulted-room variant strip + swatch row, and the
+   reference-image upload box. Green/white/black only — the gold pill
+   is the one accent from the target screenshot. */
+.opt-grid.opt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
+.opt-btn.wb-color-tile { display: block; padding: 0; border-radius: 12px; overflow: hidden; text-align: left; }
+.opt-btn.wb-color-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.opt-btn.wb-color-tile span { display: block; padding: .35rem .5rem; font-weight: 600; font-size: .85rem; }
+.opt-btn.wb-color-tile[aria-pressed="true"] { background: #fff; color: var(--hd-ink); border-color: var(--hd-green); box-shadow: 0 0 0 2px var(--hd-green); }
+.wb-variant-strip { display: flex; gap: .5rem; margin-top: .7rem; }
+.wb-variant-thumb { flex: 1; min-width: 0; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; }
+.wb-variant-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.wb-variant-thumb span { display: block; padding: .3rem .4rem; font-size: .78rem; font-weight: 600; color: var(--hd-ink); text-align: center; }
+.wb-variant-thumb[aria-pressed="true"] { border-color: var(--hd-green); }
+.wb-swatch-row { display: flex; gap: .6rem; justify-content: center; margin-top: .6rem; }
+.wb-swatch-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--hd-line); cursor: pointer; padding: 0; }
+.wb-swatch-dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hd-green); }
+.wb-reference-upload { border: 2px dashed var(--hd-line); border-radius: 12px; padding: .9rem; }
+.wb-reference-upload > span { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
+.wb-reference-upload .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
+.wb-reference-upload .wb-dropzone { display: block; border: 1px dashed var(--hd-line);
+  border-radius: 10px; padding: .8rem; text-align: center; font-weight: 600;
+  color: var(--hd-ink); cursor: pointer; margin-top: .5rem; }
+.wb-reference-upload .wb-dropzone input[type="file"] { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
+
+/* Kitchen Design picker rows + modals (Dec 2026): the "Material" section
+   heading, the Lighting / Kitchen Elements picker rows (current value +
+   Choose button), the modal tile buttons (image + label + subtitle),
+   the blank tile for the Lighting "None" option, and the Additional
+   Information textarea. Only pages that use these features render them. */
+.wb-panel-section { font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--hd-muted); margin: .9rem 0 .3rem; }
+.wb-picker-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; border: 1px solid var(--hd-line); border-radius: 10px; padding: .5rem .6rem; background: #fff; }
+.wb-picker-value { color: var(--hd-ink); }
+.modal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.wb-pick-tile span { display: block; }
+.wb-pick-tile .wb-pick-sub { font-size: .8rem; color: var(--hd-muted); }
+.wb-pick-tile .wb-pick-blank { display: block; width: 100%; height: 90px; border-radius: 8px; background: #e8e8e8; margin-bottom: .35rem; }
+.wb-pick-tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hd-green); }
+/* Panel toggle (Bathroom Design, Dec 2026): a real on/off switch, green
+   when on, grey when off. The checkbox itself is visually hidden; the
+   track + knob carry the state. Only pages that set workbench.toggles
+   render one. */
+.wb-toggle-row { margin: 0 0 1rem; }
+.wb-toggle { display: flex; align-items: center; justify-content: space-between; gap: .75rem; cursor: pointer; font-weight: 600; }
+.wb-toggle-text .hint { display: block; font-weight: 400; }
+.wb-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wb-toggle-track { flex: 0 0 auto; width: 44px; height: 24px; border-radius: 999px; background: #d9d9d9; position: relative; transition: background .2s ease; }
+.wb-toggle-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .2s ease; }
+.wb-toggle input:checked + .wb-toggle-track { background: var(--hd-green); }
+.wb-toggle input:checked + .wb-toggle-track .wb-toggle-knob { left: 23px; }
+.wb-toggle input:focus-visible + .wb-toggle-track { outline: 2px solid var(--hd-green); outline-offset: 2px; }
+#wb-notes { width: 100%; box-sizing: border-box; border: 1px solid var(--hd-line); border-radius: 10px; padding: .6rem .7rem; font: inherit; resize: vertical; }
