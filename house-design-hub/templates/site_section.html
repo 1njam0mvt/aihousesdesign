@@ -59,15 +59,9 @@
 <article class="doc section-guide tool-doc">
   {% if workbench %}
   {# Workbench pages (v2): no separate big text hero and no breadcrumbs.
-     A compact title row, then the workbench grid (controls left, large
-     preview right) at the top of the page. #}
-  <div class="wb-head">
-    <h1>{{ page.title }}</h1>
-    <p class="lead">{{ page.summary }}</p>
-    {% if workbench.badges %}
-    <ul class="badge-row">{% for badge in workbench.badges %}<li>{{ badge }}</li>{% endfor %}</ul>
-    {% endif %}
-  </div>
+     The headline + description + badges intro block was removed entirely
+     2026-12-24 at the owner's request — the workbench grid (controls left,
+     large preview right) is now the top of the page. #}
   {% else %}
   <header class="section-guide-intro">
     <div>
