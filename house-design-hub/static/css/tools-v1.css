@@ -52,10 +52,16 @@
 .panel-field select, .panel-field input[type="text"], .panel-field textarea {
   width: 100%; padding: .55rem .65rem; border: 1px solid var(--hd-line); border-radius: 9px; font: inherit; color: var(--hd-ink); background: #fff; }
 .panel-field textarea { min-height: 5.5rem; resize: vertical; }
-.tabs { display: flex; gap: .4rem; margin-bottom: 1rem; }
-.tab-btn { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink); border-radius: 9px 9px 0 0;
-  padding: .55rem 1rem; font-weight: 600; cursor: pointer; border-bottom: none; }
+.tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
+/* Dec 2026 clean-image swap: the Design/Edit tabs are two side-by-side
+   cards (title + subtitle), like the competitor workbench — green when
+   selected, in our theme. .tab-sub is the second line ("Transform your
+   space" / "Make specific changes"). */
+.tab-btn { flex: 1; text-align: left; border: 1px solid var(--hd-line); background: #fff; color: var(--hd-ink); border-radius: 10px;
+  padding: .6rem .75rem; font-weight: 700; cursor: pointer; }
+.tab-btn .tab-sub { display: block; font-size: .82rem; font-weight: 400; color: var(--hd-muted); margin-top: .1rem; }
 .tab-btn[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+.tab-btn[aria-selected="true"] .tab-sub { color: rgba(255,255,255,.85); }
 .tab-panel[hidden] { display: none; }
 .tool-status { background: var(--hd-warm); border: 1px solid var(--hd-line); border-radius: 10px;
   padding: .7rem .9rem; font-size: .95rem; margin: .9rem 0 0; color: var(--hd-ink); }
@@ -80,13 +86,17 @@
 /* Before / after drag slider — SMOOTH transitions.
    The reveal eases (0.5s, ease-out cubic) when the position changes via the
    range input or a tap; while the pointer is dragging, the transition is
-   suspended so the handle follows the finger exactly. Both images share one
-   aspect ratio (16:10, object-fit cover) so the wipe never jumps geometry. */
+   suspended so the handle follows the finger exactly. Both sides of a
+   true pair share the pair's own natural dimensions, so the frame takes
+   the image's own aspect ratio (object-fit contain, no crop, no stretch)
+   and the wipe never jumps geometry. Dec 2026 clean-image swap: the old
+   fixed 16:10 cover frame cropped the photos; the frame now hugs each
+   pair's natural aspect instead. */
 .ba-slider { position: relative; overflow: hidden; border: 1px solid var(--hd-frame); border-radius: 10px; line-height: 0;
-  touch-action: none; user-select: none; background: #1A1A1A; }
-.ba-slider img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+  touch-action: none; user-select: none; background: var(--hd-cream); }
+.ba-slider img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; display: block;
   filter: saturate(.97) contrast(1.02); }
-.ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
+.ba-after { position: absolute; inset: 0; height: 100%; object-fit: contain; clip-path: inset(0 0 0 50%);
   transition: clip-path .5s cubic-bezier(.22, .61, .36, 1); will-change: clip-path; }
 .ba-after.ba-wood { filter: sepia(.38) saturate(1.25) hue-rotate(-12deg) brightness(.98) contrast(1.02); }
 .ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; z-index: 3;
@@ -97,7 +107,7 @@
   width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center;
   background: #fff; color: var(--hd-green-dark); font-size: 1rem; font-weight: 700; padding: 0;
   border: 1px solid rgba(0,0,0,.15); border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,.45); white-space: nowrap; }
-.ba-tag { position: absolute; top: .6rem; z-index: 2; background: rgba(0,0,0,.65); color: #fff;
+.ba-tag { position: absolute; bottom: .6rem; z-index: 2; background: rgba(0,0,0,.65); color: #fff;
   font-size: .8rem; font-weight: 600; padding: .25rem .6rem; border-radius: 999px; line-height: 1.4; }
 .ba-tag.before { left: .6rem; } .ba-tag.after { right: .6rem; }
 .tool-section { margin: 0 0 2.25rem; }
@@ -143,11 +153,16 @@
 .wb-section-figure { margin: 1rem 0 0; }
 .wb-section-figure img { width: 100%; height: auto; display: block; border: none; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.12); }
 .wb-section-figure figcaption { margin-top: .5rem; color: var(--hd-muted); font-size: .93rem; }
-.style-grid { display: grid; gap: .9rem; margin-top: 1rem; grid-template-columns: repeat(2, 1fr); }
+.style-grid { display: grid; gap: 1.25rem; margin-top: 1rem; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 700px) { .style-grid { grid-template-columns: repeat(3, 1fr); } }
-.style-card { margin: 0; border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
-.style-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.style-card figcaption { padding: .6rem .85rem; font-weight: 600; font-size: .95rem; color: var(--hd-ink); }
+/* Dec 2026 clean-image swap — styles cards match the owner's screenshot:
+   clean minimal white cards, thin border, the image inset with white
+   padding (not edge-to-edge), small radius on the image, and a simple
+   bold style-name label below. object-fit contain so every tile shows
+   whole, undistorted, whatever its aspect (4:3, 16:9, square, 3:2). */
+.style-card { margin: 0; border: 1px solid var(--hd-line); border-radius: 12px; overflow: hidden; background: #fff; padding: 1rem 1rem .9rem; }
+.style-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; display: block; border-radius: 8px; background: #fff; }
+.style-card figcaption { padding: .55rem 0 0; font-weight: 700; font-size: .98rem; color: var(--hd-ink); }
 .tool-page .faq-item { border: 1px solid var(--hd-line); border-radius: 12px; background: #fff; padding: .85rem 1rem; margin-bottom: .6rem; }
 .tool-page .faq-item summary { font-weight: 600; cursor: pointer; color: var(--hd-ink); }
 .tool-page .faq-item p { color: var(--hd-muted); margin: .5rem 0 0; }
@@ -170,7 +185,7 @@
 .modal-grid button { border: 1px solid var(--hd-line); border-radius: 10px; background: #fff;
   padding: .6rem .4rem; cursor: pointer; font-size: .92rem; color: var(--hd-ink); }
 .modal-grid button:hover, .modal-grid button[aria-pressed="true"] { border-color: var(--hd-green); background: var(--hd-warm); }
-.modal-grid img { width: 100%; height: 90px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: .35rem; }
+.modal-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 8px; display: block; margin-bottom: .35rem; background: #fff; }
 .modal-close { margin-top: .5rem; }
 
 /* ---- v2 (Dec 2026 fix round) — full-width workbench layout ----
@@ -206,6 +221,14 @@
 .wb-preview-tab { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink);
   border-radius: 999px; padding: .4rem 1.1rem; font-weight: 600; cursor: pointer; font-size: .92rem; }
 .wb-preview-tab[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+/* Dec 2026 clean-image swap — preview headline: the page headline lives
+   inside the preview column, above the slider (competitor workbench
+   layout). Big bold black sans headline + muted lead, centred like the
+   competitor's preview. Text comes from the page's own hero_title /
+   hero_lead; it is NOT the removed full-width wb-head block. */
+.wb-preview-head { text-align: center; margin: .25rem 0 .9rem; }
+.wb-preview-head h1 { font-family: var(--hd-sans); font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800 !important; color: var(--hd-ink); margin: 0 0 .35rem; line-height: 1.2; }
+.wb-preview-head p { margin: 0; color: var(--hd-muted); font-size: .98rem; line-height: 1.5; }
 /* Dec 2026 look pass — the outer preview container carries the thin
    dashed medium-light grey border (~16px radius) around a warm
    off-white padded area, matching the competitor's preview box. The
@@ -213,19 +236,23 @@
    .ba-slider); the inner .preview-box drops its own border so the
    preview never shows a double border. */
 .wb-preview-main { flex: 1; display: flex; flex-direction: column; min-width: 0; border: 1px dashed var(--hd-dash); border-radius: 16px; background: var(--hd-cream); padding: .75rem; }
-.wb-preview-main .ba-slider, .wb-preview-main .preview-box { flex: 1; min-height: 420px; }
-.wb-preview-main .ba-slider img { height: 100%; }
+/* Dec 2026 clean-image swap: the preview frame hugs each photo's natural
+   aspect (no fixed 420px height, no cover crop) — the slider / photo
+   inside sets its own height from the image, so the whole photo shows
+   undistorted. The 420px floor is gone on purpose: a 16:9 preview at
+   full column width is ~360px tall, 4:3 ~480px, square ~640px. */
+.wb-preview-main .ba-slider, .wb-preview-main .preview-box { flex: 1; min-height: 0; }
 .wb-preview-main .preview-box { display: flex; flex-direction: column; border: none; background: transparent; padding: 0; }
-.wb-preview-main .preview-box img { flex: 1; min-height: 0; object-fit: cover; aspect-ratio: auto; }
-.wb-preview-col [data-result-preview]:not([hidden]) { display: flex; flex-direction: column; flex: 1; min-height: 420px; }
-.wb-preview-col [data-result-preview] img { flex: 1; min-height: 0; object-fit: cover; aspect-ratio: auto; }
+.wb-preview-main .preview-box img { flex: 1; min-height: 0; width: 100%; height: auto; object-fit: contain; aspect-ratio: auto; }
+.wb-preview-col [data-result-preview]:not([hidden]) { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.wb-preview-col [data-result-preview] img { flex: 1; min-height: 0; width: 100%; height: auto; object-fit: contain; aspect-ratio: auto; }
 .wb-preview-col #photoResult { margin-top: .75rem; border-radius: 12px; }
 .wb-studio-link { margin: .9rem 0 0; }
 .wb-studio-link .btn { width: 100%; text-align: center; }
 /* Before/after slider built from <picture> elements (the comparison
    figure on non-workbench pages): same drag handle, same wipe. */
 .ba-slider picture { display: block; }
-.ba-slider picture img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
+.ba-slider picture img { display: block; width: 100%; height: auto; object-fit: contain; aspect-ratio: auto; }
 .ba-slider picture.ba-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
   transition: clip-path .5s cubic-bezier(.22, .61, .36, 1); will-change: clip-path; }
 .ba-slider.dragging picture.ba-after { transition: none; }
@@ -246,9 +273,11 @@
   color: var(--hd-ink); cursor: pointer; margin-top: .5rem; }
 .wb-furniture-upload .wb-dropzone input[type="file"] { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
 .wb-furniture-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .6rem; }
-.wb-furniture-thumbs figure { margin: 0; }
-.wb-furniture-thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
-.wb-furniture-thumbs figcaption { font-size: .78rem; color: var(--hd-muted); margin-top: .25rem; }
+/* Dec 2026 clean-image swap: furniture thumbs are minimal cards like the
+   styles grid — white card, thin border, image on top, bold label below. */
+.wb-furniture-thumbs figure { margin: 0; border: 1px solid var(--hd-line); border-radius: 10px; background: #fff; padding: .45rem .45rem .4rem; }
+.wb-furniture-thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 6px; display: block; background: #fff; }
+.wb-furniture-thumbs figcaption { font-size: .8rem; font-weight: 700; color: var(--hd-ink); margin-top: .3rem; }
 /* Living Room Design (Dec 2026): the "Have a floor plan?" link under
    the upload box, from the target screenshot. Green link, site theme. */
 .wb-floor-plan-link { font-size: .9rem; color: var(--hd-muted); margin: .2rem 0 .6rem; }
@@ -259,12 +288,12 @@
    is the one accent from the target screenshot. */
 .opt-grid.opt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
 .opt-btn.wb-color-tile { display: block; padding: 0; border-radius: 12px; overflow: hidden; text-align: left; }
-.opt-btn.wb-color-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.opt-btn.wb-color-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; background: #fff; }
 .opt-btn.wb-color-tile span { display: block; padding: .35rem .5rem; font-weight: 600; font-size: .85rem; }
 .opt-btn.wb-color-tile[aria-pressed="true"] { background: #fff; color: var(--hd-ink); border-color: var(--hd-green); box-shadow: 0 0 0 2px var(--hd-green); }
 .wb-variant-strip { display: flex; gap: .5rem; margin-top: .7rem; }
 .wb-variant-thumb { flex: 1; min-width: 0; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; }
-.wb-variant-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.wb-variant-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; background: #fff; }
 .wb-variant-thumb span { display: block; padding: .3rem .4rem; font-size: .78rem; font-weight: 600; color: var(--hd-ink); text-align: center; }
 .wb-variant-thumb[aria-pressed="true"] { border-color: var(--hd-green); }
 .wb-swatch-row { display: flex; gap: .6rem; justify-content: center; margin-top: .6rem; }
@@ -289,7 +318,7 @@
 .modal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 .wb-pick-tile span { display: block; }
 .wb-pick-tile .wb-pick-sub { font-size: .8rem; color: var(--hd-muted); }
-.wb-pick-tile .wb-pick-blank { display: block; width: 100%; height: 90px; border-radius: 8px; background: #e8e8e8; margin-bottom: .35rem; }
+.wb-pick-tile .wb-pick-blank { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #e8e8e8; margin-bottom: .35rem; }
 .wb-pick-tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hd-green); }
 /* Panel toggle (Bathroom Design, Dec 2026): a real on/off switch, green
    when on, grey when off. The checkbox itself is visually hidden; the
