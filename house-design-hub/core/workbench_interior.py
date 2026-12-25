@@ -2285,36 +2285,119 @@ WORKBENCH.update({
         "hero_second_button": ("Explore Cabinet Design Ideas", "#wb-ideas-title"),
         "hero_image": USER_CABINET_VANITY_WHITE2,
         "hero_alt": "The same bathroom vanity in white with a marble top",
-        "badges": ["Free to try", "No signup", "Your photo is only used for your design"],
+        # Badges (Dec 2026, standing rule): "Free to try" / "No signup"
+        # are gone from every section — only the photo-privacy line stays.
+        "badges": ["Your photo is only used for your design"],
         "panel_title": "Design your cabinets",
         "tool_switcher": TOOL_SWITCHER_ALL,
         "result_pill": "AI-Generated Result",
-        "tabs": None,
+        # Template / Custom tabs (Dec 2026, competitor pattern): Template
+        # holds the pickers; Custom holds Describe + prompt chips +
+        # Enhance Prompt. The shared MODEL/ratio/count selects render
+        # below the tabs (shared: True) so both tabs see them.
+        "tabs": [("template", "Template"), ("custom", "Custom")],
         "upload": {
             "label": "Upload a cabinet or room photo",
             "hint": "JPG, PNG or WebP.",
         },
+        # Describe box (Dec 2026): the shared "Describe the result"
+        # textarea moves INTO the Custom tab (prompt_tab) with the
+        # competitor's label and placeholder.
+        "prompt_field": {
+            "label": "Describe Your Cabinet Changes",
+            "hint": "",
+            "placeholder": "Choose a template below or describe the cabinet changes you want…",
+        },
+        "prompt_tab": "custom",
         "groups": [
-            {"id": "cabinet-type", "label": "Cabinet type",
-             "options": ["Kitchen Cabinets", "Bathroom Vanity", "Wardrobe", "Walk-in Closet", "Built-in Storage", "TV Unit"],
-             "default": "Kitchen Cabinets"},
-            {"id": "cabinet-style", "label": "Cabinet style", "options": list(STYLES), "default": "Modern"},
-            {"id": "door-style", "label": "Door style",
-             "options": ["No Preference", "Flat Panel", "Shaker", "Glass Front", "Louvred"],
-             "default": "No Preference"},
-            {"id": "cabinet-colour", "label": "Cabinet colour",
+            {"id": "cabinet-type", "label": "Space Type", "tab": "template",
+             "default": "Kitchen Cabinets",
+             "modal": {
+                 "id": "cabinet-type-modal", "title": "Choose Space Type",
+                 "pick": "option", "button_label": "Choose",
+                 "tiles": [
+                     {"label": "Kitchen Cabinets",
+                      "image": USER_CABINET_KITCHEN_MODERN,
+                      "alt": "Modern kitchen with beige flat-front cabinets"},
+                     {"label": "Bathroom Vanity",
+                      "image": USER_CABINET_VANITY_WHITE2,
+                      "alt": "White bathroom vanity with a marble top"},
+                     {"label": "Wardrobe",
+                      "image": USER_CABINET_CLOSET_BUILTIN,
+                      "alt": "Built-in white and wood wardrobes"},
+                     {"label": "Walk-in Closet",
+                      "image": USER_CABINET_CLOSET_WALKIN,
+                      "alt": "Walk-in closet with a centre island"},
+                     {"label": "Built-in Storage",
+                      "image": USER_CABINET_BUILTIN_FIREPLACE,
+                      "alt": "Built-in bookshelves around a fireplace"},
+                     # No TV-unit photo in the 22 — label-only tile, never
+                     # a wrong-room photo, never a grey blank.
+                     {"label": "TV Unit"},
+                 ],
+             }},
+            {"id": "cabinet-style", "label": "Design Style", "tab": "template",
+             "default": "Modern",
+             "modal": {
+                 "id": "cabinet-style-modal", "title": "Choose Design Style",
+                 "pick": "option", "button_label": "Choose",
+                 "tiles": [
+                     {"label": "Modern",
+                      "image": USER_CABINET_KITCHEN_RENOVATED,
+                      "alt": "Renovated kitchen with flat matte cabinets"},
+                     {"label": "Traditional",
+                      "image": USER_CABINET_KITCHEN_FARMHOUSE,
+                      "alt": "Farmhouse kitchen in white and natural wood"},
+                     {"label": "Minimalist",
+                      "image": USER_CABINET_CLOSET_WHITE_ISLAND,
+                      "alt": "All-white walk-in closet with a centre island"},
+                     {"label": "Scandinavian",
+                      "image": USER_CABINET_KITCHEN_CREAM_OAK,
+                      "alt": "Kitchen with cream uppers and oak lowers"},
+                     {"label": "Mid-Century",
+                      "image": USER_CABINET_VANITY_WOOD,
+                      "alt": "Bathroom vanity in natural wood"},
+                     # No industrial cabinet photo in the 22 — label-only.
+                     {"label": "Industrial"},
+                     {"label": "Coastal",
+                      "image": USER_CABINET_FIREPLACE_BUILTIN_LIT,
+                      "alt": "White built-ins around a lit fireplace"},
+                     # No Japandi cabinet photo in the 22 — label-only.
+                     {"label": "Japandi"},
+                 ],
+             }},
+            {"id": "cabinet-colour", "label": "Cabinet Color", "tab": "template",
              "options": ["White", "Black", "Grey", "Beige", "Natural Wood", "Custom"],
              "default": "White"},
+            # Additional Requirements (Dec 2026, competitor Template tab):
+            # a notes textarea, appended to the composed prompt by JS.
+            {"id": "cabinet-notes", "kind": "notes", "label": "Additional Requirements",
+             "tab": "template",
+             "placeholder": "e.g. Add floor-to-ceiling cabinets, extra drawers, open shelving, or gold cabinet handles."},
+            # Custom-tab prompt chips + Enhance Prompt (Dec 2026,
+            # competitor Custom tab). The chips insert their text into the
+            # Describe box; Enhance composes the current picks into it
+            # (local composition — no AI enhance service exists).
+            {"id": "cabinet-chips", "kind": "chips", "label": "Quick changes",
+             "tab": "custom",
+             "options": ["Change cabinet color", "Change cabinet door style",
+                         "Add more storage", "Overall cabinet style upgrade"],
+             "enhance_template": "{cabinet-type} in {cabinet-style} style, {door-style} doors, {cabinet-colour} colour, {material} finish"},
         ],
         "selects": [
-            {"id": "material", "label": "Material / finish",
-             "options": ["Laminate", "Solid wood", "Matte lacquer", "High gloss", "Glass", "Metal frame"]},
-            {"id": "ratio", "label": "Image ratio",
-             "options": ["16:9", "4:3", "1:1", "3:4", "9:16", "3:2", "Auto"]},
-            {"id": "count", "label": "Number of images", "options": ["1", "2", "3", "4"]},
+            {"id": "door-style", "label": "Door Style",
+             "options": ["No Preference", "Shaker", "Flat panel", "Raised panel", "Beadboard", "Glass-front", "Louvered"]},
+            {"id": "material", "label": "Material / Finish",
+             # Matte first: the competitor's panel shows Matte selected.
+             "options": ["Matte", "Natural Wood", "Painted Finish", "Glossy", "Textured"]},
+            {"id": "ratio", "label": "Image ratio", "shared": True,
+             # Auto first: the competitor's ratio picker shows Auto
+             # selected. 21:9, 9:21, 2:3 added to match its ratio grid.
+             "options": ["Auto", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "9:21", "2:3", "3:2"]},
+            {"id": "count", "label": "Number of images", "options": ["1", "2", "3", "4"], "shared": True},
             # Model sits at the panel bottom, above Generate — the tool has
             # one model only, Basic, free. No higher tier exists on this site.
-            {"id": "model", "label": "Model", "options": ["Basic"]},
+            {"id": "model", "label": "Model", "options": ["Basic"], "shared": True},
         ],
         "modal": None,
         "example_images": [
@@ -2326,8 +2409,9 @@ WORKBENCH.update({
             (USER_CABINET_VANITY_WOOD, "The same vanity in natural wood with silver knobs", "Wood vanity"),
         ],
         "prompt_template": (
-            "Design cabinets for this room in {cabinet-style} style. Keep the "
-            "existing walls, openings and room dimensions. Plan the storage "
+            "Design {cabinet-type} cabinets in {cabinet-style} style — "
+            "{door-style} doors, {cabinet-colour} colour, {material} finish. "
+            "Keep the existing walls, openings and room dimensions. Plan the storage "
             "— drawers, hanging space and shelves — not only the fronts."
         ),
         "photo_preset": ("interiors", "Furniture generator"),
@@ -2425,7 +2509,7 @@ WORKBENCH.update({
                 {"icon": "◐", "title": "Explore Different Cabinet Styles",
                  "body": "Modern, contemporary, minimalist, traditional, farmhouse, Scandinavian, industrial and rustic — try the styles on your own photo and see which one actually fits."},
                 {"icon": "▤", "title": "Choose Your Cabinet Door Style",
-                 "body": "Shaker, flat-panel, raised-panel, beadboard, glass-front or louvred — pick a door style, or leave it open and let the concept suggest one."},
+                 "body": "Shaker, Flat panel, Raised panel, Beadboard, Glass-front or Louvered — pick a door style, or leave it open and let the concept suggest one."},
                 {"icon": "●", "title": "Customize Cabinet Colors",
                  "body": "White, black, grey, beige and natural wood, or a colour of your own — compare them on the same photo before you commit to one."},
                 {"icon": "▦", "title": "Explore Cabinet Materials and Finishes",

@@ -62,6 +62,12 @@
         if (status) { status.hidden = false; status.textContent = 'That file is not an image. Please choose a JPG, PNG or WebP photo.'; }
         return;
       }
+      /* The strip and modal promise "Max 50MB" — enforce it here so the
+         claim is true (no server-side size limit is set). */
+      if (file.size > 50 * 1024 * 1024) {
+        if (status) { status.hidden = false; status.textContent = 'That file is over 50MB. Please choose a smaller photo.'; }
+        return;
+      }
       var reader = new FileReader();
       reader.onload = function (e) {
         if (target) { target.src = e.target.result; target.hidden = false; }
@@ -73,18 +79,30 @@
     });
   });
 
-  /* ---- Upload trigger: the visible button/box opens the picker ----
-     The native input alone did not reliably open the system picker, so
-     a click anywhere on the upload box (button included) calls
-     input.click() from a real user gesture. The change handler above
-     still does the preview; this one only shows the chosen file name. */
+  /* ---- Upload trigger: the strip opens the "Choose an Image" modal ----
+     Dec 2026 rebuild (competitor flow): clicking the strip opens the
+     modal, NOT the native picker directly — the modal's Choose File
+     buttons open the picker. Pages without the modal (no example
+     images) fall back to opening the picker straight from the strip.
+     The strip is keyboard-operable (role="button", tabindex="0").
+     NOTE on the old click failure: the strip handler below was never
+     the problem — studio-images.js disabled this input on load (see
+     that file), and a disabled file input ignores input.click(). */
   $all('[data-upload-box]').forEach(function (box) {
     var input = box.querySelector('[data-upload]');
     var name = box.querySelector('[data-upload-name]');
     if (!input) { return; }
+    var chooser = document.getElementById('choose-image-modal');
+    function openChooser() {
+      if (chooser && chooser.showModal) { chooser.showModal(); }
+      else { input.click(); }
+    }
     box.addEventListener('click', function (ev) {
       if (ev.target === input) { return; }
-      input.click();
+      openChooser();
+    });
+    box.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openChooser(); }
     });
     /* Drag-and-drop (Dec 2026, competitor parity): dropping a file on
        the box fills the hidden input and fires change, so the preview
@@ -100,7 +118,14 @@
       }
     });
     input.addEventListener('change', function () {
-      if (name) { name.textContent = (input.files && input.files[0]) ? input.files[0].name : 'No file chosen'; }
+      var file = input.files && input.files[0];
+      if (name) {
+        if (file) { name.textContent = file.name; name.hidden = false; }
+        else { name.hidden = true; }
+      }
+      /* A file picked from inside the modal closes it — the preview,
+         file-name and status updates run in the change handler above. */
+      if (file && chooser && chooser.open) { chooser.close(); }
     });
   });
 
@@ -145,7 +170,48 @@
   $all('[data-open-modal]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var dlg = document.getElementById(btn.getAttribute('data-open-modal'));
-      if (dlg && dlg.showModal) { dlg.showModal(); }
+      if (dlg && dlg.showModal) {
+        dlg.showModal();
+        /* "Choose an example image" lands on the Examples tab. */
+        var tab = btn.getAttribute('data-open-tab');
+        if (tab) {
+          var tabBtn = dlg.querySelector('[data-choose-tab="' + tab + '"]');
+          if (tabBtn) { tabBtn.click(); }
+        }
+      }
+    });
+  });
+  /* ---- "Choose an Image" modal: Choose File opens the native picker ----
+     Every [data-choose-file] button — the "Upload from your device" row
+     AND the two empty states (Recent Uploads / Your designs) — triggers
+     the page's hidden upload input. This site has no login and no
+     private accounts, so there is no sign-in text or Log in button
+     anywhere in the upload flow: Choose File is the replacement, in
+     the exact spot the competitor puts its Log in button. */
+  $all('[data-choose-file]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var input = document.querySelector('[data-upload]');
+      if (input) { input.click(); }
+    });
+  });
+  /* ---- "Choose an Image" modal tabs (Uploads / Designs / Examples) ---- */
+  $all('[data-choose-tab]').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var dlg = tab.closest('dialog');
+      if (!dlg) { return; }
+      var id = tab.getAttribute('data-choose-tab');
+      $all('[data-choose-tab]', dlg).forEach(function (t) {
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+      $all('[data-choose-panel]', dlg).forEach(function (p) {
+        p.hidden = p.getAttribute('data-choose-panel') !== id;
+      });
+      var foot = dlg.querySelector('[data-choose-foot]');
+      if (foot) {
+        foot.textContent = id === 'examples'
+          ? 'Pick one of these ready-to-use examples.'
+          : 'Choose a completed design to use as your input image.';
+      }
     });
   });
   $all('[data-close-modal]').forEach(function (btn) {
@@ -272,6 +338,9 @@
       if (thumb && sel) {
         var selImg = sel.querySelector('img');
         if (selImg) { thumb.src = selImg.src; thumb.alt = selImg.alt || ''; thumb.hidden = false; }
+        /* Label-only tile (Dec 2026): hide the row thumbnail instead
+           of leaving the previous tile's photo next to the new value. */
+        else { thumb.hidden = true; }
       }
       dlg.close();
     });
@@ -452,7 +521,7 @@
     /* Friendly aliases so templates can write {mode} instead of
        {design-mode}, {style} instead of {design-style}, and so on. */
     var aliases = { mode: ['design-mode', 'edit-mode'], style: ['design-style'],
-      type: ['cabinet-type', 'space-type'], color: ['cabinet-color'],
+      type: ['cabinet-type', 'space-type'], color: ['cabinet-color', 'cabinet-colour'],
       transition: ['transition-type'], duration: ['duration'],
       aspect: ['aspect', 'aspect-drone'], motion: ['drone-motion'] };
     Object.keys(aliases).forEach(function (key) {
@@ -496,6 +565,53 @@
     var notesField = form.querySelector('[data-prompt-notes]');
     if (notesField) { notesField.addEventListener('input', function () { setTimeout(update, 0); }); }
     update();
+  });
+
+  /* ---- Custom-tab prompt chips + Enhance Prompt (Dec 2026, cabinet
+     pattern): a chip appends its text as a new sentence to the
+     Describe box ([data-prompt-target]); Enhance composes the panel's
+     current picks into the box from the button's data-enhance-template.
+     Both are LOCAL composition from the panel's own picks — there is
+     no AI enhance service. Dispatching 'input' marks the box
+     user-edited, so the auto-composed prompt stops overwriting it. ---- */
+  function describeBox(form) { return form ? form.querySelector('[data-prompt-target]') : document.querySelector('[data-prompt-target]'); }
+  $all('[data-chip-text]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var form = btn.closest('form') || btn.closest('[data-tool-panel]');
+      var target = describeBox(form);
+      if (!target) { return; }
+      var text = btn.getAttribute('data-chip-text') || btn.textContent.trim();
+      var cur = target.value.trim();
+      target.value = cur ? cur.replace(/[.\s]+$/, '') + '. ' + text : text;
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+      target.focus();
+    });
+  });
+  $all('[data-enhance-prompt]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var form = btn.closest('form') || btn.closest('[data-tool-panel]');
+      var target = describeBox(form);
+      if (!target) { return; }
+      var values = collectPromptValues(form || document);
+      var template = btn.getAttribute('data-enhance-template') || '';
+      /* Resolve {placeholders} per comma segment; drop a segment whose
+         value is empty or "No Preference" (a non-choice must not read
+         as a choice). Segments without a placeholder are kept as-is. */
+      var detail = template.split(',').map(function (seg) {
+        var m = seg.match(/\{([a-z0-9_-]+)\}/i);
+        if (!m) { return seg.trim(); }
+        var val = values[m[1]];
+        if (!val || val === 'No Preference') { return ''; }
+        return seg.replace(/\{([a-z0-9_-]+)\}/gi, function (mm, key) {
+          return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : '';
+        }).trim();
+      }).filter(function (seg) { return !!seg; }).join(', ');
+      if (!detail) { return; }
+      var cur = target.value.trim();
+      target.value = cur ? cur.replace(/[.\s]+$/, '') + ' — ' + detail + '.' : detail.charAt(0).toUpperCase() + detail.slice(1) + '.';
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+      target.focus();
+    });
   });
 
   /* Control sync: an option button inside [data-sync-select="..."] also

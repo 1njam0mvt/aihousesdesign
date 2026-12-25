@@ -24,6 +24,41 @@
   </span>
 </p>
 {%- endmacro %}
+{# Panel-group dispatch (Dec 2026, cabinet pattern): a group renders as
+   pills (wb_group) unless it carries a modal (thumbnail row + Choose),
+   kind "notes" (a textarea appended to the prompt) or kind "chips"
+   (prompt-chip buttons + Enhance Prompt). Used by the tabbed branch and
+   the no-tabs branch alike, so a modal group works in tabs too. #}
+{% macro wb_panel_group(group) -%}
+{% if group.modal %}
+          <p class="panel-field"><span>{{ group.label }}</span>
+            <span class="wb-picker-row">{% set _dt = (group.modal.tiles|selectattr('label','equalto',group.default)|list)|first %}{% if _dt and _dt.image %}<img class="wb-picker-thumb" data-modal-thumb="{{ group.id }}" src="{{ url_for('static', filename=_dt.image) }}" alt="{{ _dt.alt|default(_dt.label) }}">{% endif %}<span class="wb-picker-value" data-modal-output="{{ group.id }}">{{ group.default }}</span>
+            <button type="button" class="btn" data-open-modal="{{ group.modal.id }}">{{ group.modal.button_label|default('Choose') }}</button></span>
+            <input type="hidden" data-prompt-key="{{ group.id }}" value="{{ group.default }}">
+          </p>
+{% elif group.kind == 'notes' %}
+          <p class="panel-field"><label for="wb-{{ group.id }}">{{ group.label }}{% if group.hint %} <span class="hint">{{ group.hint }}</span>{% endif %}</label>
+          <textarea id="wb-{{ group.id }}" name="{{ group.id }}" data-prompt-notes rows="3" maxlength="500" placeholder="{{ group.placeholder|default('') }}"></textarea></p>
+{% elif group.kind == 'chips' %}
+          <p class="panel-field"><span>{{ group.label }}</span>
+          <span class="wb-chips">
+            {% for opt in group.options %}<button type="button" class="btn wb-chip" data-chip-text="{{ opt }}">{{ opt }}</button>{% endfor %}
+          </span></p>
+          {% if group.enhance_template %}<p class="panel-field"><button type="button" class="btn" data-enhance-prompt data-enhance-template="{{ group.enhance_template }}">Enhance Prompt</button></p>{% endif %}
+{% else %}
+          {{ wb_group(group) }}
+{% endif %}
+{%- endmacro %}
+{# Describe textarea (Dec 2026, cabinet pattern): the shared prompt box.
+   Pages without prompt_field get the old hardcoded label/hint. A page
+   with prompt_tab renders this inside that tab's panel instead of the
+   shared area below the tabs. #}
+{% macro wb_prompt_field() -%}
+      <p class="panel-field">
+        <label for="wb-prompt">{% if workbench.prompt_field %}{{ workbench.prompt_field.label }}{% if workbench.prompt_field.hint %} <span class="hint">{{ workbench.prompt_field.hint }}</span>{% endif %}{% else %}Describe the result <span class="hint">Say what to keep first — the openings, the fixed furniture, the floor — then what to change.</span>{% endif %}</label>
+        <textarea id="wb-prompt" name="prompt" data-prompt-target required maxlength="1000" rows="4" cols="44" style="max-width:100%"{% if workbench.prompt_field and workbench.prompt_field.placeholder %} placeholder="{{ workbench.prompt_field.placeholder }}"{% endif %}>{{ photo_prompt }}</textarea>
+      </p>
+{%- endmacro %}
 {% macro wb_preview() -%}
 {# Preview column (v2): the before/after slider when the page has a true
    pair, otherwise the page's large preview photo. No range input under
@@ -134,11 +169,21 @@
       {% for tab in workbench.tabs %}{% set tab_id = tab[0] %}
       <div class="tab-panel" data-tab-panel="{{ tab_id }}"{% if not loop.first %} hidden{% endif %}>
             {% if loop.first %}
-            <p class="panel-field"><span class="upload-box" data-upload-box>
+            {# Upload strip (Dec 2026 rebuild, competitor pattern): a short
+               horizontal row, ~56px tall — pink icon square on the left,
+               bold text + formats beside it. The per-page label sits above
+               the strip. Clicking the strip opens the "Choose an Image"
+               modal (JS, data-upload-box); the modal's Choose File buttons
+               open the native picker. The strip also accepts a dropped
+               file. The file name shows under the bold text once chosen. #}
+            <p class="panel-field"><span class="upload-field-label">{{ workbench.upload.label }}</span>
+            <span class="upload-box" data-upload-box role="button" tabindex="0" aria-haspopup="dialog" aria-label="{{ workbench.upload.label }} — Choose an image">
               <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
-              <span class="upload-box-label">{{ workbench.upload.label }}</span>
-              <span class="hint">{{ workbench.upload.hint }}</span>
-              <span class="upload-name" data-upload-name>No file chosen</span>
+              <span class="upload-box-text">
+                <span class="upload-box-label">Click to upload or drag and drop</span>
+                <span class="hint">JPG, PNG or WebP • Max 50MB</span>
+                <span class="upload-name" data-upload-name hidden></span>
+              </span>
               <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
             </span></p>
             <p class="tool-status" data-upload-status hidden></p>
@@ -148,8 +193,9 @@
                renders for it). Same link as the other room pages. #}
             <p class="wb-floor-plan-link">Have a floor plan? <a href="{{ workbench.floor_plan_link.href }}">{{ workbench.floor_plan_link.label }}</a></p>
             {% endif %}
-            {% for group in workbench.groups if group.tab|default(first_tab) == first_tab %}{{ wb_group(group) }}{% endfor %}
-            {% for sel in workbench.selects|default([]) %}
+            {% for group in workbench.groups if group.tab|default(first_tab) == first_tab %}{{ wb_panel_group(group) }}{% endfor %}
+            {% if workbench.prompt_tab and workbench.prompt_tab == first_tab %}{{ wb_prompt_field() }}{% endif %}
+            {% for sel in workbench.selects|default([]) if not sel.shared %}
             <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
             <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
             {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
@@ -167,10 +213,11 @@
             <button type="button" class="btn" data-open-modal="{{ workbench.modal.id }}">{{ workbench.modal.button_label }}</button></p>
             {% endif %}
             {% if workbench.example_images %}
-            <p><button type="button" class="btn" data-open-modal="choose-image-modal">Choose an example image</button></p>
+            <p><button type="button" class="btn" data-open-modal="choose-image-modal" data-open-tab="examples">Choose an example image</button></p>
             {% endif %}
             {% else %}
-            {% for group in workbench.groups if group.tab|default('') == tab_id %}{{ wb_group(group) }}{% endfor %}
+            {% for group in workbench.groups if group.tab|default('') == tab_id %}{{ wb_panel_group(group) }}{% endfor %}
+            {% if workbench.prompt_tab and workbench.prompt_tab == tab_id %}{{ wb_prompt_field() }}{% endif %}
             {% if tab_id == 'edit' %}
             <p class="tool-status">Describe the change in the description box below the tabs — say what to keep first, then what to change.</p>
             {% endif %}
@@ -178,11 +225,14 @@
       </div>
       {% endfor %}
     {% else %}
-          <p class="panel-field"><span class="upload-box" data-upload-box>
+          <p class="panel-field"><span class="upload-field-label">{{ workbench.upload.label }}</span>
+          <span class="upload-box" data-upload-box role="button" tabindex="0" aria-haspopup="dialog" aria-label="{{ workbench.upload.label }} — Choose an image">
             <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
-            <span class="upload-box-label">{{ workbench.upload.label }}</span>
-            <span class="hint">{{ workbench.upload.hint }}</span>
-            <span class="upload-name" data-upload-name>No file chosen</span>
+            <span class="upload-box-text">
+              <span class="upload-box-label">Click to upload or drag and drop</span>
+              <span class="hint">JPG, PNG or WebP • Max 50MB</span>
+              <span class="upload-name" data-upload-name hidden></span>
+            </span>
             <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
           </span></p>
           <p class="tool-status" data-upload-status hidden></p>
@@ -217,23 +267,8 @@
           {% endif %}
           {% for group in workbench.groups %}
           {% if group.section %}<h3 class="wb-panel-section">{{ group.section }}</h3>{% endif %}
-          {% if group.modal %}
-          {# Picker row (Kitchen Design, Dec 2026): a group whose options
-             are picked in a modal (Lighting / Kitchen Elements) renders
-             as a current-value row + Choose button, not as pills. The
-             hidden input carries the value into the prompt via
-             [data-prompt-key] (tools-v1.js); the server already resolves
-             {lighting}/{elements} from the group defaults, so the
-             rendered prompt never shows a literal. Only groups that
-             carry "modal" render this. #}
-          <p class="panel-field"><span>{{ group.label }}</span>
-            <span class="wb-picker-row">{% set _dt = (group.modal.tiles|selectattr('label','equalto',group.default)|list)|first %}{% if _dt and _dt.image %}<img class="wb-picker-thumb" data-modal-thumb="{{ group.id }}" src="{{ url_for('static', filename=_dt.image) }}" alt="{{ _dt.alt|default(_dt.label) }}">{% endif %}<span class="wb-picker-value" data-modal-output="{{ group.id }}">{{ group.default }}</span>
-            <button type="button" class="btn" data-open-modal="{{ group.modal.id }}">{{ group.modal.button_label|default('Choose') }}</button></span>
-            <input type="hidden" data-prompt-key="{{ group.id }}" value="{{ group.default }}">
-          </p>
-          {% else %}
-          {{ wb_group(group) }}
-          {% endif %}
+          {# Picker row / notes / chips / pills — see wb_panel_group. #}
+          {{ wb_panel_group(group) }}
           {% endfor %}
           {% if workbench.toggles %}
           {# Panel toggle (Bathroom Design, Dec 2026): a real on/off
@@ -285,14 +320,23 @@
           <button type="button" class="btn" data-open-modal="{{ workbench.modal.id }}">{{ workbench.modal.button_label }}</button></p>
           {% endif %}
           {% if workbench.example_images %}
-          <p><button type="button" class="btn" data-open-modal="choose-image-modal">Choose an example image</button></p>
+          <p><button type="button" class="btn" data-open-modal="choose-image-modal" data-open-tab="examples">Choose an example image</button></p>
           {% endif %}
     {% endif %}
+    {% if workbench.tabs %}
+    {# Shared selects (Dec 2026, cabinet pattern): selects marked
+       shared render once here, below the tab panels, so every tab sees
+       them — no duplicate IDs, no stale-value bug. #}
+    {% for sel in workbench.selects|default([]) if sel.shared %}
+      <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
+      <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
+      {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
+    {% endfor %}
+    {% endif %}
     {% if workbench.photo_preset %}
-      <p class="panel-field">
-        <label for="wb-prompt">Describe the result <span class="hint">Say what to keep first — the openings, the fixed furniture, the floor — then what to change.</span></label>
-        <textarea id="wb-prompt" name="prompt" data-prompt-target required maxlength="1000" rows="4" cols="44" style="max-width:100%">{{ photo_prompt }}</textarea>
-      </p>
+    {% if not workbench.prompt_tab %}
+{{ wb_prompt_field() }}
+    {% endif %}
       <div class="wb-submit">
         <p>
           <button type="submit" class="btn primary">Generate concept</button>
@@ -322,15 +366,66 @@
     </dialog>
     {% endif %}
     {% if workbench.example_images %}
-    <dialog class="tool-modal" id="choose-image-modal" aria-labelledby="choose-image-title">
-      <h2 id="choose-image-title">Choose an example image</h2>
-      <p>Example photos. Pick one to see the panel layout, or upload your own photo instead.</p>
-      <div class="modal-grid">
-        {% for src, alt, label in workbench.example_images %}
-        <button type="button" data-pick-image="{{ url_for('static', filename=src) }}" data-pick-alt="{{ alt }}"><img src="{{ url_for('static', filename=src) }}" alt="">{{ label }}</button>
-        {% endfor %}
+    {# "Choose an Image" modal (Dec 2026, competitor pattern): the upload
+       strip opens this modal instead of the native picker. Uploads tab:
+       "Upload from your device" row with Choose File, then Recent
+       Uploads. Designs tab: "Your designs". Examples tab: the page's
+       real example photos as cards. The competitor gates Recent Uploads
+       and Your designs behind sign-in ("Sign in to view…" + Log in
+       button) — this site has no login and no private accounts, so
+       those spots carry a Choose File button instead: same spot, same
+       action as the row above, opens the native picker directly. No
+       sign-in text and no Log in button anywhere in the upload flow.
+       Closes on the X or on a click outside (tools-v1.js, like every
+       other tool-modal). #}
+    <dialog class="tool-modal wb-choose-image" id="choose-image-modal" aria-labelledby="choose-image-title">
+      <div class="wb-modal-head">
+        <div>
+          <h2 id="choose-image-title">Choose an Image</h2>
+          <p class="wb-modal-sub">Select an image from your design history.</p>
+        </div>
+        <button type="button" class="wb-modal-x" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
-      <button type="button" class="btn modal-close" data-close-modal>Cancel</button>
+      <div class="wb-modal-tabs" role="tablist" aria-label="Image source">
+        <button type="button" class="wb-modal-tab" data-choose-tab="uploads" aria-selected="true" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Uploads</button>
+        <button type="button" class="wb-modal-tab" data-choose-tab="designs" aria-selected="false" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Designs</button>
+        <button type="button" class="wb-modal-tab" data-choose-tab="examples" aria-selected="false" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Examples</button>
+      </div>
+      <div class="wb-modal-panel" data-choose-panel="uploads">
+        <div class="wb-upload-row">
+          <span class="wb-upload-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg></span>
+          <span class="wb-upload-row-text"><strong>Upload from your device</strong><span class="hint">JPG, PNG or WebP • Max 50MB</span></span>
+          <button type="button" class="btn wb-choose-file" data-choose-file>Choose File</button>
+        </div>
+        <h3 class="wb-modal-section">Recent Uploads</h3>
+        <div class="wb-modal-empty">
+          <span class="wb-modal-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+          <p class="wb-modal-empty-title">No uploads yet</p>
+          <p class="hint">Upload a photo from your device to use it here.</p>
+          <button type="button" class="btn wb-choose-file" data-choose-file>Choose File</button>
+        </div>
+      </div>
+      <div class="wb-modal-panel" data-choose-panel="designs" hidden>
+        <h3 class="wb-modal-section">Your designs</h3>
+        <div class="wb-modal-empty">
+          <span class="wb-modal-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+          <p class="wb-modal-empty-title">No designs yet</p>
+          <p class="hint">Generate a design first, then choose it here as your input image.</p>
+          <button type="button" class="btn wb-choose-file" data-choose-file>Choose File</button>
+        </div>
+      </div>
+      <div class="wb-modal-panel" data-choose-panel="examples" hidden>
+        <div class="wb-examples-head">
+          <h3 class="wb-modal-section">Example images</h3>
+          <span class="hint">{{ workbench.example_images|length }} examples</span>
+        </div>
+        <div class="modal-grid cols-4">
+          {% for src, alt, label in workbench.example_images %}
+          <button type="button" class="wb-pick-tile" data-pick-image="{{ url_for('static', filename=src) }}" data-pick-alt="{{ alt }}"><img src="{{ url_for('static', filename=src) }}" alt="" loading="lazy"><span>{{ label }}</span><span class="wb-pick-sub">{{ src.rsplit('.', 1)[-1]|upper }}</span></button>
+          {% endfor %}
+        </div>
+      </div>
+      <p class="wb-modal-foot"><span class="wb-foot-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span data-choose-foot>Choose a completed design to use as your input image.</span></p>
     </dialog>
     {% endif %}
     {% for group in workbench.groups if group.modal %}
@@ -343,7 +438,7 @@
       <h2 id="{{ group.modal.id }}-title">{{ group.modal.title }}</h2>
       <div class="modal-grid cols-4">
         {% for tile in group.modal.tiles %}
-        <button type="button" class="wb-pick-tile" data-pick-{{ group.modal.pick }}="{{ tile.label }}" data-value="{{ tile.label }}" aria-pressed="{{ 'true' if tile.label == group.default else 'false' }}">{% if tile.image %}<img src="{{ url_for('static', filename=tile.image) }}" alt="{{ tile.alt|default(tile.label) }}" loading="lazy">{% else %}<span class="wb-pick-blank" aria-hidden="true"></span>{% endif %}<span>{{ tile.label }}</span>{% if tile.subtitle %}<span class="wb-pick-sub">{{ tile.subtitle }}</span>{% endif %}</button>
+        <button type="button" class="wb-pick-tile" data-pick-{{ group.modal.pick }}="{{ tile.label }}" data-value="{{ tile.label }}" aria-pressed="{{ 'true' if tile.label == group.default else 'false' }}">{% if tile.image %}<img src="{{ url_for('static', filename=tile.image) }}" alt="{{ tile.alt|default(tile.label) }}" loading="lazy">{% endif %}<span>{{ tile.label }}</span>{% if tile.subtitle %}<span class="wb-pick-sub">{{ tile.subtitle }}</span>{% endif %}</button>
         {% endfor %}
       </div>
       <p><button type="button" class="btn" data-close-modal>Cancel</button>

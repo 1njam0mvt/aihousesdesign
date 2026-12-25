@@ -50,23 +50,37 @@
 .panel-field { margin: 0 0 1rem; }
 .panel-field > span, .panel-field > label { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--hd-ink); }
 .panel-field .hint { font-weight: 400; font-size: .88rem; color: var(--hd-muted); }
-.opt-grid { display: flex; flex-wrap: wrap; gap: .45rem; }
+/* Dec 2026 pop-up gap rule (owner): the option pills in every group sit
+   a little apart, like the competitor's (~4-8px both ways: Design Mode
+   tiles ~8px, Material pills ~4-5px) — the old live CSS had no gap rule
+   at all, so the pill rows nearly touched (vertical gap ~2px in the
+   owner's Room Type screenshot). gap here sets BOTH the column gap and
+   the row gap; small gap only, pill sizes unchanged. Shared rule, so
+   every option group on every tool page gets it, pills and tiles alike. */
+.opt-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
 .opt-btn { border: 1px solid var(--hd-line); background: #fff; color: var(--hd-ink); border-radius: 999px;
   padding: .42rem .8rem; font-size: .92rem; cursor: pointer; }
 .opt-btn[aria-pressed="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
 .opt-btn:hover { border-color: var(--hd-green); }
+/* Dec 2026 cabinet pattern — Custom-tab prompt chips: small pills that
+   insert their text into the Describe box (tools-v1.js), plus the
+   Enhance Prompt button below them. */
+.wb-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.wb-chip { border-radius: 999px; padding: .42rem .8rem; font-size: .92rem; }
 .panel-field select, .panel-field input[type="text"], .panel-field textarea {
   width: 100%; padding: .55rem .65rem; border: 1px solid var(--hd-line); border-radius: 9px; font: inherit; color: var(--hd-ink); background: #fff; }
 .panel-field textarea { min-height: 5.5rem; resize: vertical; }
-.tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
-/* Dec 2026 clean-image swap: the Design/Edit tabs are two side-by-side
-   cards (title + subtitle), like the competitor workbench — green when
-   selected, in our theme. .tab-sub is the second line ("Transform your
-   space" / "Make specific changes"). */
-.tab-btn { flex: 1; text-align: left; border: 1px solid var(--hd-line); background: #fff; color: var(--hd-ink); border-radius: 10px;
+/* Dec 2026 boxed panel (owner, 2026-12-26 01:05 IST): the tabs are a
+   segmented control inside the panel card — a grey container holding
+   both tabs, active tab green (brand). The old side-by-side bordered
+   cards read as separate boxes; the segmented pair reads as one
+   control. .tab-sub is the second line ("Transform your space" /
+   "Make specific changes") where a tab carries one. */
+.tabs { display: flex; gap: .25rem; margin-bottom: 1rem; background: #f1f1f1; padding: .25rem; border-radius: 12px; }
+.tab-btn { flex: 1; text-align: left; border: none; background: transparent; color: var(--hd-ink); border-radius: 9px;
   padding: .6rem .75rem; font-weight: 700; cursor: pointer; }
 .tab-btn .tab-sub { display: block; font-size: .82rem; font-weight: 400; color: var(--hd-muted); margin-top: .1rem; }
-.tab-btn[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
+.tab-btn[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .tab-btn[aria-selected="true"] .tab-sub { color: rgba(255,255,255,.85); }
 .tab-panel[hidden] { display: none; }
 .tool-status { background: var(--hd-warm); border: 1px solid var(--hd-line); border-radius: 10px;
@@ -74,24 +88,68 @@
 .tool-status strong { color: var(--hd-green-dark); }
 .preview-box { border: 1px dashed var(--hd-dash); border-radius: 16px; padding: .75rem; background: #fff; margin: 0; }
 
-/* Dec 2026 upload fix: the native file input alone did not reliably open
-   the picker for the owner, so the upload is now a visible dashed box with
-   a real button. Clicking anywhere on the box opens the picker via JS;
-   the input itself is visually hidden (never display:none, so the
-   programmatic click still counts as a user gesture).
-   Dec 2026 drop-zone redesign (owner: the competitor's upload box is a
-   big optimised drop zone, ours looked small): large padded zone with an
-   icon, big bold label, formats hint — no small black button. The whole
-   box is the trigger (JS, data-upload-box) and it also accepts a dropped
-   file (JS drop handler, .dragging state). */
-.upload-box { display: block; border: 2px dashed var(--hd-dash); border-radius: 16px; padding: 1.6rem 1rem 1.4rem; background: var(--hd-cream); cursor: pointer; text-align: center; min-height: 150px; }
+/* Dec 2026 upload rebuild (owner, from the competitor screenshots): the
+   strip is a short horizontal row, ~56px tall at a ~320px panel (the old
+   centred box was ~196px tall, 4:3) — pink icon square on the LEFT, bold
+   text + formats beside it, per-page label above the strip. Clicking the
+   strip opens the "Choose an Image" modal (JS, data-upload-box); the
+   modal's Choose File buttons open the native picker. The strip also
+   accepts a dropped file (JS drop handler, .dragging state). The native
+   input itself is visually hidden (never display:none, so the
+   programmatic click still counts as a user gesture). */
+.upload-field-label { display: block; font-weight: 700; margin-bottom: .45rem; }
+.upload-box { display: flex; align-items: center; gap: .7rem; border: 2px dashed var(--hd-dash); border-radius: 12px; padding: .55rem .8rem; background: var(--hd-cream); cursor: pointer; text-align: left; min-height: 56px; }
 .upload-box:hover, .upload-box.dragging { border-color: var(--hd-green); background: #fff; }
-.upload-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: rgba(217,45,32,.08); color: #d92d20; margin-bottom: .7rem; }
-.upload-icon svg { width: 28px; height: 28px; }
-.upload-box-label { display: block; font-weight: 700; font-size: 1.05rem; margin-bottom: .35rem; }
-.upload-box .hint { display: block; color: var(--hd-muted); font-size: .92rem; }
-.upload-name { display: block; margin-top: .5rem; font-size: .85rem; color: var(--hd-muted); }
+.upload-box:focus-visible { outline: 2px solid var(--hd-green); outline-offset: 2px; }
+.upload-icon { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: rgba(217,45,32,.08); color: #d92d20; }
+.upload-icon svg { width: 22px; height: 22px; }
+.upload-box-text { flex: 1 1 auto; min-width: 0; }
+.upload-box-label { display: block; font-weight: 700; font-size: .98rem; }
+.upload-box .hint { display: block; color: var(--hd-muted); font-size: .88rem; }
+.upload-name { display: block; margin-top: .15rem; font-size: .85rem; font-weight: 600; color: var(--hd-green-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upload-name[hidden], .wb-modal-panel[hidden] { display: none; }
 .upload-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+/* "Choose an Image" modal (Dec 2026, competitor pattern): title +
+   subtitle, red-circle X, three tabs, upload row, empty states, example
+   grid, footer note. The competitor gates Recent Uploads / Your designs
+   behind sign-in — this site has no login and no private accounts, so
+   those spots carry a Choose File button instead (same spot, same
+   action as the row above); there is no sign-in text or Log in button
+   anywhere in the upload flow. */
+.wb-choose-image { max-width: 680px; }
+.wb-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.wb-modal-head h2 { margin: 0; }
+.wb-modal-sub { color: var(--hd-muted); margin: .25rem 0 0; }
+.wb-modal-x { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #d92d20; background: #fff; color: #d92d20; cursor: pointer; padding: 0; }
+.wb-modal-x svg { width: 16px; height: 16px; }
+.wb-modal-x:hover { background: rgba(217,45,32,.08); }
+/* Dec 2026 pop-up gap rule (owner): the option tabs in a pop-up sit a
+   little apart, like the competitor's — the three tab buttons touched
+   edge to edge before. Small gap only; tab sizes unchanged. */
+.wb-modal-tabs { display: flex; gap: .5rem; border-bottom: 1px solid var(--hd-line); margin-top: 1rem; }
+.wb-modal-tab { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--hd-muted); font-weight: 600; padding: .65rem .25rem; cursor: pointer; margin-bottom: -1px; }
+.wb-modal-tab svg { width: 16px; height: 16px; }
+.wb-modal-tab[aria-selected="true"] { color: #d92d20; border-bottom-color: #d92d20; }
+.wb-modal-panel { padding-top: 1rem; }
+.wb-upload-row { display: flex; align-items: center; gap: .8rem; border: 1px solid var(--hd-line); border-radius: 12px; padding: .8rem .9rem; background: #fff; }
+.wb-upload-row-icon { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--hd-line); color: #d92d20; }
+.wb-upload-row-icon svg { width: 20px; height: 20px; }
+.wb-upload-row-text { flex: 1 1 auto; min-width: 0; }
+.wb-upload-row-text strong { display: block; }
+.wb-upload-row-text .hint { display: block; color: var(--hd-muted); font-size: .88rem; }
+.btn.wb-choose-file { flex: 0 0 auto; border: 1.5px solid #d92d20; color: #d92d20; background: #fff; border-radius: 999px; padding: .45rem 1.1rem; font-weight: 700; cursor: pointer; }
+.btn.wb-choose-file:hover { background: rgba(217,45,32,.08); }
+.wb-modal-section { font-size: 1rem; font-weight: 700; margin: 1.1rem 0 .6rem; }
+.wb-examples-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.1rem 0 .6rem; }
+.wb-examples-head .wb-modal-section { margin: 0; }
+.wb-modal-empty { text-align: center; padding: 1.6rem 1rem 1.2rem; }
+.wb-modal-empty-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--hd-line); color: var(--hd-muted); margin-bottom: .8rem; }
+.wb-modal-empty-icon svg { width: 28px; height: 28px; }
+.wb-modal-empty-title { font-weight: 700; margin: 0 0 .25rem; }
+.wb-modal-empty .hint { margin: 0 0 1rem; color: var(--hd-muted); }
+.wb-modal-foot { display: flex; align-items: center; gap: .45rem; border-top: 1px solid var(--hd-line); margin: 1.1rem 0 0; padding-top: .8rem; color: var(--hd-muted); font-size: .9rem; }
+.wb-modal-foot .wb-foot-icon { display: inline-flex; color: #d92d20; }
+.wb-modal-foot .wb-foot-icon svg { width: 16px; height: 16px; }
 /* Dec 2026 preview-fit fix — the preview-box image must never show a
    black background: the old #1A1A1A showed as letterbox bars above and
    below the photo whenever the frame was taller than the image (e.g. the
@@ -99,7 +157,7 @@
    no background shows at all. */
 .preview-box img, .preview-box canvas, .preview-box video { width: 100%; height: auto; border-radius: 10px; display: block; background: #fff; transition: opacity .5s ease; }
 .preview-box figcaption { font-size: .85rem; color: var(--hd-muted); margin-top: .45rem; }
-.qa-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+.qa-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 
 /* Before / after drag slider — SMOOTH transitions.
    The reveal eases (0.5s, ease-out cubic) when the position changes via the
@@ -244,7 +302,12 @@
 .tool-modal { border: none; border-radius: 16px; padding: 1.25rem; max-width: 640px; width: calc(100vw - 2rem); }
 .tool-modal::backdrop { background: rgba(0,0,0,.55); }
 .tool-modal h2 { margin-top: 0; color: var(--hd-ink); }
-.modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
+/* Dec 2026 pop-up gap rule (owner): the option tiles inside every
+   Choose modal sit a little apart, like the competitor's (~14px between
+   cards, measured from its Examples grid) — the old .6rem gap read as
+   stuck together against the pale tile borders. Small gap only; tile
+   sizes unchanged. Shared rule, so every pop-up on the site gets it. */
+.modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1rem 0; }
 .modal-grid button { border: 1px solid var(--hd-line); border-radius: 10px; background: #fff;
   padding: .6rem .4rem; cursor: pointer; font-size: .92rem; color: var(--hd-ink); }
 .modal-grid button:hover, .modal-grid button[aria-pressed="true"] { border-color: var(--hd-green); background: var(--hd-warm); }
@@ -268,9 +331,12 @@
 .wb-head .lead { max-width: none; }
 .wb-head .badge-row { justify-content: center; }
 .wb-grid { display: grid; gap: 1.25rem; }
-/* Dec 2026 look pass — the vertical divider between the controls panel
-   and the preview (the competitor's workbench has no outer box, only a
-   thin divider beside its left column). Desktop only; stacked below. */
+/* Dec 2026 boxed panel (owner, 2026-12-26 01:05 IST): the tool panel is
+   a contained card — the competitor's features sit INSIDE a box, so the
+   whole tool area reads as one section. This SUPERSEDES the Dec 2026
+   look-pass rule (thin divider beside the left column, no outer box):
+   the panel now has a full border, radius and padding at every width
+   (see .wb-controls below). Desktop only for the scroller; stacked below. */
 /* Dec 2026 preview-fit fix — THE core fix, per the owner's diagnosis:
    the two columns must size INDEPENDENTLY. The old grid stretched both
    columns to equal height (default align-items: stretch), so the preview
@@ -284,7 +350,7 @@
    the sections below the workbench. Mobile (<900px) is untouched — the
    panel stacks above the preview and flows naturally, no scroller. */
 @media (min-width: 900px) { .wb-grid { grid-template-columns: 320px minmax(0, 1fr); gap: 1.75rem; align-items: start; }
-  .wb-controls { border-right: 1px solid var(--hd-line); padding-right: 1.25rem;
+  .wb-controls {
     max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; } }
 /* Dec 2026 — panel scrollbar (owner's instruction, 2026-12-25 23:46 IST):
    the workbench panel's vertical scrollbar stays COMPLETELY HIDDEN until
@@ -299,14 +365,14 @@
 .wb-controls.wb-scrolling::-webkit-scrollbar { width: 6px; }
 .wb-controls.wb-scrolling::-webkit-scrollbar-thumb { background: #d9d9d9; border-radius: 3px; }
 .wb-controls.wb-scrolling::-webkit-scrollbar-track { background: transparent; }
-.wb-controls { display: flex; flex-direction: column; min-width: 0; }
+.wb-controls { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--hd-line); border-radius: 16px; background: #fff; padding: 1.25rem; }
 .wb-controls > h2 { font-family: var(--hd-sans); font-size: 1.45rem; font-weight: 800 !important; margin-top: 0; }
 .wb-controls form, .wb-controls .wb-noform { display: flex; flex-direction: column; min-height: 0; }
 .wb-submit { margin-top: auto; padding-top: 1rem; }
 .wb-submit p { margin-bottom: .6rem; }
 .wb-submit p:last-child { margin-bottom: 0; }
 .wb-preview-col { display: flex; flex-direction: column; min-width: 0; }
-.wb-preview-tabs { display: flex; gap: .4rem; justify-content: center; margin-bottom: .75rem; }
+.wb-preview-tabs { display: flex; gap: .5rem; justify-content: center; margin-bottom: .75rem; }
 .wb-preview-tab { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink);
   border-radius: 999px; padding: .4rem 1.1rem; font-weight: 600; cursor: pointer; font-size: .92rem; }
 .wb-preview-tab[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
@@ -375,7 +441,7 @@
    panel, the vaulted-room variant strip + swatch row, and the
    reference-image upload box. Green/white/black only — the gold pill
    is the one accent from the target screenshot. */
-.opt-grid.opt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
+.opt-grid.opt-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
 .opt-btn.wb-color-tile { display: block; padding: 0; border-radius: 12px; overflow: hidden; text-align: left; }
 .opt-btn.wb-color-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; background: #fff; }
 .opt-btn.wb-color-tile span { display: block; padding: .35rem .5rem; font-weight: 600; font-size: .85rem; }
@@ -407,7 +473,6 @@
 .modal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 .wb-pick-tile span { display: block; }
 .wb-pick-tile .wb-pick-sub { font-size: .8rem; color: var(--hd-muted); }
-.wb-pick-tile .wb-pick-blank { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #e8e8e8; margin-bottom: .35rem; }
 .wb-pick-tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hd-green); }
 /* Panel toggle (Bathroom Design, Dec 2026): a real on/off switch, green
    when on, grey when off. The checkbox itself is visually hidden; the
