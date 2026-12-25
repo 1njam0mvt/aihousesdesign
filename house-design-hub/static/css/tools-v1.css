@@ -554,7 +554,7 @@
    sub-paragraph under the H2: the entries carry no lead copy and no
    new words may be added. */
 .tool-section.tool-section-alt[aria-labelledby="wb-cap-title"] { background: #F8FAFC; padding: clamp(1.5rem, 4vw, 2.5rem) 16px; }
-#wb-cap-title { text-align: center; font-family: var(--hd-sans); font-size: clamp(2.25rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; color: var(--hd-ink); margin-bottom: 1rem; }
+#wb-cap-title { text-align: center; font-family: var(--hd-sans); font-size: clamp(2.25rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; color: #d92d20; background: #FDE8EC; width: fit-content; margin: 0 auto 1rem; padding: 0.4rem 1.5rem; border-radius: 999px; }
 @media (max-width: 699px) { .cap-row, .cap-row-flip { flex-direction: column; align-items: stretch; gap: 1.5rem; margin: 2.5rem 0; } }
 /* Capabilities rows, "media" layout (competitor pattern, 26 Dec 2026
    screenshots image-6f58c9b5.png / image-db0528e5.png): opt-in per
@@ -577,7 +577,7 @@
    stroke under it (160px, owner 26 Dec), then row 1 — NO gap above
    the H2, tiny gap H2 to row 1. Mobile stacks text above the image. */
 .tool-section.tool-section-alt.cap-rows-media[aria-labelledby="wb-cap-title"] { background: #fff; padding: 0.25rem 16px clamp(1.5rem, 4vw, 2.5rem); margin-top: -1rem; } /* Top padding ~0 + pull-up, owner 26 Dec: NO gap above the master heading; bottom kept for the below-gap. */
-.tool-section.tool-section-alt.cap-rows-media #wb-cap-title { font-size: 2.5rem; margin-top: 0; margin-bottom: 0.25rem; color: var(--hd-ink); } /* H2 40px, back to BLACK per owner 26 Dec (red reverted — he did not like the red live); margins stay tight: NO gap above, tiny gap below. */
+.tool-section.tool-section-alt.cap-rows-media #wb-cap-title { font-size: 2.5rem; margin-top: 0; margin-bottom: 0.25rem; color: #d92d20; background: #FDE8EC; width: fit-content; margin-left: auto; margin-right: auto; padding: 0.4rem 1.5rem; border-radius: 999px; } /* Red heading kept per owner 26 Dec + pale pink pill behind it (same #FDE8EC as the icon chips), hugging the text and centred — applies to every section, not just the two examples. */
 .cap-rows-media .cap-row { gap: 3.75rem; margin: 3rem 0; } /* Row gap reduced 26 Dec 2026 per owner: 5rem (80px) -> 3rem (48px) between the images. Column gap unchanged. */
 .cap-rows-media .cap-row:first-of-type { margin-top: 0.25rem; } /* First row hugs the heading, owner 26 Dec: very little gap between the master heading and the rows. */
 .cap-rows-media .cap-row-copy { text-align: left; }
