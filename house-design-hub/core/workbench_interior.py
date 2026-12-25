@@ -948,27 +948,35 @@ WORKBENCH = {
                 ("Shows a result in seconds",
                  "You get a furnished concept to compare against your photo, so you can decide what to buy or change before spending anything."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
             # One real interior photo per row (Dec 2026, alternating
             # image+text rows): row 1 the room-scan overlay — the reading
-            # itself; row 2 the furnished mid-century living room — a style
-            # matched through; row 3 the soft-cream furnished room — the
-            # finished result. Row 2 reuses the hero/slider image and row 3
-            # the old row-1 image; every row now has an image beside its
-            # text (the old image/image_after pair left row 3 centred with
-            # no image). Full image, natural aspect.
+            # itself; row 2 the plant-filled living room — one palette,
+            # textiles and furnishings in a single direction; row 3 the
+            # white-cupboard kitchen — a furnished result to compare
+            # against the photo. NO row image is the page hero or a
+            # main-slider image: the furnished mid-century room was both,
+            # so row 2 was swapped (26 Dec 2026), and the soft-cream room
+            # was swapped too — it is near-square (1.00) and dominated the
+            # section, while the other rows are wide. Rows 2 and 3 also
+            # appear as small example tiles below the workbench — flagged
+            # in the batch report. Full image, natural aspect.
             "images": [
                 (USER_ROOM_SCAN,
                  "Living room with a room-scan overlay showing measurements, light levels and furniture dimensions",
-                 "The tool reads the room first — shape, light, furniture and measurements — before suggesting a design."),
-                (USER_INTERIOR_AFTER,
-                 "The same living room furnished in mid-century modern with tan leather sofas, a teal armchair and a sputnik chandelier",
-                 "Pick a style and the palette, materials and furniture follow it."),
-                (USER_INTERIOR_CREAM,
-                 "Furnished living room in soft cream with a white sofa and panelled wall",
-                 "A furnished concept to compare against your photo."),
+                 ""),
+                ("img/tools/interior-living-room-plants.jpg",
+                 "Living room with a sofa and plants",
+                 ""),
+                ("img/tools/interior-kitchen-white-cupboards.jpg",
+                 "Spacious kitchen with white cupboards",
+                 ""),
             ],
             "bullets": [
-                ["The shape of the room and the light",
+                ["the shape of the room, the light",
                  "Doors, windows, built-in storage",
                  "Before suggesting anything"],
                 ["Pick a style",
@@ -1099,6 +1107,43 @@ WORKBENCH = {
                 ("A brief you can hand over",
                  "The concept, the room type and the style become the brief for the interior designer, the cabinet tool or a professional."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real room photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the white-sofa open-plan room —
+            # seating, storage and walkways in view; row 2 the elegant
+            # grey-sofa room — one palette, one set of materials, one
+            # style. NO row image is the page hero: the empty living
+            # room is the hero. Row 3 has NO image: the only other
+            # images in this entry are portrait (0.67) kitchen and
+            # living-room photos, so no distinct fitting wide image
+            # exists for it — the row renders text-only and this is
+            # reported honestly. Both row images also appear elsewhere
+            # on the page (row 1 is the hero-section image, row 2 an
+            # explore card) — flagged in the batch report. Full image,
+            # natural aspect.
+            "images": [
+                ("img/tools/interior-living-room-white-couch.jpg",
+                 "Living room with a white sofa",
+                 ""),
+                ("img/tools/interior-living-room-neutral.jpg",
+                 "Elegant living room with a grey sofa, chandelier and tall windows",
+                 ""),
+            ],
+            "bullets": [
+                ["See where the seating, storage and walkways go",
+                 "so furniture is bought to fit the room",
+                 "not the other way round"],
+                ["One palette, one set of materials and one style",
+                 "so the room reads as a whole",
+                 "instead of a collection of buys"],
+                ["The concept, the room type and the style",
+                 "become the brief",
+                 "for the interior designer, the cabinet tool or a professional"],
+            ],
+            "icons": ["scan", "palette", "sparkle"],
         },
         "why": {
             "title": "Why start with a concept",
@@ -1260,6 +1305,45 @@ WORKBENCH = {
                 ("Keeps the working triangle in view",
                  "Sink, hob and fridge stay within easy reach, with clear space to open drawers and the dishwasher."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real kitchen photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the white kitchen with a marble
+            # island and gold handles — the island layout, judged against
+            # the room's actual walls and window; row 2 the light-wood
+            # cabinetry close-up — the cabinet fronts and finish themselves;
+            # row 3 the white-and-grey U-shaped kitchen — sink, gas range,
+            # fridge and dishwasher all in one frame, the working triangle.
+            # NO row image is the page hero or a main-slider image: the
+            # old-oak / renovated-white pair is the slider. All three rows
+            # also appear as small tiles elsewhere on the page (rows 1 and
+            # 3 in the gallery, row 2 in the Kitchen Elements modal) —
+            # flagged in the batch report. Full image, natural aspect.
+            "images": [
+                (USER_KITCHEN_WHITE_GOLD,
+                 "White kitchen with a marble island, gold handles and double ovens",
+                 ""),
+                (USER_KITCHEN_ELEMENT_CABINETRY,
+                 "Light wood kitchen cabinets with a marble backsplash",
+                 ""),
+                (USER_KITCHEN_WHITE_GREY,
+                 "White and grey U-shaped kitchen with a stainless fridge and a gas range",
+                 ""),
+            ],
+            "bullets": [
+                ["A straight run, an L-shape or an island",
+                 "judged against your actual walls, window and door",
+                 "not a generic plan"],
+                ["Compare colours and materials on the same kitchen",
+                 "before ordering anything",
+                 "from a showroom or carpenter"],
+                ["Sink, hob and fridge stay within easy reach",
+                 "with clear space to open drawers",
+                 "and the dishwasher"],
+            ],
+            "icons": ["scan", "palette", "storage"],
         },
         "why": {
             "title": "Why plan your kitchen here",
@@ -1463,6 +1547,46 @@ WORKBENCH = {
                 ("Keeps the small room usable",
                  "Clear floor space, reachable storage and a door that opens fully matter more in a bathroom than in any other room."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real bathroom photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the walk-in shower close-up — the
+            # shower placed against the room's real walls; row 2 the double
+            # walnut vanity with two vessel sinks — one basin or two, with
+            # drawers that close; row 3 the compact laundry bathroom —
+            # clear floor, reachable shelving and a wall-hung WC in a small
+            # room. NO row image is the page hero or a main-slider image:
+            # the old-pink / renovated-marble pair is the slider. All three
+            # rows also appear as small tiles elsewhere on the page (rows 1
+            # and 2 in the Bathroom Elements modal, row 3 in the gallery) —
+            # flagged in the batch report. Row 3 carries a faint sparkle
+            # watermark ghost bottom-right (cleaning remnant) — flagged.
+            # Full image, natural aspect.
+            "images": [
+                (USER_BATHROOM_ELEMENT_SHOWER,
+                 "Walk-in shower with wood tile, a running rain head and a towel rail",
+                 ""),
+                (USER_BATHROOM_ELEMENT_MIRROR,
+                 "Double walnut vanity with two vessel sinks and a big backlit mirror",
+                 ""),
+                (USER_BATHROOM_COMPACT_LAUNDRY,
+                 "Compact bathroom with a glass shower, wall-hung toilet, washer-dryer and shelving",
+                 ""),
+            ],
+            "bullets": [
+                ["Shower, basin and WC",
+                 "placed against the real walls and door swing in your photo",
+                 "not a generic plan"],
+                ["One basin or two",
+                 "with drawers that actually close",
+                 "tile, paint and timber finishes compared on the same room"],
+                ["Clear floor space, reachable storage",
+                 "and a door that opens fully",
+                 "matter more in a bathroom than in any other room"],
+            ],
+            "icons": ["scan", "palette", "storage"],
         },
         "why": {
             "title": "Why plan your bathroom here",
@@ -1650,6 +1774,43 @@ WORKBENCH = {
                 ("Colour and lighting for sleep",
                  "Warm or cool, bright or dim — preview the colour and lighting schemes on your own bedroom before you buy anything."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real bedroom photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the beige bedroom — upholstered bed,
+            # armchair and big window, a layout planned around rest; row 2
+            # the Japandi bedroom — a finished styled room to judge the
+            # style against; row 3 the night-blue bedroom — blue panel wall
+            # and pendant lamp, colour and lighting for sleep. NO row image
+            # is the page hero or a main-slider image: the empty-old /
+            # renovated pair is the slider. All three rows also appear as
+            # small tiles in the gallery below the workbench — flagged in
+            # the batch report. Full image, natural aspect.
+            "images": [
+                (USER_BEDROOM_BEIGE,
+                 "Beige bedroom with an upholstered bed, armchair and a big window",
+                 ""),
+                (USER_BEDROOM_JAPANDI,
+                 "Japandi bedroom with shoji screens, tatami and a low wood bed",
+                 ""),
+                (USER_BEDROOM_NIGHT_BLUE,
+                 "Modern night bedroom with a blue panel wall, city view and a pendant lamp",
+                 ""),
+            ],
+            "bullets": [
+                ["The bed, the light and the quiet corners come first",
+                 "the layout is planned around rest",
+                 "not just looks"],
+                ["The same viewpoint shows the difference honestly",
+                 "before and after",
+                 "so you can judge the style against your own room"],
+                ["Warm or cool, bright or dim",
+                 "preview the colour and lighting schemes on your own bedroom",
+                 "before you buy anything"],
+            ],
+            "icons": ["scan", "sparkle", "palette"],
         },
         "why": {
             "title": "Why plan your bedroom here",
@@ -1808,6 +1969,42 @@ WORKBENCH.update({
                 ("Ideas sized to your room",
                  "The concept is built from your photo, so a rug, lamp or shelf is judged against your actual wall and floor."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real room photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the plant-filled living room —
+            # plants and soft furnishings in one direction; row 2 the
+            # beige-sofa living room — the seating area as the focal
+            # point; row 3 the neutral-cushion bedroom — textiles and a
+            # lamp, sized to the room. NO row image is the page hero.
+            # All three rows also appear elsewhere on the page (row 1 is
+            # the hero-section image, rows 2 and 3 are explore cards) —
+            # flagged in the batch report. Full image, natural aspect.
+            "images": [
+                ("img/tools/interior-living-room-plant-filled.jpg",
+                 "Living room decorated with plants and soft furnishings",
+                 ""),
+                ("img/tools/interior-living-room-beige-sofa.jpg",
+                 "Living room with beige sofas around a coffee table",
+                 ""),
+                ("img/tools/interior-bedroom-neutral-cushions.jpg",
+                 "Bedroom with patterned wallpaper, floral cushions and a bedside lamp",
+                 ""),
+            ],
+            "bullets": [
+                ["Wall, textiles, lighting and furniture in one direction",
+                 "so the room reads as a whole",
+                 "instead of a collection of buys"],
+                ["One thing to look at first",
+                 "the sofa wall, the window, the art",
+                 "and everything else supporting it"],
+                ["The concept is built from your photo",
+                 "so a rug, lamp or shelf is judged against your actual wall",
+                 "and floor"],
+            ],
+            "icons": ["palette", "sparkle", "scan"],
         },
         why={
             "title": "Why find decor ideas here",
@@ -1909,6 +2106,42 @@ WORKBENCH.update({
                 ("Checks the light, not just the look",
                  "A treatment that blocks the afternoon sun is a different choice from one that frames a view. The concept shows both."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real room photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the conservatory — a wall of large
+            # windows, the opening itself; row 2 the dark living room —
+            # a tall window with sheer curtains, the treatment matched to
+            # the room; row 3 the comfort bedroom — curtained windows in
+            # daylight, the light check. NO row image is the page hero.
+            # All three rows also appear elsewhere on the page (row 1 is
+            # the hero-section image, rows 2 and 3 are explore cards) —
+            # flagged in the batch report. Full image, natural aspect.
+            "images": [
+                ("img/tools/interior-conservatory-windows.jpg",
+                 "Bright conservatory with large windows and daylight",
+                 ""),
+                ("img/tools/interior-living-room-furniture.jpg",
+                 "Dark living room with a fireplace, chandelier and a tall window with sheer curtains",
+                 ""),
+                ("img/tools/interior-bedroom-comfort-bed.jpg",
+                 "Bedroom with a bed, curtained windows and a ceiling fan",
+                 ""),
+            ],
+            "bullets": [
+                ["The window stays where it is",
+                 "The frame, trim and treatment are what change",
+                 "so the light and view survive"],
+                ["Sheers for soft light",
+                 "shutters for control, drapes for warmth",
+                 "judged against your actual window and wall"],
+                ["A treatment that blocks the afternoon sun",
+                 "is a different choice from one that frames a view",
+                 "The concept shows both"],
+            ],
+            "icons": ["scan", "palette", "sparkle"],
         },
         why={
             "title": "Why plan windows here",
@@ -2010,6 +2243,43 @@ WORKBENCH.update({
                 ("Compares finishes side by side",
                  "Oak against concrete, tile against timber — on the same photo, so the difference is the finish, not the room."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real room photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the grey-carpet bedroom — the carpet
+            # finish itself, in the room's own light; row 2 the brown-couch
+            # living room — marble floor and rug running with the room's
+            # lines; row 3 the minimalist-light bedroom — a wood floor and
+            # window seat, a third finish to compare. NO row image is the
+            # page hero. All three rows also appear elsewhere on the page
+            # (row 1 is the hero-section image, rows 2 and 3 are explore
+            # cards) — flagged in the batch report. Full image, natural
+            # aspect.
+            "images": [
+                ("img/tools/interior-bedroom-grey-carpet.jpg",
+                 "Bedroom with a grey carpet floor",
+                 ""),
+                ("img/tools/interior-living-room-brown-couch.jpg",
+                 "Ornate living room with sofas, a rug and a marble floor",
+                 ""),
+                ("img/tools/interior-bedroom-minimalist-light.jpg",
+                 "Minimalist bedroom with a wood floor, window seat and track lighting",
+                 ""),
+            ],
+            "bullets": [
+                ["The same floor direction, the same light, the same walls",
+                 "only the finish changes",
+                 "so the comparison is honest"],
+                ["Planks and tiles run with the room's lines",
+                 "so the scale of the finish is judged",
+                 "the way it would look laid"],
+                ["Oak against concrete, tile against timber",
+                 "on the same photo",
+                 "so the difference is the finish, not the room"],
+            ],
+            "icons": ["scan", "palette", "sparkle"],
         },
         why={
             "title": "Why plan flooring here",
@@ -2111,6 +2381,42 @@ WORKBENCH.update({
                 ("Keeps the proportions honest",
                  "A low ceiling and a double-height room take different treatments. The concept works with the height you have."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real room photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the dining room — white ceiling and
+            # statement chandelier on the room's actual height; row 2 the
+            # two-tone kitchen — under-cabinet task lighting where the work
+            # happens. NO row image is the page hero. Row 3 has NO image:
+            # the only other fitting image in this entry is the grey-walls
+            # bedroom, and it is the wall page's row 1 — no file in two
+            # sections' rows — so the row renders text-only and this is
+            # reported honestly. Both row images also appear elsewhere on
+            # the page (row 1 is the hero-section image, row 2 an explore
+            # card) — flagged in the batch report. Full image, natural
+            # aspect.
+            "images": [
+                ("img/tools/interior-dining-room-wooden-set.jpg",
+                 "Dining room with a white ceiling and a statement chandelier",
+                 ""),
+                ("img/tools/interior-kitchen-two-tone.jpg",
+                 "Kitchen with navy lower cabinets, white uppers and under-cabinet lighting",
+                 ""),
+            ],
+            "bullets": [
+                ["The finish and the lights",
+                 "are placed on your actual ceiling height and shape",
+                 "not a generic render"],
+                ["Task light where you read or work",
+                 "ambient light for the room",
+                 "accent light for a wall or shelf"],
+                ["A low ceiling and a double-height room",
+                 "take different treatments",
+                 "The concept works with the height you have"],
+            ],
+            "icons": ["scan", "sparkle", "palette"],
         },
         why={
             "title": "Why plan ceilings here",
@@ -2212,6 +2518,42 @@ WORKBENCH.update({
                 ("Compares finishes in your light",
                  "The same wall in daylight and under your lamps can look like two different colours. The concept keeps your light in view."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real room photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the grey-walls bedroom — the grey
+            # feature wall itself; row 2 the leather-sofa living room —
+            # the doorway and hall opening in place; row 3 the black-gloss
+            # kitchen — glossy black and white finishes in daylight. NO row
+            # image is the page hero. All three rows also appear elsewhere
+            # on the page (row 1 is the hero-section image, rows 2 and 3
+            # are explore cards) — flagged in the batch report. Full image,
+            # natural aspect.
+            "images": [
+                ("img/tools/interior-bedroom-grey-walls.jpg",
+                 "Bedroom with grey feature walls",
+                 ""),
+                ("img/tools/interior-living-room-leather.jpg",
+                 "Living room with a brown leather sofa and a doorway to the hall",
+                 ""),
+                ("img/tools/interior-kitchen-black-gloss.jpg",
+                 "Kitchen with black gloss cabinets, white cupboards and a wood island",
+                 ""),
+            ],
+            "bullets": [
+                ["Panelling, paint or brick is placed on your actual wall",
+                 "with your window and door in place",
+                 "not a showroom swatch"],
+                ["The door, window and fixed joinery stay put",
+                 "Only the surface between them changes",
+                 "The door, window and fixed joinery"],
+                ["The same wall in daylight and under your lamps",
+                 "can look like two different colours",
+                 "The concept keeps your light in view"],
+            ],
+            "icons": ["palette", "scan", "sparkle"],
         },
         why={
             "title": "Why plan walls here",
@@ -2924,6 +3266,43 @@ WORKBENCH.update({
                 ("Works for any room",
                  "Living room, bedroom, kitchen, bathroom, office or dining room — pick the room type and the furniture to replace, and the same panel handles each one."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real furniture photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the refurnished fireplace room —
+            # same stone fireplace and shelves, new chairs; row 2 the
+            # refurnished kitchen in natural wood — the new set to judge
+            # before buying; row 3 the refurnished bedroom in navy velvet
+            # — the same panel in a different room. NO row image is the
+            # page hero or a main-slider image: the living-room pair is
+            # the main slider. All three rows are also the after-half of
+            # their own extra slider below the workbench — flagged in the
+            # batch report. Full image, natural aspect.
+            "images": [
+                (USER_FURNITURE_FIREPLACE_NEW,
+                 "The same room with a brown leather armchair, a beige armchair and a dark wood coffee table",
+                 ""),
+                (USER_FURNITURE_KITCHEN_WOOD,
+                 "The same kitchen with natural wood cabinets, a white countertop and hanging pans",
+                 ""),
+                (USER_FURNITURE_BEDROOM_NEW,
+                 "The same bedroom with a navy velvet upholstered bed, navy bedding, dark blue curtains and a brass nightstand",
+                 ""),
+            ],
+            "bullets": [
+                ["The walls, floor, windows and doors stay exactly where they are",
+                 "Only the furniture you name changes",
+                 "so the result is still recognisably your room"],
+                ["The before-and-after slider",
+                 "puts the old furniture next to the new set",
+                 "so you can judge the change before buying anything"],
+                ["Living room, bedroom, kitchen, bathroom, office or dining room",
+                 "pick the room type and the furniture to replace",
+                 "and the same panel handles each one"],
+            ],
+            "icons": ["sparkle", "scan", "storage"],
         },
         "why": {
             "title": "Why replace furniture here",
@@ -3279,6 +3658,45 @@ WORKBENCH.update({
                 ("Keeps the room itself",
                  "The walls, floor, windows and doors stay exactly where they are. Only the furniture is staged, so the result is still recognisably your room."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real furniture photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the green-sofa living room — sofa,
+            # bouclé chair and rust chair staged in place by the grid
+            # window; row 2 the tan leather chair inside its dashed
+            # selection box — the one piece to try before buying; row 3 the
+            # staged room with its product strip — green sofa, rust
+            # armchair and round wood table, the room itself unchanged. NO
+            # row image is the page hero or a main-slider image: the
+            # empty / furnished pair is the slider. All three rows also
+            # appear as small tiles in the furniture-looks gallery below
+            # the workbench — flagged in the batch report. Full image,
+            # natural aspect.
+            "images": [
+                (USER_VISUALIZER_LIVING_GREEN,
+                 "Living room with a green sofa, cream bouclé chair and rust chair by a grid window",
+                 ""),
+                (USER_VISUALIZER_SELECT_CHAIR,
+                 "Living room with a tan leather chair inside a dashed selection box, ready to replace",
+                 ""),
+                (USER_VISUALIZER_LIVING_PRODUCTS,
+                 "Living room with a green sofa, rust armchair and round wood coffee table, with a product strip of the three pieces",
+                 ""),
+            ],
+            "bullets": [
+                ["The tool stages the pieces you pick inside your own photo",
+                 "so you see the sofa or chair",
+                 "where it would actually stand"],
+                ["A new sofa or chair is a big purchase",
+                 "Seeing it in your room first",
+                 "beats guessing from a showroom photo"],
+                ["The walls, floor, windows and doors stay exactly where they are",
+                 "Only the furniture is staged",
+                 "so the result is still recognisably your room"],
+            ],
+            "icons": ["scan", "sparkle", "storage"],
         },
         "why": {
             "title": "Why visualize furniture here",
@@ -3457,6 +3875,45 @@ WORKBENCH.update({
                 ("Pick the surface, not just the colour",
                  "Paint all walls, one wall, the ceiling or the floor — the tool only changes the surfaces you name."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real paint photo per row (Dec 2026, alternating
+            # image+text rows): row 1 the terracotta bedroom — the colour
+            # on the walls, furniture and light unchanged; row 2 the
+            # vaulted room in warm beige — one of the named colours on the
+            # same room; row 3 the sage living room — pale sage walls with
+            # a dark green sofa, the painted surface. NO row image is the
+            # page hero or a main-slider image: the white / sage pair is
+            # the main slider, and the vaulted-blue after is the second
+            # slider. Row 1 also appears in the colour gallery below the
+            # workbench, row 2 in the colour-style tiles and the variants
+            # strip — flagged in the batch report. Full image, natural
+            # aspect.
+            "images": [
+                (USER_PAINT_BEDROOM_TERRACOTTA,
+                 "Bedroom with terracotta walls, a white bed and white wardrobes",
+                 ""),
+                (USER_PAINT_VAULTED_BEIGE,
+                 "Vaulted living room with warm beige walls and a tan sofa",
+                 ""),
+                (USER_PAINT_LIVING_SAGE_GREEN,
+                 "Living room with pale sage walls and a dark green sofa",
+                 ""),
+            ],
+            "bullets": [
+                ["Upload a photo and see the colour on your walls",
+                 "not on a swatch card",
+                 "the room, the light and the furniture stay as they are"],
+                ["Try sage, blue, beige or a bold red on the same photo",
+                 "and compare them side by side",
+                 "before buying a tin"],
+                ["Paint all walls",
+                 "one wall, the ceiling or the floor",
+                 "the tool only changes the surfaces you name"],
+            ],
+            "icons": ["palette", "scan", "sparkle"],
         },
         "why": {
             "title": "Why preview paint here",
@@ -3637,25 +4094,32 @@ WORKBENCH.update({
                 ("Nine styles on the same room",
                  "Modern, Scandinavian, Minimalist, Industrial, Bohemian, Luxury, New Chinese, European or Mediterranean — try each on your photo and compare."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
             # One real living-room photo per row (Dec 2026, alternating
             # image+text rows): row 1 the elegant cream room — furniture,
             # colours and lighting all changed together; row 2 the
-            # renovated half of the page's true empty->renovated pair
-            # (the slider above shows both halves); row 3 the Luxury
-            # style tile — the most distinctive of the nine styles.
-            # All three are living rooms, shown full at natural aspect.
-            # The Modern White and Grey Sofa examples were NOT used:
-            # both still carry the sparkle watermark bottom-right.
+            # wood-panelled fireplace room — a finished living room to
+            # judge the style against. NO row image is the page hero or a
+            # main-slider image: the renovated room was both, so row 2 was
+            # swapped (26 Dec 2026). Row 3 has NO image: the Luxury style
+            # tile is square (1.00) and would dominate the section, the
+            # other style tiles are square too, and the Modern White and
+            # Grey Sofa examples still carry the sparkle watermark
+            # bottom-right — no distinct fitting wide image exists in this
+            # section's own set, so the row renders text-only and this is
+            # reported honestly. Row 2 also appears as a small explore
+            # card below the workbench — flagged in the batch report. Full
+            # image, natural aspect.
             "images": [
                 (USER_LIVING_ELEGANT_CREAM,
                  "Elegant living room with a cream sofa, dark wood, chandelier and heavy curtains",
-                 "Furniture, colours and lighting changed together."),
-                (USER_LIVING_RENOVATED,
-                 "The same living room renovated — white walls, wood floor, beige sofa and a gallery wall",
-                 "The same viewpoint, before and after."),
-                ("img/tools/user-living-style-luxury.webp",
-                 "Luxury living room with a blue curved sofa, green marble wall, gold and a chandelier",
-                 "Try each on your photo and compare."),
+                 ""),
+                ("img/tools/interior-living-room-fireplace.jpg",
+                 "Wood-panelled living room with a stone fireplace, dark sofas and sunlight",
+                 ""),
             ],
             "bullets": [
                 ["Furniture, colours and lighting change together",

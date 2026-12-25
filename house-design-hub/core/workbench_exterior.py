@@ -160,6 +160,51 @@ WORKBENCH = {
                     "so windows, doors and the roofline stay where they are.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real renovator photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the white Cape Cod cottage — one
+            # of the 31 preset styles, the whole front changed at once.
+            # Row 2 is imageless: the only image that shows the edit
+            # itself is the dilapidated house (user-renovator-
+            # dilapidated.webp), and it is 1.778 wide against the
+            # section's 1.333 pair, so it would dominate the section;
+            # no distinct fitting 1.333 image exists for this row.
+            # Row 3 the red-brick Dutch Colonial with gambrel roof —
+            # a straight-on front, windows, doors and roofline all
+            # visible, the original photo to compare against.
+            # NOTE: the template pairs images to rows in order
+            # (images[i] sits next to row i+1) and cannot skip a
+            # middle row, so the Colonial sits next to row 2 and row 3
+            # renders imageless (cap-row-single) — see report.
+            # Both row images also appear as explore cards on this
+            # page (Cape Cod -> Garden Design, Colonial Gambrel ->
+            # Landscaping). Aspects measured with PIL: both 1.333,
+            # spread 1.000. Full image, natural aspect. Bullets drawn
+            # only from each row's own copy; no new words. No captions
+            # (no figcaption in the competitor rows).
+            "images": [
+                ("img/tools/user-renovator-cape-cod.webp",
+                 "White Cape Cod cottage with a shingle roof, dormer windows and a wood front door",
+                 ""),
+                ("img/tools/user-renovator-colonial-gambrel.webp",
+                 "Red-brick Dutch Colonial house with a gambrel roof, white portico and black shutters",
+                 ""),
+            ],
+            "bullets": [
+                ["Pick from 31 facade styles",
+                 "From Modern and Scandinavian to Tudor and Mediterranean",
+                 "See the whole front of the house change at once"],
+                ["Use Custom Edit",
+                 "Remove an object, change a material or add an element",
+                 "Describe the change in your own words"],
+                ["Every concept is compared against your original photo",
+                 "Windows, doors and the roofline",
+                 "Stay where they are"],
+            ],
+            "icons": ["palette", "sparkle", "scan"],
         },
         "why": {
             "title": "Why renovate the facade on screen first",
@@ -468,8 +513,6 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What landscaping on this page covers",
-            "image": "img/tools/user-landscape-section-hedge.webp",
-            "image_alt": "Hedge-lined stone path with loungers in a lush green garden",
             "items": [
                 (
                     "Front yard or back yard",
@@ -488,6 +531,52 @@ WORKBENCH = {
                     "planned, so the concept fits the time you have.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real landscape photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the modern rear garden — patio,
+            # sofa and dining, the private space behind the house.
+            # Row 2 the Scandinavian house in a birch and pine forest
+            # — one of the twelve named styles, minimal planting, a
+            # different mood from the same kind of yard. Row 3 the
+            # wildflower meadow — plant once, minimal upkeep, the
+            # low-maintenance choice. The old legacy image
+            # (user-landscape-section-hedge.webp) is dropped: it is the
+            # same photo as user-garden-element-plants.webp and fits no
+            # row as well as these three. Only row 3 also appears
+            # elsewhere on this page (Meadow style tile); rows 1 and 2
+            # are unused anywhere in the file. Aspects measured with
+            # PIL: all three 1.333, spread 1.000 — the near-square
+            # picks (Australian, English Cottage) were swapped out so
+            # the three rows display at matching heights. Full image,
+            # natural aspect. Bullets drawn only from each row's own
+            # copy; no new words. No captions (no figcaption in the
+            # competitor rows).
+            "images": [
+                ("img/tools/user-landscape-geometric.webp",
+                 "Modern house rear garden with a patio, outdoor sofa, dining table and a pond",
+                 ""),
+                ("img/tools/user-landscape-scandinavian.webp",
+                 "Wood and white house in a birch and pine forest with minimal planting and a gravel and stone path",
+                 ""),
+                ("img/tools/user-landscape-wildflower.webp",
+                 "Modern two-storey house rear with a wildflower garden, a gravel path and a fire-pit patio at dusk",
+                 ""),
+            ],
+            "bullets": [
+                ["Start from the yard you actually have",
+                 "The entrance and street view",
+                 "The private space behind the house"],
+                ["From Modern and Japanese to English Cottage and Meadow",
+                 "Each style changes the planting, the shapes and the mood",
+                 "Of the same yard"],
+                ["Choose how much upkeep you want",
+                 "Before the planting is planned",
+                 "The concept fits the time you have"],
+            ],
+            "icons": ["scan", "palette", "sparkle"],
         },
         "why": {
             "title": "Why plan the landscape before planting",
@@ -983,10 +1072,6 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What garden design on this page covers",
-            "image": "img/tools/user-garden-section-courtyard.webp",
-            "image_alt": "Walled courtyard with a pergola, an egg chair and a daybed",
-            "image_after": "img/tools/user-garden-section-flowers.webp",
-            "image_after_alt": "Flower-bed close-up with pink hydrangeas and azaleas",
             "items": [
                 (
                     "Planting beds that fit",
@@ -1004,6 +1089,53 @@ WORKBENCH = {
                     "stay clear of the main planting.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real garden photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the small walled garden — raised
+            # beds and potted plants inside the boundary, a central
+            # path to reach every plant. Row 2 the vine-covered porch
+            # patio — wicker seating and a swing in the shade, a stone
+            # path to the door. Row 3 the Japanese house and zen
+            # garden — a stepping-stone path linking the garden to the
+            # house, clear of the planting. The two old legacy images
+            # are dropped: user-garden-section-courtyard.webp is the
+            # same photo as user-garden-element-planters.webp (a patio,
+            # not beds) and user-garden-section-flowers.webp is the
+            # same photo as user-garden-element-flowers.webp (a
+            # close-up, no boundary or path). All three row images are
+            # unused anywhere else in the file — no overlaps. Aspects
+            # measured with PIL: all three 1.333, spread 1.000 — the
+            # near-square and portrait picks (element-plants 1.040,
+            # rustic 0.750) were swapped out so the three rows display
+            # at matching heights. Full image, natural aspect. Bullets
+            # drawn only from each row's own copy; no new words. No
+            # captions (no figcaption in the competitor rows).
+            "images": [
+                ("img/tools/user-garden-element-potted.webp",
+                 "Small walled garden with raised beds, potted plants and a path to a seating nook",
+                 ""),
+                ("img/tools/user-garden-mediterranean.webp",
+                 "Vine-covered porch patio with wicker seating, a swing and a stone path to the door",
+                 ""),
+                ("img/tools/user-garden-japanese.webp",
+                 "Japanese house with a zen garden, raked gravel and a stepping-stone path to the deck",
+                 ""),
+            ],
+            "bullets": [
+                ["Arrange beds inside the visible boundary",
+                 "With room to reach every plant",
+                 "Without stepping on the soil"],
+                ["Place a paved patio",
+                 "With a table and shade",
+                 "Keep a clear route to the door"],
+                ["Link the door, the patio and the beds",
+                 "With paths",
+                 "That stay clear of the main planting"],
+            ],
+            "icons": ["scan", "palette", "sparkle"],
         },
         "why": {
             "title": "Why plan the garden before planting",
@@ -1266,10 +1398,6 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What backyard design on this page covers",
-            "image": "img/tools/user-patio-aerial-night.webp",
-            "image_alt": "Aerial view of a backyard patio at night with a curved sectional, a fire pit, a dining table and a grill under a vine pergola",
-            "image_after": "img/tools/user-backyard-pool-sunset.webp",
-            "image_after_alt": "Backyard pool at sunset with a wood pergola, a stone house, a lawn and loungers",
             "items": [
                 (
                     "Seating out of the main path",
@@ -1287,6 +1415,55 @@ WORKBENCH = {
                     "day, and place new planting around them.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real backyard photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the modern house rear at dusk —
+            # a stone path through the flower beds to the patio, the
+            # sofa seating set to the side of the path. Row 2 the
+            # large timber deck — dining, lounge and fire bowl sized
+            # to the yard, shade from the house and trees. Row 3 the
+            # terracotta pots on a tiled terrace — planting placed
+            # around the house in dappled tree shade. The two old
+            # legacy images are dropped: user-patio-aerial-night.webp
+            # is a patio photo (it now serves the patio page's row 1)
+            # and user-backyard-pool-sunset.webp is the same photo as
+            # user-backyard-luxury.webp (a pool, not seating or a
+            # deck). All three row images also appear as small tiles
+            # on this page (row 1 explore card, rows 2 and 3 element
+            # tiles; row 3 also an explore card). Aspects measured
+            # with PIL: 1.333, 1.500, 1.333 — spread 1.125, within
+            # the +/-15% rule, so the three rows display at similar
+            # heights; the square and portrait picks (classic 1.004,
+            # cozy 0.750) were swapped out. Full image, natural
+            # aspect. Bullets drawn only from each row's own copy; no
+            # new words. No captions (no figcaption in the competitor
+            # rows).
+            "images": [
+                ("img/tools/user-backyard-rear-garden.webp",
+                 "Modern house rear at dusk with a stone path through flower beds, a rose arch and patio seating",
+                 ""),
+                ("img/tools/user-backyard-timber-deck.webp",
+                 "Large timber deck with a dining table, lounge seating and a fire bowl beside a wood-clad house",
+                 ""),
+                ("img/tools/user-backyard-planters-terrace.webp",
+                 "Terracotta pots with lush plants on a tiled terrace in dappled tree shade",
+                 ""),
+            ],
+            "bullets": [
+                ["Place seating where people can sit",
+                 "Without blocking the route",
+                 "From the back door"],
+                ["Try a deck or patio sized to the yard",
+                 "With shade",
+                 "Where the sun actually falls"],
+                ["Keep existing trees",
+                 "Note where shade moves during the day",
+                 "Place new planting around them"],
+            ],
+            "icons": ["sparkle", "palette", "scan"],
         },
         "why": {
             "title": "Why plan the backyard before building",
@@ -1530,6 +1707,29 @@ WORKBENCH = {
                     "Check both before deciding.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # No row images (Dec 2026): this page has no own images
+            # at all — its hero is img/hero-construction.webp and its
+            # hero-section image is the old-house renovation photo,
+            # and every explore card reuses other pages' images. All
+            # three rows render imageless (cap-row-single) rather than
+            # borrowing another section's photo. Bullets drawn only
+            # from each row's own copy; no new words.
+            "bullets": [
+                ["A room extension, an added storey, a garage or a covered terrace",
+                 "Each meet the house differently",
+                 "Compare them on the same photo"],
+                ["The concept keeps the wall where the addition joins",
+                 "The existing roof height",
+                 "The windows that must remain"],
+                ["An addition changes the elevation as well as the plan",
+                 "Check both",
+                 "Before deciding"],
+            ],
+            "icons": ["scan", "sparkle", "scan"],
         },
         "why": {
             "title": "Why visualise an addition before building",
@@ -1720,6 +1920,51 @@ WORKBENCH = {
                     "the design fits the plot you actually have.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real garden-and-landscape photo per row (Dec 2026,
+            # alternating image+text rows). Row 1 the stone bench
+            # seating on a stone patio with planting behind — patio
+            # and planting planned as one design. Row 2 the modern
+            # house rear at dusk — a stone-slab path linking the patio
+            # to the beds, clear of the planting. Row 3 the two raised
+            # planter boxes against the terracotta wall — planting
+            # kept inside the real boundary. All three also appear as
+            # small tiles elsewhere: row 1 is an explore card here and
+            # the same photo as user-patio-seating-wall.webp, row 2 is
+            # an explore card here, row 3 is a Garden Bed element tile
+            # on the landscaping and garden-design pages. Aspects
+            # measured with PIL: all three 1.333, spread 1.000 — the
+            # portrait eggchair (0.750) and the wide small-yard
+            # (1.608) were swapped out so the three rows display at
+            # matching heights. Full image, natural aspect. Bullets
+            # drawn only from each row's own copy; no new words. No
+            # captions (no figcaption in the competitor rows).
+            "images": [
+                ("img/tools/user-gardenland-bench.webp",
+                 "Stone bench seating with cushions on a stone patio, planting behind",
+                 ""),
+                ("img/tools/user-gardenland-rear-garden.webp",
+                 "Modern house rear at dusk with a stone-slab path through flower beds, raised beds and patio seating",
+                 ""),
+                ("img/tools/user-gardenland-planters.webp",
+                 "Two weathered-wood raised planter boxes with flowers against a terracotta wall",
+                 ""),
+            ],
+            "bullets": [
+                ["Plan the planting, the patio and the paths",
+                 "As one design",
+                 "So nothing is drawn where it cannot grow"],
+                ["Link the door, the patio and the beds",
+                 "With paths",
+                 "That stay clear of the main planting"],
+                ["The plan keeps the garden inside its real boundary",
+                 "So the design fits the plot",
+                 "You actually have"],
+            ],
+            "icons": ["palette", "scan", "scan"],
         },
         "why": {
             "title": "Why plan the garden and landscape together",
@@ -1902,6 +2147,51 @@ WORKBENCH = {
                     "beds are placed, so nothing is planted in the wrong place.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real garden-planner photo per row (Dec 2026,
+            # alternating image+text rows). Row 1 the raised beds —
+            # three wooden beds inside the dark fence boundary, gravel
+            # paths between them to reach every plant. Row 2 the
+            # woodland house — a stone-slab path through ferns and
+            # hostas linking the house to the patio. Row 3 the
+            # planters on a sunny stone patio — containers placed in
+            # the sun, the sunny spot marked before the beds go in.
+            # Row 1 is this page's example image and a Plants element
+            # tile on the landscaping and garden-design pages; row 2
+            # is an explore card here; row 3 is a Potted Plants
+            # element tile on the landscaping and garden-design pages.
+            # Aspects measured with PIL: all three 1.333, spread
+            # 1.000 — the wide hedge-lawn (1.778) and sideyard-deck
+            # (1.680) were swapped out so the three rows display at
+            # matching heights. Full image, natural aspect. Bullets
+            # drawn only from each row's own copy; no new words. No
+            # captions (no figcaption in the competitor rows).
+            "images": [
+                ("img/tools/user-gardenplan-raised-beds.webp",
+                 "Backyard vegetable and flower garden with three raised wooden beds, gravel paths, pink coneflowers, lavender and orange marigolds",
+                 ""),
+                ("img/tools/user-gardenplan-woodland-house.webp",
+                 "Modern house in woodland with a stone-slab path through ferns and hostas to a patio",
+                 ""),
+                ("img/tools/user-gardenplan-planters-patio.webp",
+                 "Terracotta and stone planters with boxwood and flowers on a stone patio by the steps",
+                 ""),
+            ],
+            "bullets": [
+                ["Arrange beds inside the visible boundary",
+                 "With room to reach every plant",
+                 "Without stepping on the soil"],
+                ["Link the door, the beds and the patio",
+                 "With paths",
+                 "That stay clear of the main planting"],
+                ["Mark the sunny spots and the water point",
+                 "Before the beds are placed",
+                 "So nothing is planted in the wrong place"],
+            ],
+            "icons": ["scan", "sparkle", "palette"],
         },
         "why": {
             "title": "Why plan the beds before planting",
@@ -2085,6 +2375,45 @@ WORKBENCH = {
                     "The concept keeps those questions in view from the start.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real pool photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the rectangular pool parallel
+            # to the house — stone terrace, loungers and a vine-covered
+            # pergola at dusk. Row 2 the terrace under the pergola —
+            # dining table, fire pit and grill, steps from the back
+            # doors to the seating, no pool in frame. Row 3 is
+            # imageless: the only remaining pool-set image is a pond
+            # with a waterfall (user-pool-pond-garden.webp), not a
+            # pool, and no image shows a barrier or drainage. Both
+            # row images are explore cards on this page (row 1 ->
+            # Backyard Design, row 2 -> Patio Design). Aspects
+            # measured with PIL: both 1.333, spread 1.000. Full
+            # image, natural aspect. Bullets drawn only from each
+            # row's own copy; no new words. No captions (no figcaption
+            # in the competitor rows).
+            "images": [
+                ("img/tools/user-pool-pergola-dusk.webp",
+                 "Rectangular pool parallel to the house with a stone terrace, loungers and a vine-covered pergola at dusk",
+                 ""),
+                ("img/tools/user-pool-pergola-elevated.webp",
+                 "Stone terrace with a vine-covered pergola, dining table, fire pit and grill at dusk",
+                 ""),
+            ],
+            "bullets": [
+                ["A rectangular pool parallel to the house and a freeform pool across the garden",
+                 "Sit very differently",
+                 "Compare them on the same photo"],
+                ["Place the terrace and the shade",
+                 "Keep a separate dry route",
+                 "From the back door to the seating area"],
+                ["A pool needs a barrier, drainage and a services check",
+                 "The concept keeps those questions in view",
+                 "From the start"],
+            ],
+            "icons": ["palette", "sparkle", "scan"],
         },
         "why": {
             "title": "Why place the pool on screen first",
@@ -2271,6 +2600,36 @@ WORKBENCH = {
                     "not cross the turning space.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # No row images (Dec 2026): the only two images that show
+            # a driveway are the hero (user-driveway-gravel-picket.
+            # webp, a gravel circular driveway) and the hero-section
+            # image (user-driveway-craftsman.webp, a concrete driveway
+            # and garage), and neither may be used as a row image.
+            # The remaining set shows no driveway at all — cottage-
+            # slate and taupe-tower are house fronts, and iron-gate
+            # is a garden gate with a stone path. Iron-gate does fit
+            # row 3 (a walking route to the entrance), but the
+            # template pairs images to rows in order, so listing it
+            # would show it next to row 1 (driveway materials) — a
+            # mismatch — so all three rows render imageless
+            # (cap-row-single) instead. Bullets drawn only from each
+            # row's own copy; no new words.
+            "bullets": [
+                ["Gravel, concrete, stone pavers, asphalt and brick",
+                 "Each sit differently against the facade",
+                 "Compare them on the same front"],
+                ["Measure the vehicle length and the turning area",
+                 "Draw the driveway with the car parked",
+                 "And the doors open"],
+                ["Keep a separate walking route to the entrance",
+                 "That does not cross",
+                 "The turning space"],
+            ],
+            "icons": ["palette", "scan", "sparkle"],
         },
         "why": {
             "title": "Why plan the driveway before laying a surface",
@@ -2455,6 +2814,46 @@ WORKBENCH = {
                     "and any existing trees before choosing a style.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real fence photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the red-brick Georgian house —
+            # a low brick wall and boxwood hedge against a brick
+            # facade, the material story. Row 2 the modern grey house
+            # — an open front with black metal railings and wood
+            # cladding, the house fully visible from the street.
+            # Row 3 is imageless: the boundary image is the hedge
+            # corridor (user-fence-hedge-corridor.webp, a tall hedge
+            # wall with a wood gate), and it is 1.778 wide against
+            # the section's 1.333 pair, so it would dominate the
+            # section. Both row images are explore cards on this page
+            # (row 1 -> Exterior Design, row 2 -> Driveway Design).
+            # Aspects measured with PIL: both 1.333, spread 1.000.
+            # Full image, natural aspect. Bullets drawn only from
+            # each row's own copy; no new words. No captions (no
+            # figcaption in the competitor rows).
+            "images": [
+                ("img/tools/user-fence-georgian.webp",
+                 "Red-brick Georgian house with a low brick wall and boxwood hedge at the front",
+                 ""),
+                ("img/tools/user-fence-grey-front.webp",
+                 "Modern grey house with wood cladding, black metal railings and a concrete drive",
+                 ""),
+            ],
+            "bullets": [
+                ["Timber, metal, brick and composite",
+                 "Each sit differently against the facade",
+                 "Compare them on the same boundary"],
+                ["Compare a low front fence",
+                 "That keeps the house visible",
+                 "With a taller side fence for privacy"],
+                ["Measure the boundary",
+                 "Mark the gate, the driveway and any existing trees",
+                 "Before choosing a style"],
+            ],
+            "icons": ["palette", "scan", "sparkle"],
         },
         "why": {
             "title": "Why plan the fence before ordering materials",
@@ -2643,6 +3042,50 @@ WORKBENCH = {
                     "the door and the trim change.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real door-and-window photo per row (Dec 2026,
+            # alternating image+text rows). Row 1 the thatched
+            # cottage — timber-framed door and matching leaded
+            # windows under a rose-covered porch, the front reading
+            # as one design. Row 2 is imageless: its subject is the
+            # facade diagram, which is this page's hero image and may
+            # not be used as a row image. Row 3 the modern luxury
+            # white house — floor-to-ceiling glass walls, the openings
+            # themselves are the facade. NOTE: the template pairs
+            # images to rows in order (images[i] sits next to row
+            # i+1) and cannot skip a middle row, so the luxury-white
+            # house sits next to row 2 and row 3 renders imageless
+            # (cap-row-single) — see report. Row 1 is a style tile
+            # on the landscaping page; row 2's image is an explore
+            # card on this page. Aspects measured with PIL: both
+            # 1.000 (square), spread 1.000 — the wide cottage-cedar
+            # (1.764) was swapped out so the rows display at matching
+            # heights. Full image, natural aspect. Bullets drawn only
+            # from each row's own copy; no new words. No captions (no
+            # figcaption in the competitor rows).
+            "images": [
+                ("img/tools/user-doorwindow-thatched.webp",
+                 "Thatched cottage with a dense cottage flower garden, purple foxgloves and a picket fence",
+                 ""),
+                ("img/tools/user-doorwindow-luxury-white.webp",
+                 "Modern luxury white house with floor-to-ceiling glass walls and glass balconies",
+                 ""),
+            ],
+            "bullets": [
+                ["Compare a timber-framed door with matching window trim",
+                 "In the existing openings",
+                 "So the front reads as one design"],
+                ["The diagram below names the parts of a facade",
+                 "Style, roof, veneer and windows",
+                 "So the choices are clear"],
+                ["The concept keeps the openings where they are",
+                 "Only the door",
+                 "And the trim change"],
+            ],
+            "icons": ["palette", "scan", "sparkle"],
         },
         "why": {
             "title": "Why compare doors and windows together",
@@ -2932,10 +3375,6 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the exterior paint visualizer does",
-            "image": "img/tools/user-paint-four-colourways.webp",
-            "image_alt": "The same two-storey house with a garage in four colour schemes — tan and brown, grey and black, white and black, wood siding with a green metal roof",
-            "image_after": "img/tools/user-paint-craftsman-sage.webp",
-            "image_after_alt": "Sage-green Craftsman house with white trim, a brown door and a white garage — the exact Sage & Cream colourway",
             "items": [
                 (
                     "Preview paint on your own facade",
@@ -2955,6 +3394,50 @@ WORKBENCH = {
                     "surfaces you name.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real paint photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the beige Craftsman house in
+            # daylight — the colour on the walls, house, light and
+            # garden all as they are. Row 2 the four colourways — the
+            # same house in tan, grey, white and wood-green, the
+            # side-by-side comparison (kept from the old legacy
+            # image). Row 3 the sage-green Craftsman — white trim,
+            # brown door, white garage, every surface named in the
+            # row visible (kept from the old legacy image_after).
+            # Row 1 is a styles-grid tile on this page; row 3 is
+            # also a styles-grid tile. Aspects measured with PIL: all
+            # three 1.333, spread 1.000 — the wide colourways
+            # (pink/lightblue 1.778) were swapped out so the three
+            # rows display at matching heights. Full image, natural
+            # aspect. Bullets drawn only from each row's own copy; no
+            # new words. No captions (no figcaption in the competitor
+            # rows).
+            "images": [
+                ("img/tools/user-paint-craftsman-beige-day.webp",
+                 "Beige Craftsman house with white trim, a black front door and a white double garage",
+                 ""),
+                ("img/tools/user-paint-four-colourways.webp",
+                 "The same two-storey house with a garage in four colour schemes — tan and brown, grey and black, white and black, wood siding with a green metal roof",
+                 ""),
+                ("img/tools/user-paint-craftsman-sage.webp",
+                 "Sage-green Craftsman house with white trim, a brown door and a white garage — the exact Sage & Cream colourway",
+                 ""),
+            ],
+            "bullets": [
+                ["Upload a photo",
+                 "See the colour on your walls, not on a swatch card",
+                 "The house, the light and the garden stay as they are"],
+                ["Try green, blue-grey, terracotta or beige",
+                 "On the same photo",
+                 "Compare them side by side before buying paint"],
+                ["Paint the siding, the trim, the front door, the garage door or the shutters",
+                 "The tool only changes",
+                 "The surfaces you name"],
+            ],
+            "icons": ["scan", "palette", "sparkle"],
         },
         "why": {
             "title": "Why preview exterior paint here",
@@ -3341,10 +3824,6 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What patio design on this page covers",
-            "image": "img/tools/user-patio-aerial-night.webp",
-            "image_alt": "Aerial view of the patio at night with a curved sectional, a fire pit, a dining table and a grill under a vine pergola",
-            "image_after": "img/tools/user-patio-dusk-grey.webp",
-            "image_after_alt": "A different patio with grey pavers, a dining table and string lights at dusk",
             "items": [
                 (
                     "One patio, seven styles",
@@ -3364,6 +3843,53 @@ WORKBENCH = {
                     "the garden, so the patio fits the house it belongs to.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real patio photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the patio at night from above —
+            # curved sectional, fire pit, dining table and grill under
+            # the vine pergola: the one patio (kept from the old
+            # legacy image). Row 2 the black dining set with lanterns
+            # and string lights — seating and lights as one design.
+            # Row 3 the grey-paver patio at dusk — house wall, French
+            # doors and route to the garden all visible (kept from
+            # the old legacy image_after). Rows 1 and 3 appear nowhere
+            # else after the backyard page drops its legacy use of
+            # row 1; row 2 is unused anywhere else in the file. The
+            # stone bench photo (user-patio-seating-wall.webp) is NOT
+            # used here: it is the same photo as user-gardenland-
+            # bench.webp, which serves the garden-landscape page's
+            # row 1. Aspects measured with PIL: all three 1.333,
+            # spread 1.000 — the wide lighting shot (outdoor-lighting
+            # 1.778) was swapped out so the three rows display at
+            # matching heights. Full image, natural aspect. Bullets
+            # drawn only from each row's own copy; no new words. No
+            # captions (no figcaption in the competitor rows).
+            "images": [
+                ("img/tools/user-patio-aerial-night.webp",
+                 "Aerial view of the patio at night with a curved sectional, a fire pit, a dining table and a grill under a vine pergola",
+                 ""),
+                ("img/tools/user-patio-dining.webp",
+                 "Patio at night with a black dining set, a curved sectional, a fire pit and string lights",
+                 ""),
+                ("img/tools/user-patio-dusk-grey.webp",
+                 "A different patio with grey pavers, a dining table and string lights at dusk",
+                 ""),
+            ],
+            "bullets": [
+                ["Modern, Rustic, Mediterranean, Coastal, Traditional, Contemporary and Farmhouse",
+                 "The same patio design in seven styles",
+                 "So the style is the only thing that changes"],
+                ["Pick the seating and the lights with the style",
+                 "So the patio reads as one design",
+                 "Not separate pieces"],
+                ["The concept keeps the wall, the doors and the route to the garden",
+                 "So the patio fits the house",
+                 "It belongs to"],
+            ],
+            "icons": ["palette", "sparkle", "scan"],
         },
         "why": {
             "title": "Why plan the patio before paving",
@@ -3719,6 +4245,47 @@ WORKBENCH = {
                     "the lawn, so the deck fits the house it belongs to.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real deck photo per row (Dec 2026, alternating
+            # image+text rows), all the same deck from the same
+            # viewpoint. Row 1 the Warm Timber style render — warm
+            # boards, terracotta pergola, olive tree in pots: one of
+            # the three named finishes. Row 2 the white-baluster deck
+            # — white railings and wood boards, the railing style is
+            # the subject. Row 3 the empty deck by the house wall —
+            # open wood front door, bench and planters, steps to the
+            # lawn. Row 1 is a style tile in this page's style modal;
+            # rows 2 and 3 are unused anywhere else in the file.
+            # Aspects measured with PIL: all three 1.333, spread
+            # 1.000. Full image, natural aspect. Bullets drawn only
+            # from each row's own copy; no new words. No captions (no
+            # figcaption in the competitor rows).
+            "images": [
+                ("img/tools/user-deck-warmwood.webp",
+                 "Warm timber deck with a terracotta pergola, an olive tree in pots and a bistro set",
+                 ""),
+                ("img/tools/user-deck-white-baluster.webp",
+                 "White house deck with white baluster railings, wicker chairs and flower boxes",
+                 ""),
+                ("img/tools/user-deck-entry.webp",
+                 "Empty warm timber deck by the house wall with an open wood front door, a bench and planters",
+                 ""),
+            ],
+            "bullets": [
+                ["Modern White, Warm Timber and Dark Contemporary",
+                 "The same deck in three finishes",
+                 "So the finish is the only thing that changes"],
+                ["Pick the board material and the railing style",
+                 "With the deck style",
+                 "Plus the board direction and the level"],
+                ["The concept keeps the wall, the doors and the route to the lawn",
+                 "So the deck fits the house",
+                 "It belongs to"],
+            ],
+            "icons": ["palette", "sparkle", "scan"],
         },
         "why": {
             "title": "Why plan the deck before building",
@@ -4048,8 +4615,6 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What home exterior design on this page covers",
-            "image": "img/tools/user-exterior-section-chateau.webp",
-            "image_alt": "French chateau front with a fountain and a cobblestone court at dusk",
             "items": [
                 (
                     "Nineteen facade styles to compare",
@@ -4072,6 +4637,50 @@ WORKBENCH = {
                     "they are, so the result is still recognisably your house.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real exterior photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the French chateau front with
+            # fountain and cobblestone court — one of the nineteen
+            # facade styles (kept from the old legacy image). Row 2
+            # the white farmhouse — white cladding and a gabled entry
+            # porch with black posts, cladding and porch chosen
+            # together. Row 3 the red-brick Colonial — white portico,
+            # blue door, black shutters, windows, doors and roof all
+            # in place. Rows 2 and 3 are style tiles on this page
+            # (row 3 is also the page's example image). Aspects
+            # measured with PIL: all three 1.333, spread 1.000 — the
+            # portrait entry-lavender (0.750) and the square
+            # mansion-fountain (1.000) were swapped out so the three
+            # rows display at matching heights. Full image, natural
+            # aspect. Bullets drawn only from each row's own copy; no
+            # new words. No captions (no figcaption in the competitor
+            # rows).
+            "images": [
+                ("img/tools/user-exterior-section-chateau.webp",
+                 "French chateau front with a fountain and a cobblestone court at dusk",
+                 ""),
+                ("img/tools/user-exterior-farmhouse.webp",
+                 "White farmhouse with black trim, a gabled entry porch and a black garage door",
+                 ""),
+                ("img/tools/user-exterior-colonial.webp",
+                 "Red-brick Colonial house with a white portico, a blue front door and black shutters",
+                 ""),
+            ],
+            "bullets": [
+                ["Modern, Contemporary, Scandinavian, Modern Farmhouse, Mediterranean, French Country, Japanese Modern, Mid-Century Modern, Chalet, Colonial, Corporate, Craftsman, Elegant, Glass House, Greek Revival, Modern Blend, Portuguese, Retreat and Stone Clad",
+                 "Each one a different house front",
+                 "So the style is the choice"],
+                ["Pick the material and the entry treatment with the style",
+                 "So the front reads as one design",
+                 "Not three separate choices"],
+                ["The concept keeps the windows, doors and roof where they are",
+                 "So the result is still",
+                 "Recognisably your house"],
+            ],
+            "icons": ["palette", "sparkle", "scan"],
         },
         "why": {
             "title": "Why try the facade on screen first",
@@ -4333,6 +4942,52 @@ WORKBENCH = {
                     "roof is judged on your house, not a showroom model.",
                 ),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real roof photo per row (Dec 2026, alternating
+            # image+text rows). Row 1 the white cottage with a black
+            # standing-seam metal roof — style, gable shape and
+            # material all visible. Row 2 the farmhouse before-and-
+            # after composite — grey shingle roof, then black metal,
+            # the same house side by side (the file itself is the
+            # site's own comparison asset, not a collage made here).
+            # Row 3 the white cottage with a silver standing-seam
+            # metal roof — walls, windows and doors all in place
+            # below it. No roof image is unused anywhere: row 1 is a
+            # style tile, row 2 a styles-grid tile, row 3 the page's
+            # example image and an explore card. Aspects measured
+            # with PIL: 1.764, 1.778, 1.764 — spread 1.008, within
+            # the +/-15% rule, so the three rows display at matching
+            # heights; the square and 1.333 roof images
+            # (colonial-portico 1.000, terrace-dusk 1.333) were
+            # swapped out. Full image, natural aspect. Bullets drawn
+            # only from each row's own copy; no new words. No captions
+            # (no figcaption in the competitor rows).
+            "images": [
+                ("img/tools/user-roof-cottage-farmhouse.webp",
+                 "White cottage with a black standing-seam metal roof, a dormer and a lattice porch",
+                 ""),
+                ("img/tools/user-roof-farmhouse-composite.webp",
+                 "One farmhouse before and after — grey shingle roof, then black standing-seam metal roof",
+                 ""),
+                ("img/tools/user-roof-cottage-silver.webp",
+                 "White cottage with a silver standing-seam metal roof and a lattice porch",
+                 ""),
+            ],
+            "bullets": [
+                ["Seven styles, six shapes, eight colours and six materials",
+                 "Each choice changes the roof",
+                 "Without touching the facade below it"],
+                ["The six roof comparisons below",
+                 "Each show one house with its old roof and its new roof",
+                 "Side by side"],
+                ["The concept keeps the walls, windows and doors",
+                 "So the roof is judged on your house",
+                 "Not a showroom model"],
+            ],
+            "icons": ["palette", "scan", "sparkle"],
         },
         "why": {
             "title": "Why try the roof on screen first",
