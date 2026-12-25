@@ -402,7 +402,19 @@ def section_page(page_path):
             wb_mode, wb_task_prompt = site_sections.PHOTO_TASKS.get(wb_group, {}).get(wb_label, (None, None))
             photo_mode = wb_mode
             template = workbench.get("prompt_template") or wb_task_prompt or ""
-            values = {"room": (workbench["modal"]["options"][0] if workbench.get("modal") else "")}
+            # Dec 2026 fix: modal options became image tiles (dicts with
+            # label/image/alt) in the 7-point rebuild, so the first option
+            # is a dict, not a string. section_page crashed with
+            # "replace() argument 2 must be str, not dict" on every page
+            # whose modal has dict options (interior-design,
+            # room-design-concept) — a 500 on the live preview. Take the
+            # label when the option is a dict.
+            room_option = ""
+            if workbench.get("modal") and workbench["modal"].get("options"):
+                room_option = workbench["modal"]["options"][0]
+                if isinstance(room_option, dict):
+                    room_option = room_option.get("label", "")
+            values = {"room": room_option}
             for group in workbench.get("groups", []):
                 if group.get("default"):
                     values[group["id"]] = group["default"]
@@ -414,6 +426,9 @@ def section_page(page_path):
                 if alias not in values and source in values:
                     values[alias] = values[source]
             for key, value in values.items():
+                # Guard: a group default could also be a dict tile one day.
+                if isinstance(value, dict):
+                    value = value.get("label", "")
                 template = template.replace("{" + key + "}", value)
             photo_prompt = template
     if page.kind == "solution":
