@@ -2351,6 +2351,47 @@ WORKBENCH.update({
                 ("Works for any room",
                  "Living room, bedroom, kitchen, bathroom, office or dining room — the same panel clears each one."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real room-cleaner photo per row (Dec 2026,
+            # alternating image+text rows): row 1 the sage-green empty
+            # room — bare wood floor, art kept on the walls, the room
+            # after the furniture is out; row 2 the open-plan empty
+            # room and kitchen — walls, floor, kitchen units and door
+            # all kept; row 3 the seaview empty room — a different
+            # room type, glass doors to the sea, the "any room" proof.
+            # Three DIFFERENT rooms, one image each; none is the hero
+            # (living empty) or the main slider pair. Each also
+            # appears as the after-half of its own extra slider below
+            # the workbench — the cleaner has only 8 images and all 8
+            # are in sliders/hero, so no fully-unused image exists.
+            # Full image, natural aspect. Bullets drawn only from each
+            # row's own copy; no new words. No captions (no figcaption
+            # in the competitor rows).
+            "images": [
+                (USER_CLEANER_SAGE_EMPTY,
+                 "The same sage-green room empty, light wood floor kept",
+                 ""),
+                (USER_CLEANER_OPENPLAN_EMPTY,
+                 "Open-plan living room and kitchen empty, dark wood floor, white kitchen units and door kept",
+                 ""),
+                (USER_CLEANER_SEAVIEW_EMPTY,
+                 "Seaview room empty, tiled floor and glass doors to the sea kept",
+                 ""),
+            ],
+            "bullets": [
+                ["Sofas, chairs, rugs and loose clutter",
+                 "Taken out of the photo",
+                 "Judge the room instead of the things in it"],
+                ["Walls, floor, doors and windows stay where they are",
+                 "The empty room",
+                 "should still be recognisably your room"],
+                ["Living room, bedroom, kitchen, bathroom, office or dining room",
+                 "The same panel clears each one"],
+            ],
+            "icons": ["sparkle", "scan", "palette"],
         },
         "why": {
             "title": "Why empty the room first",
@@ -2673,30 +2714,38 @@ WORKBENCH.update({
                 ("Plan the storage, not just the look",
                  "Choose the cabinet type — kitchen, vanity, wardrobe, closet — and think about drawers, hanging space and shelves, not only the fronts."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
             # One real cabinet photo per row (Dec 2026, alternating
             # image+text rows): row 1 the cream-and-oak kitchen — cabinets
             # judged against the room's actual walls, light and floor;
-            # row 2 the oak vanity — the wood finish from the row's own
-            # white/wood/grey/gloss list; row 3 the white-and-wood mudroom
-            # built-ins — bench, baskets, shoe cubbies and drawers, the
-            # storage planning the row is about. All three also appear
-            # elsewhere on the page (explore cards / sliders); the rows
-            # reuse them the way the living-room rows reuse the slider's
-            # renovated half. Full image, natural aspect.
+            # row 2 the white kitchen with an island — the white finish
+            # from the row's own white/wood/grey/gloss list; row 3 the
+            # white-and-wood mudroom built-ins — bench, baskets, shoe
+            # cubbies and drawers, the storage planning the row is about.
+            # NO row image is the page hero or a main-slider image: the
+            # oak vanity was the slider's before-half, so it was replaced
+            # (26 Dec 2026). All three rows also appear in small explore
+            # cards / ideas sliders elsewhere on the page — flagged in the
+            # batch report, since all 22 cabinet images are used on the
+            # page and no fully-unused cabinet image exists. Full image,
+            # natural aspect.
             "images": [
                 (USER_CABINET_KITCHEN_CREAM_OAK,
                  "Cream and oak kitchen with a wood worktop, sink and window",
-                 "Cabinets judged against your actual walls, light and floor."),
-                (USER_CABINET_VANITY_OAK,
-                 "Bathroom vanity in natural oak with drawers, mirror and window",
-                 "White, wood, grey and gloss — compare before you pay."),
+                 ""),
+                (USER_CABINET_KITCHEN_WHITE_ISLAND,
+                 "A white kitchen with an island, white cabinets and a marble top",
+                 ""),
                 (USER_CABINET_LAUNDRY_BUILTIN,
                  "White and wood mudroom built-ins with a bench, baskets, shoe cubbies and drawers",
-                 "Drawers, hanging space and shelves — not only the fronts."),
+                 ""),
             ],
             "bullets": [
                 ["Start from a photo of your kitchen, bathroom or bedroom",
-                 "Cabinets judged against your actual walls, light and floor"],
+                 "judged against your actual walls, light and floor"],
                 ["White, wood, grey and gloss finishes",
                  "Compare them side by side",
                  "Before you pay a carpenter or a showroom"],
@@ -3014,6 +3063,50 @@ WORKBENCH.update({
                 ("Keeps the room itself",
                  "The walls, floor, windows and doors stay exactly where they are. Only the furniture is new, so the result is still recognisably your room."),
             ],
+            # Competitor row layout (26 Dec 2026): this section opts
+            # into the scoped .cap-rows-media modifier (white section,
+            # H2 ~2rem, H3 ~20px plain black, red-dot bullets).
+            "row_layout": "media",
+            # One real furniture-generator photo per row (Dec 2026,
+            # alternating image+text rows): row 1 the cream bouclé
+            # curved sofa with travertine table — a new piece
+            # designed, shape and material; row 2 the beige linen
+            # sofa in a bright living room — a furnished room, sofa
+            # and coffee table in place (NOT the furnished-room hero/
+            # slider image: one image, one place — the hero image
+            # stays out of the rows); row 3 the Japandi bedroom —
+            # light wood platform bed, tatami mats, paper lantern,
+            # walls, windows and floor all intact, only the furniture
+            # is new. Three DIFFERENT concept images, one per row.
+            # Each also appears as a small tile in the page's own
+            # "Furniture concepts to try" gallery below — flagged, not
+            # hidden: no generator image exists outside that gallery,
+            # the hero and the slider. Full image, natural aspect.
+            # Bullets drawn only from each row's own copy; no new
+            # words. No captions (no figcaption in competitor rows).
+            "images": [
+                (USER_GENERATOR_SOFA_BOUCLE,
+                 "Cream bouclé curved sofa with a travertine coffee table",
+                 ""),
+                (USER_GENERATOR_SOFA_BEIGE,
+                 "Beige linen sofa in a bright living room with a round wood coffee table",
+                 ""),
+                (USER_GENERATOR_BEDROOM_JAPANDI,
+                 "Japandi bedroom with a light wood platform bed, tatami mats and a paper lantern",
+                 ""),
+            ],
+            "bullets": [
+                ["Shape, material and size",
+                 "Designs a new piece for your room",
+                 "Instead of recolouring a photo you already have"],
+                ["Sofa, chairs and a table in place",
+                 "Start from the bare room",
+                 "The layout is decided before anything is bought"],
+                ["Walls, floor, windows and doors stay exactly where they are",
+                 "Only the furniture is new",
+                 "Still recognisably your room"],
+            ],
+            "icons": ["sparkle", "palette", "scan"],
         },
         "why": {
             "title": "Why generate furniture here",

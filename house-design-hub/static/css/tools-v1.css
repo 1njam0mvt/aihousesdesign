@@ -550,3 +550,37 @@
 .tool-section.tool-section-alt[aria-labelledby="wb-cap-title"] { background: #F8FAFC; padding: clamp(3rem, 8vw, 6.25rem) 16px; }
 #wb-cap-title { text-align: center; font-family: var(--hd-sans); font-size: clamp(2.25rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; color: var(--hd-ink); margin-bottom: 1rem; }
 @media (max-width: 699px) { .cap-row, .cap-row-flip { flex-direction: column; gap: 1.5rem; margin: 2.5rem 0; } }
+/* Capabilities rows, "media" layout (competitor pattern, 26 Dec 2026
+   screenshots image-6f58c9b5.png / image-db0528e5.png): opt-in per
+   section via capabilities.row_layout == "media" — the template adds
+   .cap-rows-media to the section, and ONLY that section renders this
+   look. Every other section keeps the base .cap-row rules above
+   untouched. Values from the competitor screenshots: WHITE section
+   background (no #F8FAFC), H2 big bold centred ~2rem (32px), rows
+   2-column alternating, text LEFT-aligned (never centred), column
+   gap ~60px, row gap ~80px, H3 ~20px weight 700 plain BLACK (no red
+   word, no highlight, no stroke — red lives in the chip icon and the
+   bullet dots only), body ~15px grey line-height 1.6, bullets red
+   dots ~8px with grey text, icon chip pink rounded square ~48px
+   (#FDE8EC) with a red line icon at the top-left of the text column,
+   images large radius 18px soft shadow, no border, NO figcaption, NO
+   green anywhere in the rows. Section start: H2, then row 1 text
+   left / image right, row 2 image left / text right — no
+   sub-paragraph under the H2. Mobile stacks text above the image. */
+.tool-section.tool-section-alt.cap-rows-media[aria-labelledby="wb-cap-title"] { background: #fff; padding: clamp(3rem, 8vw, 6.25rem) 16px; }
+.tool-section.tool-section-alt.cap-rows-media #wb-cap-title { font-size: 2rem; }
+.cap-rows-media .cap-row { gap: 3.75rem; margin: 5rem 0; }
+.cap-rows-media .cap-row-copy { text-align: left; }
+.cap-rows-media .cap-row-head { gap: .75rem; margin-bottom: 1rem; }
+.cap-rows-media .cap-row-copy h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--hd-ink); }
+.cap-rows-media .cap-accent { color: inherit; }
+.cap-rows-media .cap-row-copy p { font-size: .94rem; color: var(--hd-muted); line-height: 1.6; }
+.cap-rows-media .cap-icon-chip { width: 3rem; height: 3rem; }
+.cap-rows-media .cap-icon-chip svg { width: 24px; height: 24px; }
+.cap-rows-media .cap-bullets { gap: .65rem; }
+.cap-rows-media .cap-bullets li { color: var(--hd-muted); font-size: .94rem; line-height: 1.6; }
+.cap-rows-media .cap-bullets li::before { background: #d92d20; }
+.cap-rows-media .cap-row-figure img { border-radius: 18px; box-shadow: 0 16px 32px rgba(0,0,0,.10); }
+.cap-rows-media .cap-row-figure figcaption { display: none; }
+.cap-rows-media .cap-row-single .cap-row-copy { text-align: left; }
+@media (max-width: 699px) { .cap-rows-media .cap-row, .cap-rows-media .cap-row-flip { flex-direction: column; gap: 1.5rem; margin: 2.5rem 0; } }
