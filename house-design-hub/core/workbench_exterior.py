@@ -192,6 +192,9 @@ WORKBENCH = {
                 ("img/tools/user-renovator-colonial-gambrel.webp",
                  "Red-brick Dutch Colonial house with a gambrel roof, white portico and black shutters",
                  ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
             "bullets": [
                 ["Pick from 31 facade styles",
@@ -1715,9 +1718,24 @@ WORKBENCH = {
             # at all — its hero is img/hero-construction.webp and its
             # hero-section image is the old-house renovation photo,
             # and every explore card reuses other pages' images. All
-            # three rows render imageless (cap-row-single) rather than
+            # three rows use the shared placeholder (below) rather than
             # borrowing another section's photo. Bullets drawn only
             # from each row's own copy; no new words.
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+            ],
             "bullets": [
                 ["A room extension, an added storey, a garage or a covered terrace",
                  "Each meet the house differently",
@@ -2401,6 +2419,9 @@ WORKBENCH = {
                 ("img/tools/user-pool-pergola-elevated.webp",
                  "Stone terrace with a vine-covered pergola, dining table, fire pit and grill at dusk",
                  ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
             "bullets": [
                 ["A rectangular pool parallel to the house and a freeform pool across the garden",
@@ -2615,9 +2636,24 @@ WORKBENCH = {
             # row 3 (a walking route to the entrance), but the
             # template pairs images to rows in order, so listing it
             # would show it next to row 1 (driveway materials) — a
-            # mismatch — so all three rows render imageless
-            # (cap-row-single) instead. Bullets drawn only from each
+            # mismatch — so all three rows use the shared
+            # placeholder (below) instead. Bullets drawn only from each
             # row's own copy; no new words.
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+            ],
             "bullets": [
                 ["Gravel, concrete, stone pavers, asphalt and brick",
                  "Each sit differently against the facade",
@@ -2840,6 +2876,9 @@ WORKBENCH = {
                  ""),
                 ("img/tools/user-fence-grey-front.webp",
                  "Modern grey house with wood cladding, black metal railings and a concrete drive",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
                  ""),
             ],
             "bullets": [
@@ -3072,6 +3111,9 @@ WORKBENCH = {
                  ""),
                 ("img/tools/user-doorwindow-luxury-white.webp",
                  "Modern luxury white house with floor-to-ceiling glass walls and glass balconies",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
                  ""),
             ],
             "bullets": [

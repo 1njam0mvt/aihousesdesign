@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226d">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226e">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -758,11 +758,20 @@
   </section>
   {% endif %}
   {% if workbench.faq %}
-  <section class="tool-section" aria-labelledby="wb-faq-title">
-    <h2 id="wb-faq-title">Frequently asked questions</h2>
-    {% for question, answer in workbench.faq %}
-    <details class="faq-item"><summary>{{ question }}</summary><p>{{ answer }}</p></details>
-    {% endfor %}
+  <section class="tool-section faq-split" aria-labelledby="wb-faq-title">
+    <div class="faq-split-intro">
+      <p class="faq-eyebrow">FAQ</p>
+      <h2 id="wb-faq-title">Frequently asked <span>questions</span></h2>
+      <div class="faq-stuck-card">
+        <p class="faq-stuck-label">Still stuck?</p>
+        <a class="btn primary" href="#tool-panel">{{ workbench.cta.button }}</a>
+      </div>
+    </div>
+    <div class="faq-split-list">
+      {% for question, answer in workbench.faq %}
+      <details class="faq-item"><summary><span class="faq-num">{{ "%02d" | format(loop.index) }}</span><span class="faq-q">{{ question }}</span><span class="faq-toggle" aria-hidden="true"></span></summary><p>{{ answer }}</p></details>
+      {% endfor %}
+    </div>
   </section>
   {% endif %}
   </div>
@@ -890,11 +899,20 @@
   {% endif %}
 
   {% if not workbench %}
-  <section aria-labelledby="section-faq">
-    <h2 id="section-faq">Frequently asked questions</h2>
-    {% for question, answer in faqs %}
-    <details class="faq-item"><summary>{{ question }}</summary><p>{{ answer }}</p></details>
-    {% endfor %}
+  <section class="faq-split" aria-labelledby="section-faq">
+    <div class="faq-split-intro">
+      <p class="faq-eyebrow">FAQ</p>
+      <h2 id="section-faq">Frequently asked <span>questions</span></h2>
+      <div class="faq-stuck-card">
+        <p class="faq-stuck-label">Still stuck?</p>
+        <a class="btn primary" href="{{ url_for('designer') }}">Start designing</a>
+      </div>
+    </div>
+    <div class="faq-split-list">
+      {% for question, answer in faqs %}
+      <details class="faq-item"><summary><span class="faq-num">{{ "%02d" | format(loop.index) }}</span><span class="faq-q">{{ question }}</span><span class="faq-toggle" aria-hidden="true"></span></summary><p>{{ answer }}</p></details>
+      {% endfor %}
+    </div>
   </section>
   {% endif %}
 

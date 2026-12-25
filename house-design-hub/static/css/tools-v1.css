@@ -225,15 +225,19 @@
 .cap-card p, .why-card p { margin: 0; color: var(--hd-ink); font-size: clamp(1rem, 1.4vw, 1.05rem); line-height: 1.65; }
 .steps { counter-reset: step; display: grid; gap: .9rem; margin-top: 1rem; padding: 0; list-style: none; }
 @media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-/* Dec 2026 look pass — how-it-works: no cards, no borders, plain text
-   with solid green numbered circles (our theme green, not the
-   competitor's red). */
-.steps li { border: none; background: transparent; padding: 0; }
-.steps li::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center;
-  width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-size: 1.05rem; font-weight: 800; margin-bottom: .5rem; }
+/* Dec 2026 look pass — how-it-works: no cards, no borders, plain text.
+   26 Dec 2026, owner: copy the competitor's How it works section exactly
+   (centred steps, 48px circles above each heading, plain white background),
+   ONLY difference: the 1-2-3 circles are GREEN (our theme), not the
+   competitor's red. Section background is plain white — no tinted band. */
+#how-it-works { background: #fff; }
+#wb-how-title { text-align: center; font-size: 2.25rem; } /* Competitor's How it works heading is centred, ~36px; ours was left-aligned at the base ~25-30px. Section position on the page is unchanged. */
+.steps li { border: none; background: transparent; padding: 0; text-align: center; }
+.steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center;
+  width: 3rem; height: 3rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-size: 1.25rem; font-weight: 800; margin: 0 auto .75rem; }
 .steps h3 { font-family: var(--hd-sans); margin: 0 0 .3rem; font-weight: 700 !important; color: var(--hd-ink); } .steps p { margin: 0; color: var(--hd-muted); }
 .explore-grid { display: grid; gap: .9rem; margin-top: 1rem; }
-@media (min-width: 700px) { .explore-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) { .explore-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } } /* 26 Dec 2026: auto-fit so 4-card pages (13) and 11-card cabinet fill the row — the old repeat(3,1fr) left 1 card + 2 empty columns on row 2. */
 .explore-card { border: 1px solid var(--hd-line); border-radius: 14px; overflow: hidden; background: #fff; }
 /* Dec 2026 preview-fit fix — card images show the FULL image at its
    natural aspect ratio: the old fixed 150px height + object-fit cover cut
@@ -573,8 +577,7 @@
    stroke under it (160px, owner 26 Dec), then row 1 — NO gap above
    the H2, tiny gap H2 to row 1. Mobile stacks text above the image. */
 .tool-section.tool-section-alt.cap-rows-media[aria-labelledby="wb-cap-title"] { background: #fff; padding: 0.25rem 16px clamp(1.5rem, 4vw, 2.5rem); margin-top: -1rem; } /* Top padding ~0 + pull-up, owner 26 Dec: NO gap above the master heading; bottom kept for the below-gap. */
-.tool-section.tool-section-alt.cap-rows-media #wb-cap-title { font-size: 2.5rem; margin-top: 0; margin-bottom: 0.25rem; color: #d92d20; } /* H2 40px, full RED per owner 26 Dec (was black, then dark reddish); margins tightened: NO gap above, tiny gap below. */
-.cap-rows-media #wb-cap-title::after { content: ""; display: block; width: 160px; height: 12px; margin: 0.4rem auto 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='12'%20viewBox='0%200%20160%2012'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0'%20stop-color='%23d92d20'/%3E%3Cstop%20offset='1'%20stop-color='%232D8A5E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M4%204%20Q%2080%2012%20156%204'%20fill='none'%20stroke='url(%23g)'%20stroke-width='4'%20stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 160px 12px; } /* Bent red-green stroke under the master heading, owner 26 Dec: red to green, stretched to 160px, gently curved (bent). */
+.tool-section.tool-section-alt.cap-rows-media #wb-cap-title { font-size: 2.5rem; margin-top: 0; margin-bottom: 0.25rem; color: var(--hd-ink); } /* H2 40px, back to BLACK per owner 26 Dec (red reverted — he did not like the red live); margins stay tight: NO gap above, tiny gap below. */
 .cap-rows-media .cap-row { gap: 3.75rem; margin: 3rem 0; } /* Row gap reduced 26 Dec 2026 per owner: 5rem (80px) -> 3rem (48px) between the images. Column gap unchanged. */
 .cap-rows-media .cap-row:first-of-type { margin-top: 0.25rem; } /* First row hugs the heading, owner 26 Dec: very little gap between the master heading and the rows. */
 .cap-rows-media .cap-row-copy { text-align: left; }
@@ -591,3 +594,44 @@
 .cap-rows-media .cap-row-figure figcaption { display: none; }
 .cap-rows-media .cap-row-single .cap-row-copy { text-align: left; }
 @media (max-width: 699px) { .cap-rows-media .cap-row, .cap-rows-media .cap-row-flip { flex-direction: column; gap: 1.5rem; margin: 2.5rem 0; } }
+
+/* Split-layout numbered FAQ (26 Dec 2026, owner: researched beehiiv/OneHop
+   "Questions, Answered" pattern) — replaces the full-width FAQ cards, whose
+   short questions left ~900px of empty white card to their right.
+   Left ~35%: eyebrow + big heading ("questions" in red) + "Still stuck?"
+   card reusing the page's existing CTA button/link. Right ~65%: numbered
+   accordion (red number, 18-20px question, circular red plus that rotates
+   45deg into an X when open, hairline dividers, thin red rail on the open
+   row's left edge, 15-16px answers). Shared by BOTH FAQ blocks in
+   site_section.html (workbench + site-level), so every page gets it.
+   Literal hex values (not --hd-* vars) so the site-level block outside
+   .tool-page renders identically. Scoped under .faq-split so the
+   _studio_guide.html FAQ (plain .faq-item) is untouched. */
+.faq-split { display: grid; gap: 2rem; }
+@media (min-width: 900px) {
+  .faq-split { grid-template-columns: 35fr 65fr; gap: 3rem; align-items: start; }
+  .faq-split-intro { position: sticky; top: 1.5rem; }
+}
+.faq-split-intro .faq-eyebrow { margin: 0 0 .6rem; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #d92d20; }
+.faq-split-intro h2 { margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -.01em; color: #1A1A1A; }
+.faq-split-intro h2 span { color: #d92d20; }
+.faq-stuck-card { margin-top: 1.5rem; border: 1px solid #E5E5E5; border-radius: 14px; background: #F6F6F6; padding: 1.25rem 1.25rem 1.35rem; }
+.faq-stuck-label { margin: 0 0 .8rem; font-size: 1.05rem; font-weight: 700; color: #1A1A1A; }
+.faq-stuck-card .btn.primary { display: inline-block; background: #235d42; border: 1px solid #235d42; color: #fff; border-radius: 10px; padding: .65rem 1.1rem; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer; }
+.faq-stuck-card .btn.primary:hover { background: #1a4632; border-color: #1a4632; }
+.faq-split-list { min-width: 0; }
+.faq-split .faq-item { border: none; border-bottom: 1px solid #E5E5E5; border-radius: 0; background: transparent; padding: 0; margin-bottom: 0; }
+.faq-split .faq-item:first-child { border-top: 1px solid #E5E5E5; }
+.faq-split .faq-item[open] { box-shadow: inset 3px 0 0 #d92d20; }
+.faq-split .faq-item summary { display: flex; align-items: flex-start; gap: .9rem; padding: 1.1rem .25rem 1.1rem .9rem; font-weight: 600; cursor: pointer; color: #1A1A1A; list-style: none; }
+.faq-split .faq-item summary::-webkit-details-marker { display: none; }
+.faq-split .faq-item summary::marker { content: ""; }
+.faq-split .faq-num { flex: 0 0 auto; font-size: .95rem; font-weight: 800; color: #d92d20; line-height: 1.5; padding-top: .1rem; }
+.faq-split .faq-q { flex: 1 1 auto; font-size: 1.15rem; font-weight: 600; line-height: 1.45; color: #1A1A1A; }
+.faq-split .faq-toggle { flex: 0 0 auto; position: relative; width: 2rem; height: 2rem; border-radius: 50%; background: #d92d20; margin-top: .05rem; transition: transform .2s ease; }
+.faq-split .faq-toggle::before, .faq-split .faq-toggle::after { content: ""; position: absolute; top: 50%; left: 50%; background: #fff; border-radius: 2px; }
+.faq-split .faq-toggle::before { width: 14px; height: 2px; transform: translate(-50%, -50%); }
+.faq-split .faq-toggle::after { width: 2px; height: 14px; transform: translate(-50%, -50%); }
+.faq-split .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+.faq-split .faq-item summary:hover .faq-q { color: #d92d20; }
+.faq-split .faq-item p { color: #555555; font-size: .95rem; line-height: 1.7; margin: 0; padding: 0 3rem 1.15rem 3.1rem; }
