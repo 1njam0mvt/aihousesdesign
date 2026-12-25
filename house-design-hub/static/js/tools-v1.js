@@ -86,6 +86,19 @@
       if (ev.target === input) { return; }
       input.click();
     });
+    /* Drag-and-drop (Dec 2026, competitor parity): dropping a file on
+       the box fills the hidden input and fires change, so the preview
+       and file-name update run exactly as for a picked file. */
+    box.addEventListener('dragover', function (ev) { ev.preventDefault(); box.classList.add('dragging'); });
+    box.addEventListener('dragleave', function () { box.classList.remove('dragging'); });
+    box.addEventListener('drop', function (ev) {
+      ev.preventDefault();
+      box.classList.remove('dragging');
+      if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+        input.files = ev.dataTransfer.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
     input.addEventListener('change', function () {
       if (name) { name.textContent = (input.files && input.files[0]) ? input.files[0].name : 'No file chosen'; }
     });
