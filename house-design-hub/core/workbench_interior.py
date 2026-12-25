@@ -3077,7 +3077,7 @@ WORKBENCH.update({
         "capabilities": {
             "title": "What the cabinet tool does",
             "eyebrow": "CABINET TOOL",
-            "headline": "See new cabinets in your room before you buy",
+            "headline": "Compare the look before you order anything",
             "items": [
                 ("See cabinets in your own room",
                  "Start from a photo of your kitchen, bathroom or bedroom, so the cabinets are judged against your actual walls, light and floor."),
