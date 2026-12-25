@@ -1176,13 +1176,13 @@ WORKBENCH = {
                 "label": "Backyard style",
                 "tiles": True,
                 "options": [
-                    {"label": "Countryside", "image": "img/tools/user-backyard-countryside.webp", "alt": "White farmhouse front at dusk with a porch, picket fence and sunflowers"},
-                    {"label": "Classic", "image": "img/tools/user-backyard-classic.webp", "alt": "White farmhouse rear with a covered porch and stone patio"},
-                    {"label": "Cozy Space", "image": "img/tools/user-backyard-cozy.webp", "alt": "Garden path at dusk to a pergola patio with fire-pit seating"},
-                    {"label": "Minimalist", "image": "img/tools/user-backyard-firepit-sunset.webp", "alt": "Modern concrete house backyard patio at sunset with a fire-pit bowl"},
-                    {"label": "Modern", "image": "img/tools/user-backyard-firepit-patio.webp", "alt": "Modern single-storey white house with a stone patio, fire pit and curved sectional at dusk"},
-                    {"label": "Contemporary", "image": "img/tools/user-backyard-pergola-patio.webp", "alt": "Modern rear patio with a black louvered pergola and wicker L-sofa"},
-                    {"label": "Luxury", "image": "img/tools/user-backyard-luxury.webp", "alt": "Backyard pool at sunset with a wood pergola and a stone house"},
+                    {"label": "Countryside", "image": "img/tools/user-backyard-countryside.webp", "alt": "Cottage garden with a stone path, a waterfall pond and a stone and timber cottage in autumn"},
+                    {"label": "Classic", "image": "img/tools/user-garden-formal-fountain.webp", "alt": "White farmhouse rear with a covered porch, a formal garden, a fountain and symmetrical boxwood beds"},
+                    {"label": "Cozy Space", "image": "img/tools/user-landscape-brick-courtyard.webp", "alt": "Red-brick rear courtyard at dusk with a fire-pit lounge, string lights and outdoor sofas"},
+                    {"label": "Geometric Beds", "image": "img/tools/user-landscape-fountain-parterre.webp", "alt": "Formal parterre garden with a central white fountain and white roses at dusk"},
+                    {"label": "Modern", "image": "img/tools/user-backyard-modern.webp", "alt": "Modern white two-storey house rear with a reflecting pool, minimalist planting and a sofa at dusk"},
+                    {"label": "Contemporary", "image": "img/tools/user-backyard-contemporary.webp", "alt": "Modern two-storey house rear with a pool waterfall, a pergola, cypress trees and a blue pool glow at dusk"},
+                    {"label": "Luxury", "image": "img/tools/user-exterior-mansion-fountain.webp", "alt": "Modern luxury mansion at dusk with a three-tier fountain, a paver court, palms and landscaping"},
                 ],
                 "default": "Modern",
                 "modal": None,
@@ -1248,6 +1248,11 @@ WORKBENCH = {
                 "Brick herringbone patio with a fire pit, curved sofa, pergola with string lights and an outdoor-kitchen grill",
                 "Brick patio with a fire pit",
             ),
+            (
+                "img/tools/user-backyard-lagoon-pool.webp",
+                "Tropical lagoon pool with a rock waterfall and palms",
+                "Lagoon pool with a waterfall",
+            ),
         ],
         "prompt_template": (
             "Design this backyard for {use} in {style} style with {elements}, "
@@ -1259,6 +1264,10 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What backyard design on this page covers",
+            "image": "img/tools/user-patio-aerial-night.webp",
+            "image_alt": "Aerial view of a backyard patio at night with a curved sectional, a fire pit, a dining table and a grill under a vine pergola",
+            "image_after": "img/tools/user-backyard-pool-sunset.webp",
+            "image_after_alt": "Backyard pool at sunset with a wood pergola, a stone house, a lawn and loungers",
             "items": [
                 (
                     "Seating out of the main path",
@@ -1332,11 +1341,24 @@ WORKBENCH = {
                 ),
             ],
         },
-        # Backyard ideas to try (25 Dec 2026, owner images): five single
-        # backyard photos, each a different yard — never pairs.
+        # Backyard design ideas (competitor carousel, 25 Dec 2026, owner
+        # images): six cards, each a different backyard idea — never pairs.
+        # The five old-build extra tiles follow them in the same grid.
         "styles": {
-            "title": "Backyard ideas to try",
+            "title": "Backyard design ideas",
             "tiles": [
+                ("img/tools/user-exterior-entry-lavender.webp", "Lit Stone Walkway",
+                 "Stone steps with lavender beds on both sides leading to a lit stone-clad entrance at dusk"),
+                ("img/tools/user-patio-firepit-closeup.webp", "Circular Fire Pit Patio",
+                 "Round stone fire pit close-up with a sofa and flagstone at dusk"),
+                ("img/tools/user-pool-pond-garden.webp", "Naturalistic Path",
+                 "Modern white house with a stone-step path through lavender and ornamental grasses beside a pond and waterfall at dusk"),
+                ("img/tools/user-gardenland-patio-eggchair.webp", "Zen Deck Lounge",
+                 "Outdoor sofa with cushions, a round stone coffee table, an olive tree and a wicker egg chair at golden hour"),
+                ("img/tools/user-deck-night.webp", "Pergola Lounge & Fire Pit",
+                 "Large wood deck at night with a pergola, string lights, a lounge sofa, a round stone fire pit and a gazebo"),
+                ("img/tools/user-patio-modern-chaise.webp", "Indoor-Outdoor Flow",
+                 "Modern white house with sliding glass doors open to a patio, a chaise daybed and an olive tree"),
                 ("img/tools/user-backyard-brick-patio.webp", "Brick patio with fire pit",
                  "Brick herringbone patio with a fire pit, curved sofa, pergola with string lights and an outdoor-kitchen grill"),
                 ("img/tools/user-backyard-kitchen-dusk.webp", "Outdoor kitchen at dusk",
@@ -1369,6 +1391,12 @@ WORKBENCH = {
                     "A paved patio with seating, shade and a fire pit.",
                     "img/tools/user-backyard-pergola-patio.webp",
                     "/features/tools/patio-design",
+                ),
+                (
+                    "Pool Design",
+                    "Plan a pool with a deck, a pergola and planting.",
+                    "img/tools/user-pool-dusk.webp",
+                    "/features/tools/pool-design",
                 ),
             ],
         },
@@ -1634,7 +1662,7 @@ WORKBENCH = {
             "patio and the paths together — the house, the boundary and the "
             "route to the door stay as they are."
         ),
-        "hero_image": "img/tools/user-gardenland-patio-eggchair.webp",
+        "hero_image": "img/tools/user-gardenland-waterfall.webp",
         "hero_alt": "Lush garden patio with an outdoor sofa, wicker egg chair, round stone coffee table and a stepping-stone path at golden hour",
         "hero_section_image": "img/tools/user-gardenland-waterfall.webp",
         "hero_section_alt": "Stone waterfall wall fountain with a sheet of water falling into a round stone basin, ferns and hostas around it",
@@ -1758,7 +1786,7 @@ WORKBENCH = {
                 (
                     "Garden Design",
                     "Planting beds, a patio and paths for a smaller garden.",
-                    "img/tools/user-gardenland-planters.webp",
+                    "img/tools/user-gardenland-bench.webp",
                     "/features/tools/garden-design",
                 ),
                 (
@@ -1817,7 +1845,7 @@ WORKBENCH = {
             "beds and paths inside the visible boundary — the fence, the "
             "door and the sunny spots stay as they are."
         ),
-        "hero_image": "img/tools/user-gardenplan-raised-beds.webp",
+        "hero_image": "img/tools/user-gardenplan-flagstone-path.webp",
         "hero_alt": "Backyard vegetable and flower garden with three raised wooden beds, gravel paths, pink coneflowers, lavender and orange marigolds",
         "hero_section_image": "img/tools/user-gardenplan-flagstone-path.webp",
         "hero_section_alt": "Curved irregular flagstone garden path through a lawn and planted borders",
@@ -1934,13 +1962,13 @@ WORKBENCH = {
                 (
                     "Landscape Design",
                     "Plan paths and planting for the whole front or back yard.",
-                    "img/tools/user-gardenplan-hedge-lawn.webp",
+                    "img/tools/user-landscape-boxy-after.webp",
                     "/features/landscaping",
                 ),
                 (
                     "Garden Design",
                     "Planting beds, a patio and paths for a smaller garden.",
-                    "img/tools/user-gardenplan-planters-patio.webp",
+                    "img/tools/user-garden-cottage-bloom.webp",
                     "/features/tools/garden-design",
                 ),
                 (
@@ -2130,7 +2158,7 @@ WORKBENCH = {
                 (
                     "Landscape Design",
                     "Plan paths and planting for the front or back yard.",
-                    "img/tools/user-pool-pond-garden.webp",
+                    "img/tools/user-landscape-boxy-after.webp",
                     "/features/landscaping",
                 ),
             ],
@@ -2493,7 +2521,7 @@ WORKBENCH = {
                 (
                     "Landscape Design",
                     "Plan paths and planting for the front or back yard.",
-                    "img/tools/user-fence-hedge-corridor.webp",
+                    "img/tools/user-landscape-boxy-after.webp",
                     "/features/landscaping",
                 ),
                 (
@@ -2686,7 +2714,7 @@ WORKBENCH = {
                 (
                     "Exterior Paint Visualizer",
                     "Repaint the facade and compare colours on the same house.",
-                    "img/tools/user-doorwindow-thatched.webp",
+                    "img/tools/user-paint-craftsman-green.webp",
                     "/features/tools/exterior-paint",
                 ),
             ],
@@ -3069,12 +3097,13 @@ WORKBENCH = {
     },
     "/features/tools/patio-design": {
         # Patio Design (section 7 of 8). Owner images, 25 Dec 2026.
-        # The style picker is a VERIFIED same-patio set: four renders of
-        # one patio design (curved sectional + round fire pit, dining
-        # table, steel-grill kitchen, raised pergola patio, string
-        # lights, dusk, same high-angle viewpoint) in four styles —
-        # Modern, Mediterranean, Rustic, Classic. Verified by direct
-        # viewing. No true before/after pair, so slider is None.
+        # Patio-A is ONE 15-member same-scene set: the old "patio I" (4)
+        # and "patio J" (3) are the same high-angle dusk viewpoint
+        # (curved sectional + round fire pit left, dining centre, grill
+        # island right, white-column pergola, French doors, string
+        # lights). Style has 7 filled tiles (Minimalist GAP); Type has 2
+        # (5 GAP); Surface has 4 (3 GAP); Features has 7 (Water Feature
+        # GAP). No true before/after pair, so slider is None.
         "hero_title": "Turn Backyard Photos into AI Patio Designs",
         "hero_section_title": "AI Patio Design — Create a Patio Design in Seconds",
         "hero_accent": "Create a Patio Design",
@@ -3083,8 +3112,8 @@ WORKBENCH = {
         ),
         "hero_image": "img/tools/user-patio-modern.webp",
         "hero_alt": "Backyard patio at dusk with a curved sectional and round stone fire pit, a dining table, an outdoor kitchen with a steel grill and a white-column pergola",
-        "hero_section_image": "img/tools/user-patio-stone-firepit.webp",
-        "hero_section_alt": "Stone fire-pit patio with four swivel chairs, a curved stone bench wall and a terraced flower garden",
+        "hero_section_image": "img/tools/user-patio-section-wood.webp",
+        "hero_section_alt": "Wood-clad house with a covered patio, a sectional sofa and a dining table under a rattan pendant",
         "panel_title": "Plan your patio",
         "tabs": None,
         "upload": {
@@ -3096,47 +3125,23 @@ WORKBENCH = {
                 "id": "patio-type",
                 "label": "Patio Type",
                 "options": [
-                    "Dining",
-                    "Lounge",
                     "Fire Pit",
-                    "Poolside",
-                    "Grill",
                     "Multi-Purpose"
                 ],
-                "default": "Dining",
+                "default": "Fire Pit",
                 "modal": {
                     "id": "patio-type-modal",
                     "title": "Patio Type",
                     "tiles": [
                         {
-                            "label": "Dining",
-                            "image": "img/tools/user-patio-dining.webp",
-                            "alt": "Backyard patio at night with a dining table at the centre"
-                        },
-                        {
-                            "label": "Lounge",
-                            "image": "img/tools/user-patio-firepit-dusk.webp",
-                            "alt": "Evening patio with a round stone fire pit, curved sectional, dining table and pergola"
-                        },
-                        {
                             "label": "Fire Pit",
-                            "image": "img/tools/user-patio-firepit-evening.webp",
-                            "alt": "Backyard patio at dusk with a fire pit, dining table and pergola with string lights"
-                        },
-                        {
-                            "label": "Poolside",
-                            "image": "img/tools/user-patio-poolside.webp",
-                            "alt": "Tropical lagoon pool with a rock waterfall and palms"
-                        },
-                        {
-                            "label": "Grill",
-                            "image": "img/tools/user-patio-kitchen-dusk.webp",
-                            "alt": "Stone patio at dusk with an outdoor kitchen and grill, dining table and fire bowl"
+                            "image": "img/tools/user-patio-type-firepit.webp",
+                            "alt": "The same patio at dusk, fire pit and sectional close-up"
                         },
                         {
                             "label": "Multi-Purpose",
-                            "image": "img/tools/user-patio-stone-paving.webp",
-                            "alt": "Backyard patio with stone paving, a curved sofa, fire pit, dining table and grill"
+                            "image": "img/tools/user-patio-type-multipurpose.webp",
+                            "alt": "The same patio at night with an L-shaped sofa"
                         }
                     ],
                     "pick": "option",
@@ -3148,9 +3153,12 @@ WORKBENCH = {
                 "label": "Select Style",
                 "options": [
                     "Modern",
-                    "Mediterranean",
                     "Rustic",
-                    "Classic"
+                    "Mediterranean",
+                    "Coastal",
+                    "Traditional",
+                    "Contemporary",
+                    "Farmhouse"
                 ],
                 "default": "Modern",
                 "modal": {
@@ -3163,19 +3171,73 @@ WORKBENCH = {
                             "alt": "The same patio in a modern white style — white pergola columns, gravel ground, dark French doors"
                         },
                         {
-                            "label": "Mediterranean",
-                            "image": "img/tools/user-patio-mediterranean.webp",
-                            "alt": "The same patio in a Mediterranean style — arched stucco loggia, terracotta tile floor, olive and lemon trees"
-                        },
-                        {
                             "label": "Rustic",
                             "image": "img/tools/user-patio-rustic.webp",
                             "alt": "The same patio in a rustic style — wood-beam pergola, stone-flagstone ground, cross-back wooden chairs"
                         },
                         {
-                            "label": "Classic",
+                            "label": "Mediterranean",
+                            "image": "img/tools/user-patio-mediterranean.webp",
+                            "alt": "The same patio in a Mediterranean style — arched stucco loggia, terracotta tile floor, olive and lemon trees"
+                        },
+                        {
+                            "label": "Coastal",
+                            "image": "img/tools/user-patio-firepit-evening.webp",
+                            "alt": "The same patio in a coastal style — fire pit and dining table at dusk with string lights"
+                        },
+                        {
+                            "label": "Traditional",
                             "image": "img/tools/user-patio-classic.webp",
-                            "alt": "The same patio in a classic style — white double French doors, stone-tile ground, boxwood hedges"
+                            "alt": "The same patio in a traditional style — white double French doors, stone-tile ground, boxwood hedges"
+                        },
+                        {
+                            "label": "Contemporary",
+                            "image": "img/tools/user-patio-contemporary.webp",
+                            "alt": "The same patio in a contemporary style at dusk"
+                        },
+                        {
+                            "label": "Farmhouse",
+                            "image": "img/tools/user-patio-farmhouse.webp",
+                            "alt": "The same patio in a farmhouse style at dusk"
+                        }
+                    ],
+                    "pick": "option",
+                    "button_label": "Choose"
+                }
+            },
+            {
+                "id": "surface",
+                "label": "Surface",
+                "options": [
+                    "Natural Stone",
+                    "Concrete Pavers",
+                    "Porcelain Tile",
+                    "Wood Deck"
+                ],
+                "default": "Natural Stone",
+                "modal": {
+                    "id": "patio-surface-modal",
+                    "title": "Surface",
+                    "tiles": [
+                        {
+                            "label": "Natural Stone",
+                            "image": "img/tools/user-patio-stone-paving.webp",
+                            "alt": "The same patio with a natural stone paved floor"
+                        },
+                        {
+                            "label": "Concrete Pavers",
+                            "image": "img/tools/user-patio-surface-concrete-pavers.webp",
+                            "alt": "The same patio with light-grey concrete pavers"
+                        },
+                        {
+                            "label": "Porcelain Tile",
+                            "image": "img/tools/user-patio-surface-porcelain-tile.webp",
+                            "alt": "The same patio with light-grey porcelain tile pavers"
+                        },
+                        {
+                            "label": "Wood Deck",
+                            "image": "img/tools/user-patio-surface-wood-deck.webp",
+                            "alt": "The same patio with a wood plank deck floor, same furniture and viewpoint"
                         }
                     ],
                     "pick": "option",
@@ -3194,11 +3256,11 @@ WORKBENCH = {
                 "options": [
                     "Fire Pit",
                     "Pergola",
-                    "Water Feature",
-                    "Outdoor Lighting",
-                    "BBQ Station",
                     "Hot Tub",
-                    "Seating Wall"
+                    "Seating Wall",
+                    "BBQ Station",
+                    "Planters",
+                    "Outdoor Lighting"
                 ],
                 "default": "None",
                 "modal": {
@@ -3212,18 +3274,18 @@ WORKBENCH = {
                         },
                         {
                             "label": "Pergola",
-                            "image": "img/tools/user-patio-firepit-dusk.webp",
-                            "alt": "Evening patio with a round stone fire pit, curved sectional and vine-covered pergola"
+                            "image": "img/tools/user-patio-feature-pergola.webp",
+                            "alt": "Close-up of the patio's own white pergola with vines and string lights"
                         },
                         {
-                            "label": "Water Feature",
-                            "image": "img/tools/user-patio-paver-courtyard.webp",
-                            "alt": "Modern courtyard at dusk with a paver grid, bowl water feature and trees"
+                            "label": "Hot Tub",
+                            "image": "img/tools/user-patio-feature-hottub.webp",
+                            "alt": "Hot tub on a patio at night with lights and patio furniture"
                         },
                         {
-                            "label": "Outdoor Lighting",
-                            "image": "img/tools/user-patio-outdoor-lighting.webp",
-                            "alt": "Large wood deck at night with a fire pit, pergola, gazebo and string lights"
+                            "label": "Seating Wall",
+                            "image": "img/tools/user-patio-stone-firepit.webp",
+                            "alt": "Stone fire-pit patio with four swivel chairs and a curved stone bench wall in daylight"
                         },
                         {
                             "label": "BBQ Station",
@@ -3231,14 +3293,14 @@ WORKBENCH = {
                             "alt": "Stone patio at dusk with an outdoor kitchen and grill, dining table and fire bowl"
                         },
                         {
-                            "label": "Hot Tub",
-                            "image": "img/tools/user-patio-hot-tub.webp",
-                            "alt": "Backyard patio at night with a hot tub at the centre, grill and fire pit"
+                            "label": "Planters",
+                            "image": "img/tools/user-patio-feature-planters.webp",
+                            "alt": "Rust planters with olive trees on a patio"
                         },
                         {
-                            "label": "Seating Wall",
-                            "image": "img/tools/user-patio-seating-wall.webp",
-                            "alt": "Stone built-in patio bench, close-up"
+                            "label": "Outdoor Lighting",
+                            "image": "img/tools/user-patio-modern.webp",
+                            "alt": "The same dusk patio with string lights (the competitor reuses this image for Outdoor Lighting)"
                         }
                     ],
                     "pick": "element",
@@ -3267,22 +3329,27 @@ WORKBENCH = {
             ),
         ],
         "prompt_template": (
-            "Design this {patio-type} patio in {style} style with "
-            "{furniture} and {lighting}, a {layout} layout in "
-            "{sunlight}. Features to include: {features}. Keep the "
-            "house wall, doors and the route to the garden."
+            "Design this {patio-type} patio in {style} style with a "
+            "{surface} surface, {furniture} and {lighting}, a {layout} "
+            "layout in {sunlight}. Features to include: {features}. Keep "
+            "the house wall, doors and the route to the garden."
         ),
         "photo_preset": ("outdoor-design", "Patio design"),
         "slider": None,
         "media": None,
         "capabilities": {
             "title": "What patio design on this page covers",
+            "image": "img/tools/user-patio-aerial-night.webp",
+            "image_alt": "Aerial view of the patio at night with a curved sectional, a fire pit, a dining table and a grill under a vine pergola",
+            "image_after": "img/tools/user-patio-dusk-grey.webp",
+            "image_after_alt": "A different patio with grey pavers, a dining table and string lights at dusk",
             "items": [
                 (
-                    "One patio, four styles",
-                    "Modern, Mediterranean, Rustic and Classic — the same "
-                    "patio design in four styles, so the style is the only "
-                    "thing that changes.",
+                    "One patio, seven styles",
+                    "Modern, Rustic, Mediterranean, Coastal, Traditional, "
+                    "Contemporary and Farmhouse — the same patio design in "
+                    "seven styles, so the style is the only thing that "
+                    "changes.",
                 ),
                 (
                     "Furniture and lighting with it",
@@ -3300,9 +3367,9 @@ WORKBENCH = {
             "title": "Why plan the patio before paving",
             "items": [
                 (
-                    "The same patio, four moods",
+                    "The same patio, seven moods",
                     "A white pergola and a terracotta loggia feel nothing "
-                    "alike at dusk. See all four on the same patio first.",
+                    "alike at dusk. See all seven on the same patio first.",
                 ),
                 (
                     "Seating out of the main path",
@@ -3341,7 +3408,7 @@ WORKBENCH = {
                 ),
                 (
                     "Pick a style, furniture and lighting",
-                    "Choose one of the four patio styles, then the seating "
+                    "Choose one of the seven patio styles, then the seating "
                     "and the lights to go with it.",
                 ),
                 (
@@ -3351,21 +3418,17 @@ WORKBENCH = {
                 ),
             ],
         },
-        # More patios to try (25 Dec 2026, owner images): five single
+        # Patio articles to try (25 Dec 2026, owner images): three single
         # patio photos, each a different patio — never pairs.
         "styles": {
             "title": "More patios to try",
             "tiles": [
-                ("img/tools/user-patio-firepit-dusk.webp", "Fire-pit patio at dusk",
-                 "Evening patio with a round stone fire pit, curved sectional, dining table and outdoor kitchen under a vine-covered pergola"),
-                ("img/tools/user-patio-firepit-evening.webp", "Fire-pit patio in the evening",
-                 "Backyard patio at dusk with a fire pit, dining table, outdoor kitchen and pergola with string lights"),
-                ("img/tools/user-patio-stone-paving.webp", "Stone patio",
-                 "Backyard patio with stone paving, a curved sofa, round stone fire pit, dining table and grill counter under a white-column pergola"),
-                ("img/tools/user-patio-covered-fireplace.webp", "Covered patio with fireplace",
-                 "Covered patio and outdoor living room with a stone fireplace and TV, a wicker sectional and a garden beyond"),
-                ("img/tools/user-patio-kitchen-dusk.webp", "Stone patio with outdoor kitchen",
-                 "Stone patio at dusk with an outdoor kitchen and grill, a dining table, a lounge sofa, a fire bowl and string lights"),
+                ("img/tools/user-patio-modern-chaise.webp", "Modern patio with chaise",
+                 "Modern white house patio with a chaise daybed and an olive tree"),
+                ("img/tools/user-patio-paver-courtyard.webp", "Paver courtyard",
+                 "Modern courtyard at dusk with a paver grid, a bowl water feature and trees"),
+                ("img/tools/user-patio-article-terrace.webp", "Rooftop terrace at dusk",
+                 "Rooftop terrace at dusk with a fire pit, a sofa and a dining table under a white pergola, with a coast view"),
             ],
         },
         "explore": {
@@ -3374,20 +3437,26 @@ WORKBENCH = {
                 (
                     "Landscape Design",
                     "Plan paths and planting for the front or back yard.",
-                    "img/tools/user-patio-paver-courtyard.webp",
+                    "img/tools/user-landscape-boxy-after.webp",
                     "/features/landscaping",
                 ),
                 (
                     "Backyard Design",
                     "Seating, a deck and a clear route from the back door.",
-                    "img/tools/user-patio-firepit-closeup.webp",
+                    "img/tools/user-backyard-firepit-patio.webp",
                     "/use/ai-backyard-design",
                 ),
                 (
                     "Deck Design",
                     "Plan a deck with a board material and a railing style.",
-                    "img/tools/user-patio-grey-deck.webp",
+                    "img/tools/user-deck-dark-glass.webp",
                     "/features/tools/deck-design",
+                ),
+                (
+                    "Home Exterior Design",
+                    "Try a new facade style on a photo of your house.",
+                    "img/tools/user-exterior-style-split.webp",
+                    "/features/exterior-design",
                 ),
             ],
         },
@@ -3409,10 +3478,11 @@ WORKBENCH = {
                 "that photo.",
             ),
             (
-                "What is the difference between the four styles?",
-                "The same patio design in four styles: a modern white "
-                "pergola, a Mediterranean loggia, a rustic wood pergola "
-                "and a classic patio with white French doors.",
+                "What is the difference between the seven styles?",
+                "The same patio design in seven styles: a modern white "
+                "pergola, a rustic wood pergola, a Mediterranean loggia, "
+                "a coastal patio, a traditional patio with white French "
+                "doors, a contemporary patio and a farmhouse patio.",
             ),
             (
                 "Does the concept check drainage or load limits?",
