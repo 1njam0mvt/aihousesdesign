@@ -571,7 +571,7 @@
    sub-paragraph under the H2. Mobile stacks text above the image. */
 .tool-section.tool-section-alt.cap-rows-media[aria-labelledby="wb-cap-title"] { background: #fff; padding: clamp(1.5rem, 4vw, 2.5rem) 16px; } /* Padding reduced 26 Dec 2026, same fit-check as the base shell. */
 .tool-section.tool-section-alt.cap-rows-media #wb-cap-title { font-size: 2rem; }
-.cap-rows-media .cap-row { gap: 3.75rem; margin: 5rem 0; }
+.cap-rows-media .cap-row { gap: 3.75rem; margin: 3rem 0; } /* Row gap reduced 26 Dec 2026 per owner: 5rem (80px) -> 3rem (48px) between the images. Column gap unchanged. */
 .cap-rows-media .cap-row-copy { text-align: left; }
 .cap-rows-media .cap-row-head { gap: .75rem; margin-bottom: 1rem; }
 .cap-rows-media .cap-row-copy h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--hd-ink); }
