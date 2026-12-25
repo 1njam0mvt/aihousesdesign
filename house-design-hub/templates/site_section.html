@@ -184,7 +184,7 @@
                 <span class="hint">JPG, PNG or WebP • Max 50MB</span>
                 <span class="upload-name" data-upload-name hidden></span>
               </span>
-              <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
+              <input type="file" id="wb-upload-main" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
             </span></p>
             <p class="tool-status" data-upload-status hidden></p>
             {% if workbench.floor_plan_link %}
@@ -194,6 +194,24 @@
             <p class="wb-floor-plan-link">Have a floor plan? <a href="{{ workbench.floor_plan_link.href }}">{{ workbench.floor_plan_link.label }}</a></p>
             {% endif %}
             {% for group in workbench.groups if group.tab|default(first_tab) == first_tab %}{{ wb_panel_group(group) }}{% endfor %}
+            {% if workbench.toggles %}
+            {# Panel toggles in the first tab (Interior Design, Dec 2026):
+               same toggle markup as the no-tabs branch — the tabbed branch
+               never rendered workbench.toggles before, so Keep Existing
+               Furniture would have had nowhere to go. Only pages that set
+               workbench.toggles render this. #}
+            {% for t in workbench.toggles %}
+            <p class="panel-field wb-toggle-row"><label class="wb-toggle"><span class="wb-toggle-text">{{ t.label }}{% if t.hint %} <span class="hint">{{ t.hint }}</span>{% endif %}</span><input type="checkbox" data-prompt-toggle data-toggle-text="{{ t.prompt_text }}"{% if t.default %} checked{% endif %}><span class="wb-toggle-track" aria-hidden="true"><span class="wb-toggle-knob"></span></span></label></p>
+            {% endfor %}
+            {% endif %}
+            {% if workbench.notes %}
+            {# Additional Information in the first tab (Interior Design,
+               Dec 2026): same notes markup as the no-tabs branch. Renders
+               after the toggles, matching the competitor's order (Keep
+               Existing Furniture, then Additional Information). #}
+            <p class="panel-field"><label for="wb-notes">{{ workbench.notes.label }} <span class="hint">{{ workbench.notes.hint }}</span></label>
+            <textarea id="wb-notes" name="notes" data-prompt-notes rows="3" maxlength="500" placeholder="{{ workbench.notes.placeholder }}"></textarea></p>
+            {% endif %}
             {% if workbench.prompt_tab and workbench.prompt_tab == first_tab %}{{ wb_prompt_field() }}{% endif %}
             {% for sel in workbench.selects|default([]) if not sel.shared %}
             <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
@@ -216,10 +234,54 @@
             <p><button type="button" class="btn" data-open-modal="choose-image-modal" data-open-tab="examples">Choose an example image</button></p>
             {% endif %}
             {% else %}
+            {% if tab_id == 'edit' and workbench.edit_upload %}
+            {# Source Image strip in the Edit tab (Interior Design, Dec 2026):
+               a second upload strip, mirroring the Design-tab strip. Its
+               input has NO name — it never submits itself. A dropped file
+               is bridged into the main upload input (#wb-upload-main) via
+               data-upload-to, and clicking the strip opens the "Choose an
+               Image" modal whose Choose File buttons target the main input
+               (the first [data-upload] on the page). Either way the file
+               lands in the one submitted input, so the required-photo
+               check in studio-images.js still sees it. #}
+            <p class="panel-field"><span class="upload-field-label">{{ workbench.edit_upload.label }}</span>
+            <span class="upload-box" data-upload-box role="button" tabindex="0" aria-haspopup="dialog" aria-label="{{ workbench.edit_upload.label }} — Choose an image">
+              <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+              <span class="upload-box-text">
+                <span class="upload-box-label">Click to upload or drag and drop</span>
+                <span class="hint">JPG, PNG or WebP • Max 50MB</span>
+                <span class="upload-name" data-upload-name hidden></span>
+              </span>
+              <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp" data-upload="[data-chosen-image]" data-upload-to="#wb-upload-main" data-status="[data-upload-status]">
+            </span></p>
+            {% endif %}
+            {% if tab_id == 'edit' and workbench.furniture_upload %}
+            {# Furniture-images upload in the Edit tab (Interior Design,
+               Dec 2026): same block as the no-tabs branch (Furniture
+               Visualizer pattern) — a real multiple-image input. The
+               server currently ignores furniture_images, exactly as on
+               the visualizer page; it is collected for the design brief.
+               No example thumbnails: no furniture-example photos exist
+               for interior. #}
+            <div class="panel-field wb-furniture-upload">
+              <span>{{ workbench.furniture_upload.label }}</span>
+              <span class="hint">{{ workbench.furniture_upload.hint }}</span>
+              <label class="wb-dropzone">Choose furniture images
+              <input type="file" name="furniture_images" accept="image/jpeg,image/png,image/webp" multiple></label>
+              {% if workbench.furniture_upload.examples %}
+              <span class="hint">Example furniture:</span>
+              <span class="wb-furniture-thumbs">
+                {% for src, label, alt in workbench.furniture_upload.examples %}
+                <figure><img src="{{ url_for('static', filename=src) }}" alt="{{ alt }}" loading="lazy"><figcaption>{{ label }}</figcaption></figure>
+                {% endfor %}
+              </span>
+              {% endif %}
+            </div>
+            {% endif %}
             {% for group in workbench.groups if group.tab|default('') == tab_id %}{{ wb_panel_group(group) }}{% endfor %}
             {% if workbench.prompt_tab and workbench.prompt_tab == tab_id %}{{ wb_prompt_field() }}{% endif %}
             {% if tab_id == 'edit' %}
-            <p class="tool-status">Describe the change in the description box below the tabs — say what to keep first, then what to change.</p>
+            <p class="tool-status">Describe the change in the description box {% if workbench.prompt_tab == tab_id %}above{% else %}below the tabs{% endif %} — say what to keep first, then what to change.</p>
             {% endif %}
             {% endif %}
       </div>
@@ -233,7 +295,7 @@
               <span class="hint">JPG, PNG or WebP • Max 50MB</span>
               <span class="upload-name" data-upload-name hidden></span>
             </span>
-            <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
+            <input type="file" id="wb-upload-main" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
           </span></p>
           <p class="tool-status" data-upload-status hidden></p>
           {% if workbench.floor_plan_link %}
@@ -544,16 +606,50 @@
   {% endif %}
   {% if workbench.capabilities %}
   {# Capabilities as alternating text/image rows (Dec 2026, competitor
-     pattern): row 1 text + image, row 2 image_after + text, any
-     further rows text-only. Pages with fewer images degrade cleanly. #}
-  <section class="tool-section tool-section-alt" aria-labelledby="wb-cap-title">
+     pattern): H2, then row 1 text left / image right, row 2 image left
+     / text right, and so on — no sub-paragraph under the H2, no new
+     words. Data is workbench.capabilities: title, items[(heading,
+     body)], plus optional parallel lists — images[(src, alt, caption)]
+     (preferred; falls back to the older image/image_after pair),
+     bullets[[bullet, ...] per row, drawn only from that row's own
+     copy], icons[icon name per row: sparkle, palette, scan, storage].
+     H3s are plain black — no accent word, no highlight, no stroke
+     (the template still reads an accents list if one is ever set, but
+     no entry sets one). Pages without the optional lists render plain
+     rows. Opt-in layout: capabilities.row_layout == "media" adds
+     .cap-rows-media to the section (white background, H2 ~2rem,
+     H3 ~20px, red-dot bullets) — reusable per section, one by one;
+     the base .cap-row look is unchanged for every other section.
+     NOTE (26 Dec 2026): the template deployed before this change read
+     ONLY the legacy image/image_after pair and ignored the images
+     list, so cabinet / interior / living-room rows rendered text-only
+     live even though the data was on main — this block must ship with
+     the data, and the next push must include this template file. #}
+  <section class="tool-section tool-section-alt{% if workbench.capabilities.row_layout == 'media' %} cap-rows-media{% endif %}" aria-labelledby="wb-cap-title">
     <h2 id="wb-cap-title">{{ workbench.capabilities.title }}</h2>
+    {% set _cap_imgs = workbench.capabilities.images|default([]) %}
+    {% if not _cap_imgs %}
     {% set _cap_imgs = [] %}
     {% if workbench.capabilities.image %}{% set _ = _cap_imgs.append((workbench.capabilities.image, workbench.capabilities.image_alt, workbench.capabilities.image_caption)) %}{% endif %}
     {% if workbench.capabilities.image_after %}{% set _ = _cap_imgs.append((workbench.capabilities.image_after, workbench.capabilities.image_after_alt, workbench.capabilities.image_after_caption)) %}{% endif %}
+    {% endif %}
     {% for heading, body in workbench.capabilities['items'] %}
+    {% set _accent = workbench.capabilities.accents[loop.index0] if workbench.capabilities.accents is defined and loop.index0 < workbench.capabilities.accents|length else '' %}
+    {% set _bullets = workbench.capabilities.bullets[loop.index0] if workbench.capabilities.bullets is defined and loop.index0 < workbench.capabilities.bullets|length else [] %}
+    {% set _icon = workbench.capabilities.icons[loop.index0] if workbench.capabilities.icons is defined and loop.index0 < workbench.capabilities.icons|length else '' %}
     <div class="cap-row{% if loop.index is even %} cap-row-flip{% endif %}{% if loop.index > _cap_imgs|length %} cap-row-single{% endif %}">
-      <div class="cap-row-copy"><h3>{{ heading }}</h3><p>{{ body }}</p></div>
+      <div class="cap-row-copy">
+        <div class="cap-row-head">
+          {% if _icon %}<span class="cap-icon-chip" aria-hidden="true">{% if _icon == 'sparkle' %}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.7 4.9 2.6 6.8 7.5 7.5-4.9.7-6.8 2.6-7.5 7.5-.7-4.9-2.6-6.8-7.5-7.5C9.4 8.8 11.3 6.9 12 2z"/><path d="M18.5 15c.4 2.6 1.4 3.6 4 4-2.6.4-3.6 1.4-4 4-.4-2.6-1.4-3.6-4-4 2.6-.4 3.6-1.4 4-4z"/></svg>{% elif _icon == 'palette' %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 1.7-2-.3-1.1.3-2.3 1.6-2.3H17a3.5 3.5 0 0 0 3.5-3.5C20.5 7 16.7 3 12 3z"/><circle cx="8" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r=".9" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r=".9" fill="currentColor" stroke="none"/></svg>{% elif _icon == 'scan' %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>{% elif _icon == 'storage' %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="6" x2="14" y2="6"/><line x1="10" y1="12" x2="14" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>{% endif %}</span>{% endif %}
+          <h3>{% if _accent and _accent in heading %}{% set _parts = heading.split(_accent) %}{{ _parts[0] }}<span class="cap-accent">{{ _accent }}</span>{{ _parts[1:]|join(_accent) }}{% else %}{{ heading }}{% endif %}</h3>
+        </div>
+        <p>{{ body }}</p>
+        {% if _bullets %}
+        <ul class="cap-bullets">
+          {% for b in _bullets %}<li>{{ b }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
       {% if loop.index <= _cap_imgs|length %}
       {% set _img = _cap_imgs[loop.index0] %}
       <figure class="cap-row-figure">
