@@ -17,8 +17,17 @@
   /* ---- Option pickers: single-select button groups ---- */
   $all('[data-opt-group]').forEach(function (group) {
     var buttons = $all('.opt-btn', group);
+    var isMulti = group.getAttribute('data-multi') === 'true';
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        if (isMulti) {
+          /* Multi-select (paint areas, Dec 2026): toggle this pill only,
+             like the competitor's checkboxes; the joined list is the value. */
+          btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+          var vals = $all('.opt-btn[aria-pressed="true"]', group).map(function (b) { return b.getAttribute('data-value') || b.textContent.trim(); });
+          group.setAttribute('data-value', vals.join(', '));
+          return;
+        }
         buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
         btn.setAttribute('aria-pressed', 'true');
         group.setAttribute('data-value', btn.getAttribute('data-value') || btn.textContent.trim());
@@ -153,6 +162,15 @@
       btn.setAttribute('aria-pressed', 'true');
       var out = document.querySelector('[data-room-output]');
       if (out) { out.textContent = room; }
+      /* Room-type tiles (Dec 2026): the picker row shows the chosen
+         room's thumbnail, like the competitor. Label-only tiles (no
+         fitting photo yet) hide the thumbnail instead of a grey box. */
+      var thumb = document.querySelector('[data-room-thumb]');
+      if (thumb) {
+        var tileImg = btn.querySelector('img');
+        if (tileImg) { thumb.src = tileImg.src; thumb.alt = tileImg.alt || ''; thumb.hidden = false; }
+        else { thumb.hidden = true; }
+      }
       var dlg = btn.closest('dialog');
       if (dlg) { dlg.close(); }
     });
@@ -224,6 +242,14 @@
         label = value;
       }
       applyPickerValue(group, value, label);
+      /* Picker-row thumbnail (Dec 2026): show the confirmed tile's
+         image next to the value, like the competitor. Multi-pick
+         modals have no single tile, so the thumbnail stays as is. */
+      var thumb = document.querySelector('[data-modal-thumb="' + group + '"]');
+      if (thumb && sel) {
+        var selImg = sel.querySelector('img');
+        if (selImg) { thumb.src = selImg.src; thumb.alt = selImg.alt || ''; thumb.hidden = false; }
+      }
       dlg.close();
     });
   });
@@ -386,6 +412,11 @@
   function collectPromptValues(root) {
     var values = {};
     $all('[data-opt-group]', root).forEach(function (group) {
+      if (group.getAttribute('data-multi') === 'true') {
+        var vals = $all('.opt-btn[aria-pressed="true"]', group).map(function (b) { return b.getAttribute('data-value') || b.textContent.trim(); });
+        if (vals.length) { values[group.getAttribute('data-opt-group')] = vals.join(', '); }
+        return;
+      }
       var pressed = group.querySelector('.opt-btn[aria-pressed="true"]');
       var value = group.getAttribute('data-value') || (pressed && (pressed.getAttribute('data-value') || pressed.textContent.trim()));
       if (value) { values[group.getAttribute('data-opt-group')] = value; }
@@ -570,6 +601,22 @@
       var caption = section.querySelector('[data-variant-caption]');
       if (caption) { caption.textContent = 'After: ' + (btn.getAttribute('data-variant-label') || ''); }
     });
+  });
+
+  /* Panel scrollbar: keep it COMPLETELY HIDDEN until the visitor actually
+     tries to scroll inside the small tool panel (owner's instruction,
+     2026-12-25 23:46 IST). While scrolling, show the thin pale whitish
+     thumb (CSS .wb-scrolling); hide it again 1s after scrolling stops.
+     Never dark/black, never visible on hover alone. */
+  $all('.wb-controls').forEach(function (panel) {
+    var hideTimer = null;
+    panel.addEventListener('scroll', function () {
+      panel.classList.add('wb-scrolling');
+      if (hideTimer) { window.clearTimeout(hideTimer); }
+      hideTimer = window.setTimeout(function () {
+        panel.classList.remove('wb-scrolling');
+      }, 1000);
+    }, { passive: true });
   });
 
   /* Tool switcher: a <select data-tool-switcher> at the top of a workbench
