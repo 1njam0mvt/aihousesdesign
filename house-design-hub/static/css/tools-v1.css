@@ -226,12 +226,14 @@
 .steps { counter-reset: step; display: grid; gap: .9rem; margin-top: 1rem; padding: 0; list-style: none; }
 @media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); } }
 /* Dec 2026 look pass — how-it-works: no cards, no borders, plain text.
-   26 Dec 2026, owner: the green numbered circles did not look good;
-   switched to the competitor's treatment — solid RED circles, 48px,
-   centred above each step heading, step content centred, cleaner. */
+   26 Dec 2026, owner: copy the competitor's How it works section exactly
+   (centred steps, 48px circles above each heading, plain white background),
+   ONLY difference: the 1-2-3 circles are GREEN (our theme), not the
+   competitor's red. Section background is plain white — no tinted band. */
+#how-it-works { background: #fff; }
 .steps li { border: none; background: transparent; padding: 0; text-align: center; }
 .steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center;
-  width: 3rem; height: 3rem; border-radius: 50%; background: #d92d20; color: #fff; font-size: 1.25rem; font-weight: 800; margin: 0 auto .75rem; }
+  width: 3rem; height: 3rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-size: 1.25rem; font-weight: 800; margin: 0 auto .75rem; }
 .steps h3 { font-family: var(--hd-sans); margin: 0 0 .3rem; font-weight: 700 !important; color: var(--hd-ink); } .steps p { margin: 0; color: var(--hd-muted); }
 .explore-grid { display: grid; gap: .9rem; margin-top: 1rem; }
 @media (min-width: 700px) { .explore-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } } /* 26 Dec 2026: auto-fit so 4-card pages (13) and 11-card cabinet fill the row — the old repeat(3,1fr) left 1 card + 2 empty columns on row 2. */
