@@ -36,8 +36,41 @@ ROOM_TYPES = (
     "Home Office", "Kids Room", "Hallway", "Balcony", "Pooja Room",
     "Laundry Room", "Guest Room",
 )
+
+# Room-type tiles (Dec 2026, competitor pattern): the "Choose a room type"
+# modal shows one real photo per room type, from the owner's own images.
+# Hallway and Pooja Room have no fitting photo in the batch — their tiles
+# carry no image and render as label-only tiles in the grid (never a
+# wrong-room photo, never a grey blank box). Supply those two photos and
+# they become image tiles.
+ROOM_TYPE_TILES = (
+    {"label": "Living Room", "image": "img/tools/user-interior-after.webp",
+     "alt": "Furnished living room"},
+    {"label": "Kitchen", "image": "img/tools/user-kitchen-dark.webp",
+     "alt": "Dark modern kitchen"},
+    {"label": "Bedroom", "image": "img/tools/user-bedroom-beige.webp",
+     "alt": "Bedroom in warm beige"},
+    {"label": "Bathroom", "image": "img/tools/user-bathroom-renovated-marble.webp",
+     "alt": "Renovated bathroom with marble walls"},
+    {"label": "Dining Room", "image": "img/tools/user-generator-dining-set.webp",
+     "alt": "Dining table and chairs set"},
+    {"label": "Home Office", "image": "img/tools/user-generator-chair-office.webp",
+     "alt": "Office chair at a desk"},
+    {"label": "Kids Room", "image": "img/tools/user-bedroom-messy-kids.webp",
+     "alt": "Kids bedroom"},
+    {"label": "Hallway", "image": None,
+     "alt": "Hallway — no fitting photo in this batch yet"},
+    {"label": "Balcony", "image": "img/tools/user-garden-balcony.webp",
+     "alt": "Balcony with plants"},
+    {"label": "Pooja Room", "image": None,
+     "alt": "Pooja room — no fitting photo in this batch yet"},
+    {"label": "Laundry Room", "image": "img/tools/user-bathroom-compact-laundry.webp",
+     "alt": "Compact laundry corner"},
+    {"label": "Guest Room", "image": "img/tools/user-generator-bedroom-japandi.webp",
+     "alt": "Guest bedroom in Japandi style"},
+)
 DESIGN_MODES = (
-    "Redesign", "Furniture Placement", "Empty Room", "Festive Decor",
+    "Redesign", "Furniture Placement", "Empty Room", "Christmas Decor",
 )
 
 # The site's one true same-room pair, reused (and labelled as such) wherever
@@ -763,7 +796,7 @@ WORKBENCH = {
             "title": "Choose a room type",
             "button_label": "Choose a room type",
             "output_label": "Room type",
-            "options": list(ROOM_TYPES),
+            "options": list(ROOM_TYPE_TILES),
         },
         "example_images": [
             (USER_INTERIOR_BEFORE, "Empty living room", "Empty living room"),
@@ -902,7 +935,7 @@ WORKBENCH = {
             "title": "Choose a room type",
             "button_label": "Choose a room type",
             "output_label": "Room type",
-            "options": list(ROOM_TYPES),
+            "options": list(ROOM_TYPE_TILES),
         },
         "example_images": None,
         "prompt_template": (
