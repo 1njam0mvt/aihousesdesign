@@ -120,6 +120,22 @@ WORKBENCH = {
                 ("Dynamic room transformations",
                  "Show a room empty and then furnished, or before and after a change, in one short clip. One tour covers one room; play the room tours in order for a tour of the whole house."),
             ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+            ],
         },
         "why": {
             "title": "Why make a room video here",

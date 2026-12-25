@@ -1131,6 +1131,9 @@ WORKBENCH = {
                 ("img/tools/interior-living-room-neutral.jpg",
                  "Elegant living room with a grey sofa, chandelier and tall windows",
                  ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
             "bullets": [
                 ["See where the seating, storage and walkways go",
@@ -2403,6 +2406,9 @@ WORKBENCH.update({
                  ""),
                 ("img/tools/interior-kitchen-two-tone.jpg",
                  "Kitchen with navy lower cabinets, white uppers and under-cabinet lighting",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
                  ""),
             ],
             "bullets": [
@@ -4109,8 +4115,8 @@ WORKBENCH.update({
             # other style tiles are square too, and the Modern White and
             # Grey Sofa examples still carry the sparkle watermark
             # bottom-right — no distinct fitting wide image exists in this
-            # section's own set, so the row renders text-only and this is
-            # reported honestly. Row 2 also appears as a small explore
+            # section's own set, so the row uses the shared placeholder
+            # (below). Row 2 also appears as a small explore
             # card below the workbench — flagged in the batch report. Full
             # image, natural aspect.
             "images": [
@@ -4119,6 +4125,9 @@ WORKBENCH.update({
                  ""),
                 ("img/tools/interior-living-room-fireplace.jpg",
                  "Wood-panelled living room with a stone fireplace, dark sofas and sunlight",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
                  ""),
             ],
             "bullets": [

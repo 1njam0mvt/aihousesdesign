@@ -72,6 +72,22 @@ WORKBENCH = {
                 ("Compare two arrangements", "Generate a second layout with the same plot and compare entrances, room access and circulation before choosing."),
                 ("Plan, 3D model and elevation", "Open the same concept as a rotatable 3D model and check its exterior views from the house design page."),
             ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+            ],
         },
         "why": {
             "title": "Why start with a generated plan",
@@ -169,6 +185,22 @@ WORKBENCH = {
                 ("Rooms and floors", "Set bedrooms and storeys, then see how the stair and circulation connect the levels."),
                 ("Draw and refine in Plan Studio", "Open the concept in Plan Studio to move walls, place doors and check clearances at a measured scale."),
             ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+            ],
         },
         "why": {
             "title": "Why create the plan this way",
@@ -249,6 +281,22 @@ WORKBENCH = {
                 ("Draw at a measured scale", "Set the canvas width to a known measurement, then trace the outline and major partitions."),
                 ("Move and repaint by command", "Use plain-language commands in Plan Studio, such as moving a wall or painting a selected object."),
                 ("Save, reopen and export", "Save the project file to reopen it later, and export the plan for review."),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {
@@ -332,6 +380,22 @@ WORKBENCH = {
                 ("Line detection on clean ink", "The line detection tool follows clean horizontal and vertical ink lines."),
                 ("Editable lines out", "The trace becomes editable lines you can move, measure and inspect in 3D."),
             ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+            ],
         },
         "why": {
             "title": "Why trace instead of redraw",
@@ -414,6 +478,22 @@ WORKBENCH = {
                 ("Trace straight lines at scale", "Set the scale from a measured wall and trace horizontal and vertical lines from a clear drawing."),
                 ("DXF or DWG export", "Export the traced lines from Plan Studio and open them in your CAD viewer."),
                 ("PDF first pages", "A readable PDF first page can be traced the same way as an image."),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {
@@ -510,6 +590,22 @@ WORKBENCH = {
                 ("Brief to plan, model and elevation", "Plot, facing and room count become a labelled plan, a rotatable 3D model and exterior views."),
                 ("Compare revised briefs", "Change the brief and compare the new concept against the earlier design ID."),
                 ("A concept you can build on", "Open the plan in the builder and studio to refine layout, finishes and furniture."),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {
