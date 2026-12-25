@@ -141,6 +141,16 @@
       if (dlg) { dlg.close(); }
     });
   });
+  /* ---- Choose popups: close on click anywhere outside the popup
+     (Dec 2026, owner rule) — clicking the backdrop (the dialog
+     itself, outside its content) closes it, same as Cancel: pending
+     picks are discarded, because tiles reset to the applied value
+     when the modal opens. ---- */
+  $all('dialog.tool-modal').forEach(function (dlg) {
+    dlg.addEventListener('click', function (ev) {
+      if (ev.target === dlg) { dlg.close(); }
+    });
+  });
   $all('[data-pick-image]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var src = btn.getAttribute('data-pick-image');
