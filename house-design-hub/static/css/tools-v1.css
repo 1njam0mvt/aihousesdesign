@@ -279,6 +279,19 @@
 @media (min-width: 900px) { .wb-grid { grid-template-columns: 320px minmax(0, 1fr); gap: 1.75rem; align-items: start; }
   .wb-controls { border-right: 1px solid var(--hd-line); padding-right: 1.25rem;
     max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; } }
+/* Dec 2026 — panel scrollbar (owner's instruction, 2026-12-25 23:46 IST):
+   the workbench panel's vertical scrollbar stays COMPLETELY HIDDEN until
+   the visitor actually tries to scroll inside that small tool panel —
+   then it shows as a thin pale whitish thumb while scrolling, and hides
+   again shortly after scrolling stops. Never a permanently visible dark
+   bar, never dark/black on hover. The .wb-scrolling class is added by
+   tools-v1.js on scroll and removed ~1s after scrolling stops. */
+.wb-controls { scrollbar-width: none; }
+.wb-controls.wb-scrolling { scrollbar-width: thin; scrollbar-color: #d9d9d9 transparent; }
+.wb-controls::-webkit-scrollbar { width: 0; }
+.wb-controls.wb-scrolling::-webkit-scrollbar { width: 6px; }
+.wb-controls.wb-scrolling::-webkit-scrollbar-thumb { background: #d9d9d9; border-radius: 3px; }
+.wb-controls.wb-scrolling::-webkit-scrollbar-track { background: transparent; }
 .wb-controls { display: flex; flex-direction: column; min-width: 0; }
 .wb-controls > h2 { font-family: var(--hd-sans); font-size: 1.45rem; font-weight: 800 !important; margin-top: 0; }
 .wb-controls form, .wb-controls .wb-noform { display: flex; flex-direction: column; min-height: 0; }
@@ -290,14 +303,11 @@
 .wb-preview-tab { border: 1px solid var(--hd-line); background: var(--hd-warm); color: var(--hd-ink);
   border-radius: 999px; padding: .4rem 1.1rem; font-weight: 600; cursor: pointer; font-size: .92rem; }
 .wb-preview-tab[aria-selected="true"] { background: var(--hd-green); color: #fff; border-color: var(--hd-green); }
-/* Dec 2026 clean-image swap — preview headline: the page headline lives
-   inside the preview column, above the slider (competitor workbench
-   layout). Big bold black sans headline + muted lead, centred like the
-   competitor's preview. Text comes from the page's own hero_title /
-   hero_lead; it is NOT the removed full-width wb-head block. */
+/* Dec 2026 — preview heading is the competitor's "AI-Generated Result"
+   label, not a second copy of the page H1 (the H1 lives only in the hero
+   below, so the title and lead are never duplicated on the page). */
 .wb-preview-head { text-align: center; margin: .25rem 0 .9rem; }
-.wb-preview-head h1 { font-family: var(--hd-sans); font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800 !important; color: var(--hd-ink); margin: 0 0 .35rem; line-height: 1.2; }
-.wb-preview-head p { margin: 0; color: var(--hd-muted); font-size: .98rem; line-height: 1.5; }
+.wb-preview-head .wb-preview-label { font-family: var(--hd-sans); font-size: 1.05rem; font-weight: 800 !important; color: var(--hd-ink); margin: 0; line-height: 1.2; }
 /* Dec 2026 look pass — the outer preview container carries the thin
    dashed medium-light grey border (~16px radius) around a warm
    off-white padded area, matching the competitor's preview box. The
@@ -406,3 +416,29 @@
 .wb-toggle input:checked + .wb-toggle-track .wb-toggle-knob { left: 23px; }
 .wb-toggle input:focus-visible + .wb-toggle-track { outline: 2px solid var(--hd-green); outline-offset: 2px; }
 #wb-notes { width: 100%; box-sizing: border-box; border: 1px solid var(--hd-line); border-radius: 10px; padding: .6rem .7rem; font: inherit; resize: vertical; }
+
+/* ---- Dec 2026 — 7-point rebuild (competitor standard, every section) ----
+   Workbench Generate is RED — the owner's call 2026-12-25 23:17 IST:
+   "the red box is gonna pop, the color combinations would be nice."
+   Red #d92d20 against the green/white/black theme; scoped to the
+   workbench submit only — hero and CTA buttons stay as they are. The
+   !important is required for the same reason as the CTA band above:
+   sohnne.css forces .btn.primary black with !important. Picker-row
+   thumbnails (the competitor shows a thumbnail next to every picker
+   value). Capabilities alternating rows. */
+.wb-submit .btn.primary { background: #d92d20 !important; border-color: #d92d20 !important; color: #fff !important; }
+.wb-submit .btn.primary:hover { background: #b42318 !important; border-color: #b42318 !important; }
+.wb-picker-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--hd-line); flex: none; }
+.wb-picker-row .wb-picker-value { flex: 1; min-width: 0; }
+.panel-field .wb-picker-thumb { display: inline-block; vertical-align: middle; margin-right: .5rem; }
+.cap-row { display: flex; gap: 1.5rem; align-items: center; margin: 0 0 2rem; }
+.cap-row:last-child { margin-bottom: 0; }
+.cap-row-flip { flex-direction: row-reverse; }
+.cap-row-copy { flex: 1; min-width: 0; }
+.cap-row-copy h3 { font-family: var(--hd-sans); margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 700 !important; color: var(--hd-ink); }
+.cap-row-copy p { margin: 0; color: var(--hd-muted); font-size: .96rem; }
+.cap-row-figure { flex: 1; min-width: 0; margin: 0; }
+.cap-row-figure img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.12); }
+.cap-row-figure figcaption { margin-top: .5rem; color: var(--hd-muted); font-size: .93rem; }
+.cap-row-single .cap-row-copy { max-width: 46rem; margin: 0 auto; text-align: center; }
+@media (max-width: 699px) { .cap-row, .cap-row-flip { flex-direction: column; } }
