@@ -67,6 +67,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the floor plan generator does",
+            "eyebrow": "FLOOR PLAN GENERATOR",
+            "headline": "Concept layouts from a brief",
             "items": [
                 ("Concept layouts from a brief", "Enter frontage and depth, set bedrooms and storeys, then generate a layout for that footprint."),
                 ("Compare two arrangements", "Generate a second layout with the same plot and compare entrances, room access and circulation before choosing."),
@@ -180,6 +182,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the floor plan creator does",
+            "eyebrow": "FLOOR PLAN CREATOR",
+            "headline": "Draw and refine in Plan Studio",
             "items": [
                 ("Brief to concept", "Plot dimensions, room list and facing direction become a first dimensioned layout."),
                 ("Rooms and floors", "Set bedrooms and storeys, then see how the stair and circulation connect the levels."),
@@ -277,6 +281,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the floor plan editor does",
+            "eyebrow": "FLOOR PLAN EDITOR",
+            "headline": "Draw at a measured scale",
             "items": [
                 ("Draw at a measured scale", "Set the canvas width to a known measurement, then trace the outline and major partitions."),
                 ("Move and repaint by command", "Use plain-language commands in Plan Studio, such as moving a wall or painting a selected object."),
@@ -375,6 +381,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What sketch to floor plan does",
+            "eyebrow": "SKETCH TO FLOOR PLAN",
+            "headline": "Trace a measured sketch",
             "items": [
                 ("Trace a measured sketch", "Mark a measured wall, photograph the sketch straight-on and trace it in the studio."),
                 ("Line detection on clean ink", "The line detection tool follows clean horizontal and vertical ink lines."),
@@ -474,6 +482,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What image to CAD does",
+            "eyebrow": "IMAGE TO CAD",
+            "headline": "Trace straight lines at scale",
             "items": [
                 ("Trace straight lines at scale", "Set the scale from a measured wall and trace horizontal and vertical lines from a clear drawing."),
                 ("DXF or DWG export", "Export the traced lines from Plan Studio and open them in your CAD viewer."),
@@ -586,6 +596,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What AI house design does",
+            "eyebrow": "AI HOUSE DESIGN",
+            "headline": "Brief to plan, model and elevation",
             "items": [
                 ("Brief to plan, model and elevation", "Plot, facing and room count become a labelled plan, a rotatable 3D model and exterior views."),
                 ("Compare revised briefs", "Change the brief and compare the new concept against the earlier design ID."),
