@@ -118,6 +118,22 @@ WORKBENCH = {
                     "reference.",
                 ),
             ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+            ],
         },
         "why": {
             "title": "Why start a design as a 3D model",
@@ -313,6 +329,22 @@ WORKBENCH = {
                     "before ordering anything.",
                 ),
             ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+            ],
         },
         "why": {
             "title": "Why check a plan in 3D",
@@ -506,6 +538,22 @@ WORKBENCH = {
                     "Choose an empty room or a house plan, then build the "
                     "layout on top of it.",
                 ),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {
@@ -705,6 +753,22 @@ WORKBENCH = {
                     "concept, so buyers see both.",
                 ),
             ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+            ],
         },
         "why": {
             "title": "Why stage a room virtually",
@@ -894,6 +958,22 @@ WORKBENCH = {
                     "Keep the same eye height at every stop so the "
                     "presentation feels like one walk, not separate photos.",
                 ),
+            ],
+            "row_layout": "media",
+            # Temporary placeholder (26 Dec 2026): no own images yet —
+            # one shared "Photo coming soon" placeholder per row so each
+            # renders image+text. Swap the file reference for the real
+            # photo when it arrives; nothing else changes.
+            "images": [
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
+                ("img/tools/placeholder-photo-coming-soon.webp",
+                 "Photo coming soon — temporary placeholder",
+                 ""),
             ],
         },
         "why": {
