@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226f">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226g">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -626,7 +626,8 @@
      live even though the data was on main — this block must ship with
      the data, and the next push must include this template file. #}
   <section class="tool-section tool-section-alt{% if workbench.capabilities.row_layout == 'media' %} cap-rows-media{% endif %}" aria-labelledby="wb-cap-title">
-    <h2 id="wb-cap-title">{{ workbench.capabilities.title }}</h2>
+    {% if workbench.capabilities.eyebrow %}<p class="cap-eyebrow">{{ workbench.capabilities.eyebrow }}</p>{% endif %}
+    <h2 id="wb-cap-title">{{ workbench.capabilities.headline|default(workbench.capabilities.title) }}</h2>
     {% set _cap_imgs = workbench.capabilities.images|default([]) %}
     {% if not _cap_imgs %}
     {% set _cap_imgs = [] %}
@@ -807,7 +808,8 @@
 
   {% for heading, body in page.sections %}
   {% if not (workbench and heading == "How it works") %}
-  <section aria-labelledby="topic-{{ loop.index }}">
+  <section aria-labelledby="topic-{{ loop.index }}"{% if not workbench %} class="doc-section"{% endif %}>
+    {% if not workbench %}<p class="section-eyebrow">{{ page.title|upper }}</p>{% endif %}
     <h2 id="topic-{{ loop.index }}">{{ heading }}</h2>
     <p>{{ body }}</p>
   </section>
@@ -815,7 +817,7 @@
   {% endfor %}
 
   {% for lang, direction, heading, body in language_guides %}
-  <section lang="{{ lang }}" dir="{{ direction }}"><h2>{{ heading }}</h2><p>{{ body }}</p></section>
+  <section lang="{{ lang }}" dir="{{ direction }}" class="doc-section"><p class="section-eyebrow">{{ page.title|upper }}</p><h2>{{ heading }}</h2><p>{{ body }}</p></section>
   {% endfor %}
 
   {% if construction_reel %}
@@ -855,7 +857,8 @@
   {% endif %}
 
   {% if solution_plan %}
-  <section aria-labelledby="solution-plan-example">
+  <section aria-labelledby="solution-plan-example"{% if not workbench %} class="doc-section"{% endif %}>
+    {% if not workbench %}<p class="section-eyebrow">{{ page.title|upper }}</p>{% endif %}
     <h2 id="solution-plan-example">Explore a measured catalogue concept</h2>
     <p>{{ solution_plan.w }} ? {{ solution_plan.d }} ft plot, {{ solution_plan.beds }} bedrooms,
       {{ solution_plan.floors }} {{ 'storey' if solution_plan.floors == 1 else 'storeys' }},
@@ -865,7 +868,8 @@
   {% endif %}
 
   {% if plans %}
-  <section aria-labelledby="example-plans">
+  <section aria-labelledby="example-plans"{% if not workbench %} class="doc-section"{% endif %}>
+    {% if not workbench %}<p class="section-eyebrow">{{ page.title|upper }}</p>{% endif %}
     <h2 id="example-plans">Compare by plot, bedrooms and orientation</h2>
     {% if path == '/features/chat-edit-design' %}<p>Each link opens a separate saved catalogue concept. Keep the original link while opening a second plan to compare room sizes and circulation.</p>{% endif %}
     <ul class="section-guide-list">
@@ -878,7 +882,7 @@
   {% endif %}
 
   {% if directory %}
-  <section aria-labelledby="section-directory" data-section-directory>
+  <section aria-labelledby="section-directory" data-section-directory{% if not workbench %} class="doc-section"{% endif %}>
     <h2 id="section-directory">Browse {{ page.title }}</h2>
     <label hidden>Filter this directory <input type="search" autocomplete="off" data-section-filter></label>
     <p role="status" hidden data-section-empty>No matching pages. Try a different search.</p>
@@ -917,7 +921,7 @@
   {% endif %}
 
   {% if page.related %}
-  <section aria-labelledby="related-section"><h2 id="related-section">Continue exploring</h2>
+  <section aria-labelledby="related-section"{% if not workbench %} class="doc-section"{% endif %}><h2 id="related-section">Continue exploring</h2>
     <ul>{% for href in page.related if href != path %}
       {% set related_page = SECTION_NAV.PAGES.get(href) %}
       <li><a href="{{ href }}">{{ related_page.title if related_page else SECTION_NAV.HUBS.get(href, (href.strip('/').replace('-', ' ')|title,))[0] }}</a></li>
