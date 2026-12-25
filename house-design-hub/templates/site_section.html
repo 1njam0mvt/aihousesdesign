@@ -135,8 +135,8 @@
       <div class="tab-panel" data-tab-panel="{{ tab_id }}"{% if not loop.first %} hidden{% endif %}>
             {% if loop.first %}
             <p class="panel-field"><span class="upload-box" data-upload-box>
+              <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
               <span class="upload-box-label">{{ workbench.upload.label }}</span>
-              <button type="button" class="btn primary upload-btn" data-upload-trigger>Choose file</button>
               <span class="hint">{{ workbench.upload.hint }}</span>
               <span class="upload-name" data-upload-name>No file chosen</span>
               <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
@@ -179,8 +179,8 @@
       {% endfor %}
     {% else %}
           <p class="panel-field"><span class="upload-box" data-upload-box>
+            <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
             <span class="upload-box-label">{{ workbench.upload.label }}</span>
-            <button type="button" class="btn primary upload-btn" data-upload-trigger>Choose file</button>
             <span class="hint">{{ workbench.upload.hint }}</span>
             <span class="upload-name" data-upload-name>No file chosen</span>
             <input type="file" class="upload-input" accept="image/jpeg,image/png,image/webp"{% if workbench.photo_preset %} name="image"{% endif %} data-upload="[data-chosen-image]" data-status="[data-upload-status]"{% if workbench.upload_to %} data-upload-to="{{ workbench.upload_to }}"{% endif %}>
