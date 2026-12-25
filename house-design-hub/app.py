@@ -414,11 +414,21 @@ def section_page(page_path):
                 room_option = workbench["modal"]["options"][0]
                 if isinstance(room_option, dict):
                     room_option = room_option.get("label", "")
-            values = {"room": room_option}
+            # Dec 2026 interior rebuild: the room value now comes from the
+            # "room-type" group modal (hidden input), not the old entry-level
+            # modal. Only seed values["room"] from the old modal when it
+            # exists and is non-empty (room-design-concept still uses it);
+            # otherwise the alias below fills it from "room-type". Seeding
+            # an empty "room" would block the alias and leave {room}
+            # unresolved in the prompt.
+            values = {}
+            if room_option:
+                values["room"] = room_option
             for group in workbench.get("groups", []):
                 if group.get("default"):
                     values[group["id"]] = group["default"]
             for alias, source in (("style", "design-style"), ("mode", "design-mode"),
+                                  ("room", "room-type"),
                                   ("type", "cabinet-type"), ("type", "space-type"),
                                   ("color", "cabinet-color"), ("transition", "transition-type"),
                                   ("duration", "duration"), ("aspect", "aspect"),
@@ -426,9 +436,18 @@ def section_page(page_path):
                 if alias not in values and source in values:
                     values[alias] = values[source]
             for key, value in values.items():
-                # Guard: a group default could also be a dict tile one day.
+                # Guard: a group default could also be a dict tile one day,
+                # or a multi-select list (exterior-paint "area" default is
+                # ["Siding", "Trim", "Front Door"] — a list crashed
+                # replace() with "argument 2 must be str, not list", a
+                # 500 on the live preview). Join lists for the prompt.
                 if isinstance(value, dict):
                     value = value.get("label", "")
+                elif isinstance(value, list):
+                    value = ", ".join(
+                        v.get("label", "") if isinstance(v, dict) else str(v)
+                        for v in value
+                    )
                 template = template.replace("{" + key + "}", value)
             photo_prompt = template
     if page.kind == "solution":
