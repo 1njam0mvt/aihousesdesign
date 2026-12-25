@@ -196,14 +196,14 @@
 /* Mini sliders in idea cards (cabinet page, Dec 2026, competitor pattern):
    the pills sit at the TOP corners of the image instead of the bottom. */
 .ba-slider.ba-top-tags .ba-tag { top: .75rem; bottom: auto; }
-.tool-section { margin: 0 0 2.25rem; }
+.tool-section { margin: 0 0 1.25rem; } /* Section-to-section gap reduced 26 Dec 2026 (was 2.25rem) — owner: too much empty space between sections. */
 /* Dec 2026 look pass — alternating section backgrounds: the competitor
    alternates white and light-grey section bands. Grey sections bleed
    16px past the article column (the .wrap gutter) so the band reads
    full-width on mobile, and their content stays aligned with the
    white sections. Applied in the template (capabilities / how-it-works
    / explore), so the alternation stays white, grey, white, grey… */
-.tool-section.tool-section-alt { background: var(--hd-warm); margin: 0 -16px 2.25rem; padding: 2rem 16px; }
+.tool-section.tool-section-alt { background: var(--hd-warm); margin: 0 -16px 1.25rem; padding: 1.25rem 16px; } /* Gap reduced 26 Dec 2026 (was margin 2.25rem, padding 2rem). */
 .tool-section > h2 { font-family: var(--hd-sans); font-size: clamp(1.55rem, 3vw, 1.9rem); font-weight: 800 !important; letter-spacing: -.01em; margin-bottom: .4rem; color: var(--hd-ink); }
 .tool-section > .section-lead { color: var(--hd-muted); max-width: 46rem; }
 .cap-grid, .why-grid { display: grid; gap: .9rem; margin-top: 1rem; }
@@ -526,7 +526,7 @@
    the image with tighter gaps. Theme colours only: ink #1A1A1A, red
    #d92d20, green #235d42 (figcaption brand accent), soft pink
    #FDE8EC. Sizes use clamp() so the text scales with screen width. */
-.cap-row { display: flex; gap: clamp(2.5rem, 5vw, 5rem); align-items: flex-start; margin: clamp(3rem, 8vw, 6.5rem) 0; }
+.cap-row { display: flex; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; margin: clamp(3rem, 8vw, 6.5rem) 0; } /* Fit-check 26 Dec 2026: text column vertically CENTRED beside its photo (was flex-start, leaving 145-400px blank under the text). Mobile resets to stretch below. */
 .cap-row-flip { flex-direction: row-reverse; }
 .cap-row-copy { flex: 1; min-width: 0; }
 .cap-row-head { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1rem; }
@@ -544,12 +544,14 @@
 .cap-row-figure figcaption { margin-top: .5rem; color: #235d42; font-size: .93rem; }
 .cap-row-single .cap-row-copy { max-width: 46rem; margin: 0 auto; text-align: center; }
 /* Capabilities section shell (study pattern), scoped to this section
-   only: background very light grey-blue #F8FAFC, padding 80-100px
-   top/bottom. No sub-paragraph under the H2: the entries carry no lead
-   copy and no new words may be added. */
-.tool-section.tool-section-alt[aria-labelledby="wb-cap-title"] { background: #F8FAFC; padding: clamp(3rem, 8vw, 6.25rem) 16px; }
+   only: background very light grey-blue #F8FAFC, padding ~24-40px
+   top/bottom (reduced 26 Dec 2026 — the live fit-check found ~190px
+   of empty space above the H2 and ~240px below the last row). No
+   sub-paragraph under the H2: the entries carry no lead copy and no
+   new words may be added. */
+.tool-section.tool-section-alt[aria-labelledby="wb-cap-title"] { background: #F8FAFC; padding: clamp(1.5rem, 4vw, 2.5rem) 16px; }
 #wb-cap-title { text-align: center; font-family: var(--hd-sans); font-size: clamp(2.25rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; color: var(--hd-ink); margin-bottom: 1rem; }
-@media (max-width: 699px) { .cap-row, .cap-row-flip { flex-direction: column; gap: 1.5rem; margin: 2.5rem 0; } }
+@media (max-width: 699px) { .cap-row, .cap-row-flip { flex-direction: column; align-items: stretch; gap: 1.5rem; margin: 2.5rem 0; } }
 /* Capabilities rows, "media" layout (competitor pattern, 26 Dec 2026
    screenshots image-6f58c9b5.png / image-db0528e5.png): opt-in per
    section via capabilities.row_layout == "media" — the template adds
@@ -567,7 +569,7 @@
    green anywhere in the rows. Section start: H2, then row 1 text
    left / image right, row 2 image left / text right — no
    sub-paragraph under the H2. Mobile stacks text above the image. */
-.tool-section.tool-section-alt.cap-rows-media[aria-labelledby="wb-cap-title"] { background: #fff; padding: clamp(3rem, 8vw, 6.25rem) 16px; }
+.tool-section.tool-section-alt.cap-rows-media[aria-labelledby="wb-cap-title"] { background: #fff; padding: clamp(1.5rem, 4vw, 2.5rem) 16px; } /* Padding reduced 26 Dec 2026, same fit-check as the base shell. */
 .tool-section.tool-section-alt.cap-rows-media #wb-cap-title { font-size: 2rem; }
 .cap-rows-media .cap-row { gap: 3.75rem; margin: 5rem 0; }
 .cap-rows-media .cap-row-copy { text-align: left; }
