@@ -78,12 +78,19 @@
    the picker for the owner, so the upload is now a visible dashed box with
    a real button. Clicking anywhere on the box opens the picker via JS;
    the input itself is visually hidden (never display:none, so the
-   programmatic click still counts as a user gesture). */
-.upload-box { display: block; border: 1px dashed var(--hd-dash); border-radius: 12px; padding: .9rem; background: var(--hd-cream); cursor: pointer; text-align: center; }
-.upload-box-label { display: block; font-weight: 600; margin-bottom: .55rem; }
-.upload-box .upload-btn { margin: .1rem 0 .45rem; }
-.upload-box .hint { display: block; }
-.upload-name { display: block; margin-top: .45rem; font-size: .85rem; color: var(--hd-muted); }
+   programmatic click still counts as a user gesture).
+   Dec 2026 drop-zone redesign (owner: the competitor's upload box is a
+   big optimised drop zone, ours looked small): large padded zone with an
+   icon, big bold label, formats hint — no small black button. The whole
+   box is the trigger (JS, data-upload-box) and it also accepts a dropped
+   file (JS drop handler, .dragging state). */
+.upload-box { display: block; border: 2px dashed var(--hd-dash); border-radius: 16px; padding: 1.6rem 1rem 1.4rem; background: var(--hd-cream); cursor: pointer; text-align: center; min-height: 150px; }
+.upload-box:hover, .upload-box.dragging { border-color: var(--hd-green); background: #fff; }
+.upload-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: rgba(217,45,32,.08); color: #d92d20; margin-bottom: .7rem; }
+.upload-icon svg { width: 28px; height: 28px; }
+.upload-box-label { display: block; font-weight: 700; font-size: 1.05rem; margin-bottom: .35rem; }
+.upload-box .hint { display: block; color: var(--hd-muted); font-size: .92rem; }
+.upload-name { display: block; margin-top: .5rem; font-size: .85rem; color: var(--hd-muted); }
 .upload-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 /* Dec 2026 preview-fit fix — the preview-box image must never show a
    black background: the old #1A1A1A showed as letterbox bars above and
