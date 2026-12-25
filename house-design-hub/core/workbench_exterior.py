@@ -313,6 +313,8 @@ WORKBENCH = {
                     {"label": "English Cottage", "image": "img/tools/user-doorwindow-thatched.webp", "alt": "Thatched cottage with a dense cottage flower garden, purple foxgloves and a picket fence"},
                     {"label": "Australian Native", "image": "img/tools/user-landscape-australian-native.webp", "alt": "Modern timber house with a native garden path of grass trees, kangaroo paw and eucalyptus"},
                     {"label": "Cozy Space", "image": "img/tools/user-landscape-brick-courtyard.webp", "alt": "Red-brick rear courtyard at dusk with a fire-pit lounge, string lights and outdoor sofas"},
+                    {"label": "Minimalist", "image": "img/tools/user-landscape-minimalist.webp", "alt": "Modern white and wood two-storey house at dusk with a clean concrete patio, minimal planting, boulders and ornamental grasses"},
+                    {"label": "Classic", "image": "img/tools/user-landscape-classic.webp", "alt": "Grand white colonial house with columns, a formal symmetrical garden, a central fountain, a rose arch and boxwood parterre"},
                 ],
                 "default": "Modern",
                 "modal": None,
@@ -475,7 +477,7 @@ WORKBENCH = {
                     "and street view, or the private space behind the house.",
                 ),
                 (
-                    "Ten styles to compare",
+                    "Twelve styles to compare",
                     "From Modern and Japanese to English Cottage and "
                     "Meadow, each style changes the planting, the shapes and "
                     "the mood of the same yard.",
