@@ -13,12 +13,12 @@
      renders as an image tile (photo + label) instead of a text pill.
      It is still an .opt-btn inside [data-opt-group], so the generic
      picker toggle and prompt sync in tools-v1.js work unchanged. #}
-  <span class="opt-grid{% if group.tiles %} opt-tiles{% endif %}" data-opt-group="{{ group.id }}"{% if group.sync_select %} data-sync-select="{{ group.sync_select }}"{% endif %}>
+  <span class="opt-grid{% if group.tiles %} opt-tiles{% endif %}" data-opt-group="{{ group.id }}"{% if group.multi %} data-multi="true"{% endif %}{% if group.sync_select %} data-sync-select="{{ group.sync_select }}"{% endif %}>
     {% for opt in group.options %}
     {% if opt is mapping %}
-    <button type="button" class="opt-btn{% if opt.image is defined %} wb-color-tile{% endif %}" data-value="{{ opt.label }}" aria-pressed="{{ 'true' if opt.label == group.default else 'false' }}"{% if opt.sync is defined %} data-sync-value="{{ opt.sync }}"{% endif %}>{% if opt.image is defined %}<img src="{{ url_for('static', filename=opt.image) }}" alt="{{ opt.alt|default(opt.label) }}" loading="lazy"><span>{{ opt.label }}</span>{% else %}{{ opt.label }}{% endif %}</button>
+    <button type="button" class="opt-btn{% if opt.image is defined %} wb-color-tile{% endif %}" data-value="{{ opt.label }}" aria-pressed="{{ 'true' if (group.multi and opt.label in group.default) or (not group.multi and opt.label == group.default) else 'false' }}"{% if opt.sync is defined %} data-sync-value="{{ opt.sync }}"{% endif %}>{% if opt.image is defined %}<img src="{{ url_for('static', filename=opt.image) }}" alt="{{ opt.alt|default(opt.label) }}" loading="lazy"><span>{{ opt.label }}</span>{% else %}{{ opt.label }}{% endif %}</button>
     {% else %}
-    <button type="button" class="opt-btn" data-value="{{ opt }}" aria-pressed="{{ 'true' if opt == group.default else 'false' }}">{{ opt }}</button>
+    <button type="button" class="opt-btn" data-value="{{ opt }}" aria-pressed="{{ 'true' if (group.multi and opt in group.default) or (not group.multi and opt == group.default) else 'false' }}">{{ opt }}</button>
     {% endif %}
     {% endfor %}
   </span>
@@ -151,7 +151,7 @@
             {% for group in workbench.groups if group.tab|default(first_tab) == first_tab %}{{ wb_group(group) }}{% endfor %}
             {% for sel in workbench.selects|default([]) %}
             <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
-            <select id="wb-{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
+            <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
             {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
             {% endfor %}
             {% if workbench.photo_preset %}
@@ -163,7 +163,7 @@
             </select></p>
             {% endif %}
             {% if workbench.modal %}
-            <p class="panel-field"><span>{{ workbench.modal.output_label }}: <strong data-room-output>{{ workbench.modal.options[0] }}</strong></span>
+            <p class="panel-field"><span>{{ workbench.modal.output_label }}: {% set _ro = workbench.modal.options[0] %}{% if _ro is mapping and _ro.image %}<img class="wb-picker-thumb" data-room-thumb src="{{ url_for('static', filename=_ro.image) }}" alt="{{ _ro.alt|default(_ro.label) }}">{% endif %}<strong data-room-output>{{ _ro.label if _ro is mapping else _ro }}</strong></span>
             <button type="button" class="btn" data-open-modal="{{ workbench.modal.id }}">{{ workbench.modal.button_label }}</button></p>
             {% endif %}
             {% if workbench.example_images %}
@@ -227,7 +227,7 @@
              rendered prompt never shows a literal. Only groups that
              carry "modal" render this. #}
           <p class="panel-field"><span>{{ group.label }}</span>
-            <span class="wb-picker-row"><span class="wb-picker-value" data-modal-output="{{ group.id }}">{{ group.default }}</span>
+            <span class="wb-picker-row">{% set _dt = (group.modal.tiles|selectattr('label','equalto',group.default)|list)|first %}{% if _dt and _dt.image %}<img class="wb-picker-thumb" data-modal-thumb="{{ group.id }}" src="{{ url_for('static', filename=_dt.image) }}" alt="{{ _dt.alt|default(_dt.label) }}">{% endif %}<span class="wb-picker-value" data-modal-output="{{ group.id }}">{{ group.default }}</span>
             <button type="button" class="btn" data-open-modal="{{ group.modal.id }}">{{ group.modal.button_label|default('Choose') }}</button></span>
             <input type="hidden" data-prompt-key="{{ group.id }}" value="{{ group.default }}">
           </p>
@@ -269,7 +269,7 @@
           {% endif %}
           {% for sel in workbench.selects|default([]) %}
           <p class="panel-field"><label for="wb-{{ sel.id }}">{{ sel.label }}</label>
-          <select id="wb-{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
+          <select id="wb-{{ sel.id }}" data-prompt-key="{{ sel.id }}"{% if sel.sync_select %} data-sync-select="{{ sel.sync_select }}"{% if sel.sync_values %} data-sync-values='{{ sel.sync_values|tojson }}'{% endif %}{% endif %}>
           {% for opt in sel.options %}<option{% if loop.first %} selected{% endif %}>{{ opt }}</option>{% endfor %}</select></p>
           {% endfor %}
           {% if workbench.photo_preset %}
@@ -281,7 +281,7 @@
           </select></p>
           {% endif %}
           {% if workbench.modal %}
-          <p class="panel-field"><span>{{ workbench.modal.output_label }}: <strong data-room-output>{{ workbench.modal.options[0] }}</strong></span>
+          <p class="panel-field"><span>{{ workbench.modal.output_label }}: {% set _ro = workbench.modal.options[0] %}{% if _ro is mapping and _ro.image %}<img class="wb-picker-thumb" data-room-thumb src="{{ url_for('static', filename=_ro.image) }}" alt="{{ _ro.alt|default(_ro.label) }}">{% endif %}<strong data-room-output>{{ _ro.label if _ro is mapping else _ro }}</strong></span>
           <button type="button" class="btn" data-open-modal="{{ workbench.modal.id }}">{{ workbench.modal.button_label }}</button></p>
           {% endif %}
           {% if workbench.example_images %}
@@ -309,9 +309,13 @@
     {% if workbench.modal %}
     <dialog class="tool-modal" id="{{ workbench.modal.id }}" aria-labelledby="{{ workbench.modal.id }}-title">
       <h2 id="{{ workbench.modal.id }}-title">{{ workbench.modal.title }}</h2>
-      <div class="modal-grid">
+      <div class="modal-grid cols-4">
         {% for option in workbench.modal.options %}
+        {% if option is mapping %}
+        <button type="button" class="wb-pick-tile" data-pick-room="{{ option.label }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{% if option.image %}<img src="{{ url_for('static', filename=option.image) }}" alt="{{ option.alt|default(option.label) }}" loading="lazy">{% endif %}<span>{{ option.label }}</span>{% if option.subtitle %}<span class="wb-pick-sub">{{ option.subtitle }}</span>{% endif %}</button>
+        {% else %}
         <button type="button" data-pick-room="{{ option }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ option }}</button>
+        {% endif %}
         {% endfor %}
       </div>
       <button type="button" class="btn modal-close" data-close-modal>Done</button>
@@ -353,17 +357,13 @@
           {% if workbench.slider %}<button type="button" class="wb-preview-tab" data-preview-tab="history" aria-selected="false">History</button>{% endif %}
         </div>
         {% if workbench.result_pill %}<p class="wb-result-pill"><span>&#10022; {{ workbench.result_pill }} &#10022;</span></p>{% endif %}
-        {% if workbench.hero_title %}
-        {# Preview headline (Dec 2026 clean-image swap): the page headline
-           lives inside the preview column, above the slider — the
-           competitor workbench layout. It is NOT the old full-width
-           wb-head block the owner had removed; that stays gone. Text is
-           the page's own hero_title / hero_lead from workbench data. #}
+        {# Preview heading (Dec 2026, competitor pattern): the preview
+           column is headed "AI-Generated Result", like the competitor's
+           workbench — the page H1 lives only in the hero below, so the
+           title and lead are never duplicated on the page. #}
         <div class="wb-preview-head">
-          <h1>{{ workbench.hero_title }}</h1>
-          {% if workbench.hero_lead %}<p>{{ workbench.hero_lead }}</p>{% endif %}
+          <p class="wb-preview-label">AI-Generated Result</p>
         </div>
-        {% endif %}
         {{ wb_preview() }}
         {% if studio_link %}<p class="wb-studio-link"><a class="btn" href="{{ studio_link }}">Open the studio →</a></p>{% endif %}
         {% if room_animation %}<p class="wb-studio-link"><a class="btn" href="#room-animation">Play the room tour ↓</a></p>{% endif %}
@@ -448,25 +448,26 @@
   {% endfor %}
   {% endif %}
   {% if workbench.capabilities %}
+  {# Capabilities as alternating text/image rows (Dec 2026, competitor
+     pattern): row 1 text + image, row 2 image_after + text, any
+     further rows text-only. Pages with fewer images degrade cleanly. #}
   <section class="tool-section tool-section-alt" aria-labelledby="wb-cap-title">
     <h2 id="wb-cap-title">{{ workbench.capabilities.title }}</h2>
-    {% if workbench.capabilities.image %}
-    <figure class="wb-section-figure">
-      <img src="{{ url_for('static', filename=workbench.capabilities.image) }}" alt="{{ workbench.capabilities.image_alt }}" loading="lazy">
-      {% if workbench.capabilities.image_caption %}<figcaption>{{ workbench.capabilities.image_caption }}</figcaption>{% endif %}
-    </figure>
-    {% endif %}
-    <div class="cap-grid">
-      {% for heading, body in workbench.capabilities['items'] %}
-      <div class="cap-card"><h3>{{ heading }}</h3><p>{{ body }}</p></div>
-      {% endfor %}
+    {% set _cap_imgs = [] %}
+    {% if workbench.capabilities.image %}{% set _ = _cap_imgs.append((workbench.capabilities.image, workbench.capabilities.image_alt, workbench.capabilities.image_caption)) %}{% endif %}
+    {% if workbench.capabilities.image_after %}{% set _ = _cap_imgs.append((workbench.capabilities.image_after, workbench.capabilities.image_after_alt, workbench.capabilities.image_after_caption)) %}{% endif %}
+    {% for heading, body in workbench.capabilities['items'] %}
+    <div class="cap-row{% if loop.index is even %} cap-row-flip{% endif %}{% if loop.index > _cap_imgs|length %} cap-row-single{% endif %}">
+      <div class="cap-row-copy"><h3>{{ heading }}</h3><p>{{ body }}</p></div>
+      {% if loop.index <= _cap_imgs|length %}
+      {% set _img = _cap_imgs[loop.index0] %}
+      <figure class="cap-row-figure">
+        <img src="{{ url_for('static', filename=_img[0]) }}" alt="{{ _img[1] }}" loading="lazy">
+        {% if _img[2] %}<figcaption>{{ _img[2] }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
     </div>
-    {% if workbench.capabilities.image_after %}
-    <figure class="wb-section-figure">
-      <img src="{{ url_for('static', filename=workbench.capabilities.image_after) }}" alt="{{ workbench.capabilities.image_after_alt }}" loading="lazy">
-      {% if workbench.capabilities.image_after_caption %}<figcaption>{{ workbench.capabilities.image_after_caption }}</figcaption>{% endif %}
-    </figure>
-    {% endif %}
+    {% endfor %}
   </section>
   {% endif %}
   {% if workbench.ideas %}
@@ -516,8 +517,9 @@
   <section class="tool-section" aria-labelledby="wb-why-title">
     <h2 id="wb-why-title">{{ workbench.why.title }}</h2>
     <div class="why-grid">
-      {% for heading, body in workbench.why['items'] %}
-      <div class="why-card"><h3>{{ heading }}</h3><p>{{ body }}</p></div>
+      {% for item in workbench.why['items'] %}
+      {% set _icon = item[2] if item|length > 2 else ['⌂', '◐', '▤', '●', '▦', '✦'][loop.index0 % 6] %}
+      <div class="why-card"><span class="customize-icon" aria-hidden="true">{{ _icon }}</span><h3>{{ item[0] }}</h3><p>{{ item[1] }}</p></div>
       {% endfor %}
     </div>
   </section>
