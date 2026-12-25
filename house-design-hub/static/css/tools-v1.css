@@ -231,6 +231,7 @@
    ONLY difference: the 1-2-3 circles are GREEN (our theme), not the
    competitor's red. Section background is plain white — no tinted band. */
 #how-it-works { background: #fff; }
+#wb-how-title { text-align: center; font-size: 2.25rem; } /* Competitor's How it works heading is centred, ~36px; ours was left-aligned at the base ~25-30px. Section position on the page is unchanged. */
 .steps li { border: none; background: transparent; padding: 0; text-align: center; }
 .steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center;
   width: 3rem; height: 3rem; border-radius: 50%; background: var(--hd-green); color: #fff; font-size: 1.25rem; font-weight: 800; margin: 0 auto .75rem; }
