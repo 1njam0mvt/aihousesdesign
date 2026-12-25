@@ -141,6 +141,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the exterior renovator does",
+            "eyebrow": "EXTERIOR RENOVATOR",
+            "headline": "Renovate your house exterior from one photo",
             "items": [
                 (
                     "Try a preset style",
@@ -516,6 +518,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What landscaping on this page covers",
+            "eyebrow": "LANDSCAPING",
+            "headline": "Design Your Perfect Landscape from a Photo",
             "items": [
                 (
                     "Front yard or back yard",
@@ -1075,6 +1079,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What garden design on this page covers",
+            "eyebrow": "GARDEN DESIGN",
+            "headline": "Design Your Dream Garden Space",
             "items": [
                 (
                     "Planting beds that fit",
@@ -1401,6 +1407,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What backyard design on this page covers",
+            "eyebrow": "BACKYARD DESIGN",
+            "headline": "Design Your Dream Backyard Space",
             "items": [
                 (
                     "Seating out of the main path",
@@ -1691,6 +1699,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the home addition visualiser does",
+            "eyebrow": "HOME ADDITION",
+            "headline": "See a home addition on your own house first",
             "items": [
                 (
                     "Compare addition types",
@@ -1921,6 +1931,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What garden and landscape design on this page covers",
+            "eyebrow": "GARDEN AND LANDSCAPE",
+            "headline": "Design a garden and landscape that fit",
             "items": [
                 (
                     "Garden and landscape together",
@@ -2148,6 +2160,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the garden planner covers",
+            "eyebrow": "GARDEN PLANNER",
+            "headline": "Plan your garden beds and paths before you plant",
             "items": [
                 (
                     "Beds that fit the boundary",
@@ -2375,6 +2389,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What pool design on this page covers",
+            "eyebrow": "POOL DESIGN",
+            "headline": "Place a pool beside your house before you dig",
             "items": [
                 (
                     "Pool shape against the house",
@@ -2603,6 +2619,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What driveway design on this page covers",
+            "eyebrow": "DRIVEWAY DESIGN",
+            "headline": "Plan a driveway that fits the house",
             "items": [
                 (
                     "Material against the house",
@@ -2833,6 +2851,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What fence design on this page covers",
+            "eyebrow": "FENCE DESIGN",
+            "headline": "Plan a fence that fits the house",
             "items": [
                 (
                     "Material against the house",
@@ -3064,6 +3084,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What door and window design on this page covers",
+            "eyebrow": "DOOR AND WINDOW DESIGN",
+            "headline": "Compare doors and windows on your own facade",
             "items": [
                 (
                     "Door and windows together",
@@ -3417,6 +3439,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What the exterior paint visualizer does",
+            "eyebrow": "EXTERIOR PAINT VISUALIZER",
+            "headline": "Preview Exterior Colors on Your Own Home",
             "items": [
                 (
                     "Preview paint on your own facade",
@@ -3866,6 +3890,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What patio design on this page covers",
+            "eyebrow": "PATIO DESIGN",
+            "headline": "Turn Backyard Photos into AI Patio Designs",
             "items": [
                 (
                     "One patio, seven styles",
@@ -4269,6 +4295,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What deck design on this page covers",
+            "eyebrow": "DECK DESIGN",
+            "headline": "Design Your Dream Deck with AI",
             "items": [
                 (
                     "One deck, three styles",
@@ -4657,6 +4685,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What home exterior design on this page covers",
+            "eyebrow": "HOME EXTERIOR DESIGN",
+            "headline": "Redesign your home's exterior in minutes",
             "items": [
                 (
                     "Nineteen facade styles to compare",
@@ -4966,6 +4996,8 @@ WORKBENCH = {
         "media": None,
         "capabilities": {
             "title": "What roof design on this page covers",
+            "eyebrow": "ROOF DESIGN",
+            "headline": "Explore Different Roof Designs for Your Home",
             "items": [
                 (
                     "Style, shape, colour and material",
