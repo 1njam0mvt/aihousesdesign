@@ -113,7 +113,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "Create stunning AI virtual tours in seconds",
             "eyebrow": "AI VIRTUAL TOURS",
-            "headline": "Create stunning AI virtual tours in seconds",
+            "headline": "Create stunning AI virtual <span class=\"cap-red\">tours</span> in seconds",
             "items": [
                 ("Seamless image transitions",
                  "Pick how one photo gives way to the next — a drop, a bounce, a light sweep or a simple crossfade — and the motion stays smooth from the first frame to the last."),

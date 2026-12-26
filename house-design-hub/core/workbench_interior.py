@@ -941,7 +941,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the interior tool does",
             "eyebrow": "AI INTERIOR DESIGN",
-            "headline": "Restyle your whole room in seconds",
+            "headline": "Restyle your whole <span class=\"cap-red\">room</span> in seconds",
             "items": [
                 ("Reads your room first",
                  "It looks at the shape of the room, the light and what is already fixed — doors, windows, built-in storage — before suggesting anything."),
@@ -1102,7 +1102,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What a room concept gives you",
             "eyebrow": "ROOM DESIGN CONCEPT",
-            "headline": "Start from an idea, not a photo",
+            "headline": "Start from an <span class=\"cap-red\">idea</span>, not a photo",
             "items": [
                 ("A layout before the shopping",
                  "See where the seating, storage and walkways go, so furniture is bought to fit the room, not the other way round."),
@@ -1305,7 +1305,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the kitchen tool does",
             "eyebrow": "AI KITCHEN DESIGN",
-            "headline": "See your ideal kitchen before you renovate",
+            "headline": "See your ideal <span class=\"cap-red\">kitchen</span> before you renovate",
             "items": [
                 ("Compares layouts on your photo",
                  "A straight run, an L-shape or an island — judged against your actual walls, window and door, not a generic plan."),
@@ -1549,7 +1549,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the bathroom tool does",
             "eyebrow": "AI BATHROOM DESIGN",
-            "headline": "See your dream bathroom before you renovate",
+            "headline": "See your dream <span class=\"cap-red\">bathroom</span> before you renovate",
             "items": [
                 ("Plans around the plumbing",
                  "Shower, basin and WC are placed against the real walls and door swing in your photo, not a generic plan."),
@@ -1778,7 +1778,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the bedroom tool does",
             "eyebrow": "AI BEDROOM DESIGN",
-            "headline": "See your dream bedroom before you change a thing",
+            "headline": "See your dream <span class=\"cap-red\">bedroom</span> before you change a thing",
             "items": [
                 ("Sleep-first layouts",
                  "The bed, the light and the quiet corners come first — the layout is planned around rest, not just looks."),
@@ -1975,7 +1975,7 @@ WORKBENCH.update({
         capabilities={
             "title": "What decor ideas give you",
             "eyebrow": "HOME DECOR IDEAS",
-            "headline": "A coordinated room, not a shopping list",
+            "headline": "A coordinated <span class=\"cap-red\">room</span>, not a shopping list",
             "items": [
                 ("One palette for the whole room",
                  "Wall, textiles, lighting and furniture in one direction, so the room reads as a whole instead of a collection of buys."),
@@ -2114,7 +2114,7 @@ WORKBENCH.update({
         capabilities={
             "title": "What the window tool does",
             "eyebrow": "WINDOW DESIGN",
-            "headline": "Light, frames and treatments that fit the opening",
+            "headline": "Light, frames and treatments that fit the <span class=\"cap-red\">opening</span>",
             "items": [
                 ("Keeps the opening, changes the frame",
                  "The window stays where it is. The frame, trim and treatment are what change — so the light and view survive."),
@@ -2253,7 +2253,7 @@ WORKBENCH.update({
         capabilities={
             "title": "What the flooring tool does",
             "eyebrow": "FLOORING DESIGN",
-            "headline": "See the floor before you lay it",
+            "headline": "See the <span class=\"cap-red\">floor</span> before you lay it",
             "items": [
                 ("Shows the finish in your room",
                  "The same floor direction, the same light, the same walls — only the finish changes, so the comparison is honest."),
@@ -2393,7 +2393,7 @@ WORKBENCH.update({
         capabilities={
             "title": "What the ceiling tool does",
             "eyebrow": "CEILING DESIGN",
-            "headline": "Finish and light the fifth wall",
+            "headline": "Finish and light the fifth <span class=\"cap-red\">wall</span>",
             "items": [
                 ("Shows the ceiling in your room",
                  "The finish and the lights are placed on your actual ceiling height and shape, not a generic render."),
@@ -2535,7 +2535,7 @@ WORKBENCH.update({
         capabilities={
             "title": "What the wall tool does",
             "eyebrow": "WALL DESIGN",
-            "headline": "Panelling, paint and texture that fit the wall",
+            "headline": "Panelling, paint and texture that fit the <span class=\"cap-red\">wall</span>",
             "items": [
                 ("Shows the finish on your wall",
                  "Panelling, paint or brick is placed on your actual wall, with your window and door in place — not a showroom swatch."),
@@ -2712,7 +2712,7 @@ WORKBENCH.update({
         "capabilities": {
             "title": "What the room cleaner does",
             "eyebrow": "ROOM CLEANER",
-            "headline": "Empty the room in one click",
+            "headline": "Empty the <span class=\"cap-red\">room</span> in one click",
             "items": [
                 ("Removes furniture in one go",
                  "Sofas, chairs, rugs and loose clutter are taken out of the photo, so you can judge the room instead of the things in it."),
@@ -3077,7 +3077,7 @@ WORKBENCH.update({
         "capabilities": {
             "title": "What the cabinet tool does",
             "eyebrow": "CABINET TOOL",
-            "headline": "See new cabinets in your room before you buy",
+            "headline": "See new <span class=\"cap-red\">cabinets</span> in your room before you buy",
             "items": [
                 ("See cabinets in your own room",
                  "Start from a photo of your kitchen, bathroom or bedroom, so the cabinets are judged against your actual walls, light and floor."),
@@ -3289,7 +3289,7 @@ WORKBENCH.update({
         "capabilities": {
             "title": "What the furniture tool does",
             "eyebrow": "FURNITURE TOOL",
-            "headline": "Swap the furniture, keep the room",
+            "headline": "Swap the <span class=\"cap-red\">furniture</span>, keep the room",
             "items": [
                 ("Replaces furniture, not the room",
                  "The walls, floor, windows and doors stay exactly where they are. Only the furniture you name changes, so the result is still recognisably your room."),
@@ -3467,7 +3467,7 @@ WORKBENCH.update({
         "capabilities": {
             "title": "What the furniture generator does",
             "eyebrow": "FURNITURE GENERATOR",
-            "headline": "Generate furniture made for your room",
+            "headline": "Generate <span class=\"cap-red\">furniture</span> made for your room",
             "items": [
                 ("Generates furniture, not a filter",
                  "The tool designs a new piece for your room — shape, material and size — instead of recolouring a photo you already have."),
@@ -3685,7 +3685,7 @@ WORKBENCH.update({
         "capabilities": {
             "title": "What the furniture visualizer does",
             "eyebrow": "FURNITURE VISUALIZER",
-            "headline": "See furniture in your room before you buy it",
+            "headline": "See <span class=\"cap-red\">furniture</span> in your room before you buy it",
             "items": [
                 ("Places furniture in your room",
                  "The tool stages the pieces you pick inside your own photo, so you see the sofa or chair where it would actually stand."),
@@ -3904,7 +3904,7 @@ WORKBENCH.update({
         "capabilities": {
             "title": "What the paint color visualizer does",
             "eyebrow": "PAINT COLOR VISUALIZER",
-            "headline": "Preview paint on your own walls",
+            "headline": "Preview <span class=\"cap-red\">paint</span> on your own walls",
             "items": [
                 ("Preview paint on your own walls",
                  "Upload a photo and see the colour on your walls, not on a swatch card — the room, the light and the furniture stay as they are."),
@@ -4125,7 +4125,7 @@ WORKBENCH.update({
         "capabilities": {
             "title": "What the living room designer does",
             "eyebrow": "LIVING ROOM DESIGN",
-            "headline": "Restyle the whole room at once",
+            "headline": "Restyle the whole <span class=\"cap-red\">room</span> at once",
             "items": [
                 ("Restyle the whole room at once",
                  "Pick a style and see the furniture, colours and lighting change together — not one swatch at a time, but the room as it would actually look."),

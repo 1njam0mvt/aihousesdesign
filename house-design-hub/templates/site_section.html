@@ -2,7 +2,7 @@
 {% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
 {% block desc %}{{ page.summary }}{% endblock %}
 {% block ogtype %}{{ 'article' if page.kind == 'article' else 'website' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226g">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/tools-v1.css') }}?v=20261226h">{% endblock %}
 {# Workbench macros (Dec 2026 rebuild): option-picker groups and the
    preview column. They read `workbench` from the caller's context. #}
 {% macro wb_group(group) -%}
@@ -627,7 +627,7 @@
      the data, and the next push must include this template file. #}
   <section class="tool-section tool-section-alt{% if workbench.capabilities.row_layout == 'media' %} cap-rows-media{% endif %}" aria-labelledby="wb-cap-title">
     {% if workbench.capabilities.eyebrow %}<p class="cap-eyebrow">{{ workbench.capabilities.eyebrow }}</p>{% endif %}
-    <h2 id="wb-cap-title">{{ workbench.capabilities.headline|default(workbench.capabilities.title) }}</h2>
+    <h2 id="wb-cap-title">{{ workbench.capabilities.headline|default(workbench.capabilities.title)|safe }}</h2>
     {% set _cap_imgs = workbench.capabilities.images|default([]) %}
     {% if not _cap_imgs %}
     {% set _cap_imgs = [] %}
