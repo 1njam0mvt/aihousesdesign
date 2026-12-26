@@ -99,7 +99,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the 3D model generator does",
             "eyebrow": "3D MODEL GENERATOR",
-            "headline": "Turn a brief into a 3D house model",
+            "headline": "Turn a brief into a 3D house <span class=\"cap-red\">model</span>",
             "items": [
                 (
                     "Three ways to start",
@@ -314,7 +314,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What floor plan to 3D does",
             "eyebrow": "FLOOR PLAN TO 3D",
-            "headline": "Trace your plan, then walk through it",
+            "headline": "Trace your <span class=\"cap-red\">plan</span>, then walk through it",
             "items": [
                 (
                     "Trace measured walls",
@@ -527,7 +527,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the 3D room planner does",
             "eyebrow": "3D ROOM PLANNER",
-            "headline": "Plan a room in 3D before moving any furniture",
+            "headline": "Plan a <span class=\"cap-red\">room</span> in 3D before moving any furniture",
             "items": [
                 (
                     "Arrange furniture in a model",
@@ -743,7 +743,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What virtual staging does",
             "eyebrow": "VIRTUAL STAGING",
-            "headline": "Show buyers what a vacant room could look like",
+            "headline": "Show buyers what a vacant <span class=\"cap-red\">room</span> could look like",
             "items": [
                 (
                     "Furnish a vacant room",
@@ -952,7 +952,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the walkthrough page gives you",
             "eyebrow": "3D VIDEO WALKTHROUGH",
-            "headline": "Watch a house being built, then plan your walkthrough",
+            "headline": "Watch a house being built, then plan your <span class=\"cap-red\">walkthrough</span>",
             "items": [
                 (
                     "A six-stage construction film",

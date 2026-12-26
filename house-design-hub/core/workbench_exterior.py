@@ -142,7 +142,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the exterior renovator does",
             "eyebrow": "EXTERIOR RENOVATOR",
-            "headline": "Renovate your house exterior from one photo",
+            "headline": "Renovate your house <span class=\"cap-red\">exterior</span> from one photo",
             "items": [
                 (
                     "Try a preset style",
@@ -519,7 +519,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What landscaping on this page covers",
             "eyebrow": "LANDSCAPING",
-            "headline": "Design Your Perfect Landscape from a Photo",
+            "headline": "Design Your Perfect <span class=\"cap-red\">Landscape</span> from a Photo",
             "items": [
                 (
                     "Front yard or back yard",
@@ -1080,7 +1080,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What garden design on this page covers",
             "eyebrow": "GARDEN DESIGN",
-            "headline": "Design Your Dream Garden Space",
+            "headline": "Design Your Dream <span class=\"cap-red\">Garden</span> Space",
             "items": [
                 (
                     "Planting beds that fit",
@@ -1408,7 +1408,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What backyard design on this page covers",
             "eyebrow": "BACKYARD DESIGN",
-            "headline": "Design Your Dream Backyard Space",
+            "headline": "Design Your Dream <span class=\"cap-red\">Backyard</span> Space",
             "items": [
                 (
                     "Seating out of the main path",
@@ -1700,7 +1700,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the home addition visualiser does",
             "eyebrow": "HOME ADDITION",
-            "headline": "See a home addition on your own house first",
+            "headline": "See a home <span class=\"cap-red\">addition</span> on your own house first",
             "items": [
                 (
                     "Compare addition types",
@@ -1932,7 +1932,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What garden and landscape design on this page covers",
             "eyebrow": "GARDEN AND LANDSCAPE",
-            "headline": "Design a garden and landscape that fit",
+            "headline": "Design a <span class=\"cap-red\">garden</span> and landscape that fit",
             "items": [
                 (
                     "Garden and landscape together",
@@ -2161,7 +2161,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the garden planner covers",
             "eyebrow": "GARDEN PLANNER",
-            "headline": "Plan your garden beds and paths before you plant",
+            "headline": "Plan your <span class=\"cap-red\">garden</span> beds and paths before you plant",
             "items": [
                 (
                     "Beds that fit the boundary",
@@ -2390,7 +2390,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What pool design on this page covers",
             "eyebrow": "POOL DESIGN",
-            "headline": "Place a pool beside your house before you dig",
+            "headline": "Place a <span class=\"cap-red\">pool</span> beside your house before you dig",
             "items": [
                 (
                     "Pool shape against the house",
@@ -2620,7 +2620,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What driveway design on this page covers",
             "eyebrow": "DRIVEWAY DESIGN",
-            "headline": "Plan a driveway that fits the house",
+            "headline": "Plan a <span class=\"cap-red\">driveway</span> that fits the house",
             "items": [
                 (
                     "Material against the house",
@@ -2852,7 +2852,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What fence design on this page covers",
             "eyebrow": "FENCE DESIGN",
-            "headline": "Plan a fence that fits the house",
+            "headline": "Plan a <span class=\"cap-red\">fence</span> that fits the house",
             "items": [
                 (
                     "Material against the house",
@@ -3085,7 +3085,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What door and window design on this page covers",
             "eyebrow": "DOOR AND WINDOW DESIGN",
-            "headline": "Compare doors and windows on your own facade",
+            "headline": "Compare <span class=\"cap-red\">doors</span> and windows on your own facade",
             "items": [
                 (
                     "Door and windows together",
@@ -3440,7 +3440,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What the exterior paint visualizer does",
             "eyebrow": "EXTERIOR PAINT VISUALIZER",
-            "headline": "Preview Exterior Colors on Your Own Home",
+            "headline": "Preview Exterior <span class=\"cap-red\">Colors</span> on Your Own Home",
             "items": [
                 (
                     "Preview paint on your own facade",
@@ -3891,7 +3891,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What patio design on this page covers",
             "eyebrow": "PATIO DESIGN",
-            "headline": "Turn Backyard Photos into AI Patio Designs",
+            "headline": "Turn Backyard Photos into AI <span class=\"cap-red\">Patio</span> Designs",
             "items": [
                 (
                     "One patio, seven styles",
@@ -4296,7 +4296,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What deck design on this page covers",
             "eyebrow": "DECK DESIGN",
-            "headline": "Design Your Dream Deck with AI",
+            "headline": "Design Your Dream <span class=\"cap-red\">Deck</span> with AI",
             "items": [
                 (
                     "One deck, three styles",
@@ -4686,7 +4686,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What home exterior design on this page covers",
             "eyebrow": "HOME EXTERIOR DESIGN",
-            "headline": "Redesign your home's exterior in minutes",
+            "headline": "Redesign your home's <span class=\"cap-red\">exterior</span> in minutes",
             "items": [
                 (
                     "Nineteen facade styles to compare",
@@ -4997,7 +4997,7 @@ WORKBENCH = {
         "capabilities": {
             "title": "What roof design on this page covers",
             "eyebrow": "ROOF DESIGN",
-            "headline": "Explore Different Roof Designs for Your Home",
+            "headline": "Explore Different <span class=\"cap-red\">Roof</span> Designs for Your Home",
             "items": [
                 (
                     "Style, shape, colour and material",
